@@ -81,6 +81,17 @@
       "classify": null
     },
     {
+      "id": "3d-editor",
+      "name": "3D editor",
+      "glyph": "⬡",
+      "desc": "agent models 3D via Forma (MCP)",
+      "modality": "3d",
+      "storable": true,
+      "metric": {"field": "taskPassRate", "unit": "% pass", "label": "tasks passed", "higherIsBetter": true},
+      "forbiddenFields": ["tokSOutMedian"],
+      "classify": null
+    },
+    {
       "id": "vision",
       "name": "Vision",
       "glyph": "◉",

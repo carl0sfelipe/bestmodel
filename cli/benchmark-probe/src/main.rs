@@ -193,7 +193,7 @@ enum Command {
         #[arg(long = "output-dir", default_value = "contribute-out")]
         output_dir: PathBuf,
     },
-    /// Largest context that keeps every layer on the GPU, measured at several depths (llama.cpp)
+    /// Largest context that keeps every layer on the GPU, measured at several depths; MoE models also get measured expert placements (llama.cpp)
     Sweetspot {
         /// GGUF model to size
         #[arg(long)]
@@ -222,6 +222,12 @@ enum Command {
         /// Stable machine object instead of the text report
         #[arg(long)]
         json: bool,
+        /// MoE models: VRAM (MiB) kept for KV cache and compute buffers when planning expert placements
+        #[arg(long = "moe-reserve", default_value_t = 2048)]
+        moe_reserve: u64,
+        /// MoE models: interleaved repeats per expert placement
+        #[arg(long = "moe-reps", default_value_t = 2)]
+        moe_reps: u32,
     },
 }
 
@@ -248,8 +254,8 @@ fn main() {
         Some(Command::Contribute { label, no_upload, output_dir }) => {
             cmd_contribute(label.as_deref(), no_upload, &output_dir);
         }
-        Some(Command::Sweetspot { model, llama_bin, min_ctx, kv, ubatch, fit_margin, threads, no_measure, json }) => {
-            cmd_sweetspot(model, llama_bin, min_ctx, &kv, ubatch, fit_margin, threads, !no_measure, json);
+        Some(Command::Sweetspot { model, llama_bin, min_ctx, kv, ubatch, fit_margin, threads, no_measure, json, moe_reserve, moe_reps }) => {
+            cmd_sweetspot(model, llama_bin, min_ctx, &kv, ubatch, fit_margin, threads, !no_measure, json, moe_reserve, moe_reps);
         }
         None => match build_cli_args(&cli) {
             Ok(args) => {
@@ -345,6 +351,8 @@ fn cmd_sweetspot(
     threads: Option<u32>,
     measure: bool,
     json: bool,
+    moe_reserve_mib: u64,
+    moe_reps: u32,
 ) {
     use benchmark_probe::sweet_spot;
     if !model.is_file() {
@@ -359,7 +367,9 @@ fn cmd_sweetspot(
         }
     };
     let kv_types: Vec<String> = kv.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
-    let run = sweet_spot::SweetSpotRun { model, bin_dir, kv_types, ubatch, fit_margin_mib, min_ctx, threads, measure };
+    let run = sweet_spot::SweetSpotRun {
+        model, bin_dir, kv_types, ubatch, fit_margin_mib, min_ctx, threads, measure, moe_reserve_mib, moe_reps,
+    };
     let report = match sweet_spot::run(&run) {
         Ok(r) => r,
         Err(e) => {

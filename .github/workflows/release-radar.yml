@@ -1,6 +1,7 @@
 # Daily release radar (packages/release-radar): new open-weight releases per intent from the
-# Hugging Face Hub. The result lives on the `release-radar` branch and one PR keeps it in view;
-# merging that PR is how a radar snapshot reaches main. Nothing here touches the measured pool.
+# Hugging Face Hub. The state (radar.json, first_seen) lives on the `release-radar` branch and
+# one pinned-style issue, "Release radar", carries the latest RADAR.md. (Actions may not open PRs
+# in this repo, so the report is an issue.) Nothing here touches the measured pool.
 name: release-radar
 
 on:
@@ -10,7 +11,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 concurrency:
   group: release-radar
@@ -38,9 +39,7 @@ jobs:
         run: python packages/release-radar/src/release_radar.py --out data/release-radar
       - name: Job summary
         run: cat data/release-radar/RADAR.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Publish to the release-radar branch and keep one PR open
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Keep the state on the release-radar branch
         run: |
           git config user.name "release-radar"
           git config user.email "release-radar@users.noreply.github.com"
@@ -50,8 +49,14 @@ jobs:
           new=$(python3 -c "import json;d=json.load(open('data/release-radar/radar.json'));print(sum(r['new'] for rows in d['intents'].values() for r in rows))")
           git commit -m "data(radar): ${new} new release(s) on $(date -u +%F)"
           git push --force origin release-radar
-          if [ "$(gh pr view release-radar --json state -q .state 2>/dev/null)" = "OPEN" ]; then
-            gh pr edit release-radar --body-file data/release-radar/RADAR.md
+      - name: Update the "Release radar" issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search '"Release radar" in:title' --json number,title \
+                   -q 'map(select(.title == "Release radar")) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file data/release-radar/RADAR.md
           else
-            gh pr create --base main --head release-radar --title "Release radar" --body-file data/release-radar/RADAR.md
+            gh issue create --title "Release radar" --body-file data/release-radar/RADAR.md
           fi

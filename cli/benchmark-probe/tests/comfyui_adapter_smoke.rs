@@ -194,8 +194,11 @@ fn workflow_out_writes_valid_marker_free_json() {
         .as_object()
         .expect("workflow root is an object (API format)");
     assert!(!nodes.is_empty());
+    // The frame count lives on the WanFirstLastFrameToVideo node (its id moved with the
+    // ComfyUI 0.37 template, 0410b50); find it by class, not by id.
     let sampler = nodes
-        .get("8")
+        .values()
+        .find(|node| node.get("class_type").and_then(|c| c.as_str()) == Some("WanFirstLastFrameToVideo"))
         .and_then(|node| node.get("inputs"))
         .and_then(|inputs| inputs.get("length"))
         .and_then(|v| v.as_u64())

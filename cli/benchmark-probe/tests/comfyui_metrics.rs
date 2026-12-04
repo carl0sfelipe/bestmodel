@@ -46,7 +46,7 @@ fn frozen_fixture_yields_exact_expected_numbers() {
 fn vae_decode_progress_is_not_sampler_progress() {
     // Node "10" (VAEDecode) emits progress 40/81 in the fixture; the sampler
     // window must stay 1.5→3.5 (2.0 s) — covered by the exact numbers above.
-    // This test pins the discriminator itself: VAEDecode is not a sampler id.
+    // This test pins the discriminator itself on the real template: VAEDecode is not a sampler id.
     let workflow: serde_json::Value = {
         let raw = std::fs::read_to_string(WORKFLOW_FIXTURE).expect("tpl readable")
             .replace("__WIDTH__", "1280")
@@ -63,8 +63,11 @@ fn vae_decode_progress_is_not_sampler_progress() {
         serde_json::from_str(&raw).expect("materialized workflow valid")
     };
     let samplers = sampler_node_ids(&workflow);
-    assert!(samplers.contains("8"), "WanFirstLastFrameToVideo is a sampler: {samplers:?}");
-    assert!(!samplers.contains("10"), "VAEDecode must not be a sampler");
+    // Ids from the ComfyUI 0.37 template (0410b50): 10 WanFirstLastFrameToVideo,
+    // 20/21 KSamplerAdvanced (high/low noise), 22 VAEDecode, 1/2 UNETLoader.
+    assert!(samplers.contains("10"), "WanFirstLastFrameToVideo is a sampler: {samplers:?}");
+    assert!(samplers.contains("20") && samplers.contains("21"), "both KSamplerAdvanced: {samplers:?}");
+    assert!(!samplers.contains("22"), "VAEDecode must not be a sampler");
     assert!(!samplers.contains("1"), "UNETLoader must not be a sampler");
 }
 

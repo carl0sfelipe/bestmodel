@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T18:08:34+00:00",
+ "generated_at": "2026-12-04T18:18:43+00:00",
  "source": "https://huggingface.co/api/models",
  "settings": {
   "window_days": 120,
@@ -13,22 +13,22 @@
     "repo": "Amazon-FMR/Ergo",
     "intent": "chat",
     "created_at": "2026-11-23T19:59:25.000Z",
-    "likes": 2176,
+    "likes": 2178,
     "downloads": 10312,
-    "trending": 1817.0,
+    "trending": 1818.0,
     "license": "other",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "google/cellgemma-e4b",
     "intent": "chat",
     "created_at": "2026-09-27T03:08:55.000Z",
-    "likes": 468,
+    "likes": 469,
     "downloads": 6108,
     "trending": 353.0,
     "license": "apache-2.0",
@@ -37,7 +37,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "openbmb/MiniCPM5-15B-A2.5B",
@@ -52,22 +52,22 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "RecursiveSI/flint-v1.1",
     "intent": "chat",
     "created_at": "2026-12-02T04:30:48.000Z",
-    "likes": 160,
+    "likes": 161,
     "downloads": 693,
-    "trending": 127.0,
+    "trending": 128.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "MinimaLabs/KLM-1.6-Chat",
@@ -82,13 +82,13 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "InfiX-ai/InfiX-V1-base",
     "intent": "chat",
     "created_at": "2026-11-20T07:33:29.000Z",
-    "likes": 125,
+    "likes": 126,
     "downloads": 3662,
     "trending": 50.0,
     "license": "mit",
@@ -97,7 +97,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "baidu/ERNIE-5.5-Flash-Preview",
@@ -112,7 +112,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "black-forest-labs/flung-8b",
@@ -127,7 +127,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "inclusionAI/LingSante-3.1-flash",
@@ -142,7 +142,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
@@ -157,7 +157,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "XHToken/Spark-X2.6-4B",
@@ -172,7 +172,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "allenai/olmicro-275m-base",
@@ -187,7 +187,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -202,7 +202,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "ai-sage/GigaChat4-37B-A4B-GGUF",
@@ -217,7 +217,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "soketlabs/EKA-1",
@@ -232,7 +232,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "code": [],
@@ -250,7 +250,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "nvidia/Nemotron-Labs-Image-30B-A3B",
@@ -265,7 +265,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "sensenova/SenseNova-U1.6-8B-MoT",
@@ -280,7 +280,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Qwen/Qwen-Image-2.1",
@@ -295,7 +295,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "GrayShine/WeGen2",
@@ -310,7 +310,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "MiniMaxAI/MiniMax-H3-Image",
@@ -325,7 +325,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -340,7 +340,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Retro-Diffusion/rd-flow-64",
@@ -355,7 +355,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "PrunaAI/P-Image-OSS-Comfy",
@@ -370,7 +370,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Qwen/Qwen-Image-2.1-Turbo",
@@ -385,7 +385,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "OpenMOSS-Team/MOSS-Image-Base",
@@ -400,7 +400,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Pinkstack/LiliPixel-V1-190M",
@@ -415,7 +415,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "briaai/Fibo-2.0-dev",
@@ -430,7 +430,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "inclusionAI/Ming-Image-0.1-Design",
@@ -445,7 +445,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Qwen/Qwen-Image-2.1-PE-T2I",
@@ -460,7 +460,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "audio": [
@@ -477,7 +477,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Edge0/Audio8-TTS-Realistic-Air",
@@ -492,7 +492,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "KittenML/kitten-tts-2",
@@ -507,7 +507,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "inclusionAI/Ming-3.0-tts-tiny",
@@ -522,7 +522,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "KittenML/kitten-tts-2-mini",
@@ -537,7 +537,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "KittenML/kitten-tts-2-pico",
@@ -552,7 +552,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "inclusionAI/Ming-3.0-tts-0.5B",
@@ -567,7 +567,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Aratako/Irodori-TTS-v4-Large",
@@ -582,7 +582,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "music": [
@@ -599,7 +599,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "video": [
@@ -616,7 +616,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD",
@@ -631,7 +631,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers",
@@ -646,7 +646,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
@@ -661,7 +661,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "wanvideo/wan-3-0-video",
@@ -676,7 +676,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "zuanfilm/H3_HD_2K_Detailer",
@@ -691,7 +691,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "image-to-3d": [
@@ -708,7 +708,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "hi3d-official/Hi3Dv1.0",
@@ -723,7 +723,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "hyz317/HairDeck",
@@ -738,7 +738,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "speridlabs/idol-turbo",
@@ -753,7 +753,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "vision": [
@@ -761,31 +761,31 @@
     "repo": "Qwen/Qwen4-35B-A3B",
     "intent": "vision",
     "created_at": "2026-12-03T02:45:46.000Z",
-    "likes": 3772,
+    "likes": 3790,
     "downloads": 12,
-    "trending": 3477.0,
+    "trending": 3494.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "baidu/Unlimited-SVG",
     "intent": "vision",
     "created_at": "2026-11-25T03:40:42.000Z",
-    "likes": 1739,
+    "likes": 1740,
     "downloads": 20060,
-    "trending": 1467.0,
+    "trending": 1468.0,
     "license": "mit",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "thinkingmachines/Inkling-2-Mini",
@@ -800,7 +800,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "ibm-granite/granite-docling-v2-2b",
@@ -815,22 +815,22 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "google/medgemma-2-26B-A4B-it",
     "intent": "vision",
     "created_at": "2026-12-01T10:30:53.000Z",
-    "likes": 213,
+    "likes": 214,
     "downloads": 1,
-    "trending": 195.0,
+    "trending": 196.0,
     "license": "other",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "PaddlePaddle/PaddleOCR-VL-1.8",
@@ -845,7 +845,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -853,14 +853,14 @@
     "created_at": "2026-10-17T02:40:38.000Z",
     "likes": 5306,
     "downloads": 549434,
-    "trending": 75.5,
+    "trending": 74.5,
     "license": "mit",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Qwen/Qwen3.8-Flash-Next",
@@ -875,7 +875,7 @@
     ],
     "in_pool": true,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "caveman-so/caveling-2-mini-GGUF",
@@ -890,7 +890,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "moonshotai/Kimi-K3.1-Pro",
@@ -905,7 +905,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "migtissera/Tess-4.5-26B-A3B-GGUF",
@@ -920,7 +920,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -935,7 +935,7 @@
     ],
     "in_pool": true,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "qvac/VisionPsy2-850M-GGUF",
@@ -950,7 +950,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "thinkingmachines/Inkling-2-Small",
@@ -965,7 +965,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "AminiTech/Soma-1X-lite",
@@ -980,7 +980,7 @@
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ]
  },

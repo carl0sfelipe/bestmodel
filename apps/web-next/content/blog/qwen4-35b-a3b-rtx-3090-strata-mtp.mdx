@@ -1,0 +1,82 @@
+---
+title: "Qwen4-35B-A3B numa RTX 3090: 207 tok/s com Strata e MTP, 17 formas medidas"
+slug: "qwen4-35b-a3b-rtx-3090-strata-mtp"
+date: "2026-12-04"
+author: "Carlos Felipe"
+description: "Medimos 17 formas de rodar o Qwen4-35B-A3B (IQ3_S, versão uncensored) numa RTX 3090 24 GB. A mais rápida foi o Strata da fork qwen4-opt, com os especialistas na placa e o MTP do próprio modelo: ~207 tok/s, contra ~122 do llama.cpp."
+tags:
+  - "LLM local"
+  - "GPU"
+  - "MoE"
+  - "bestmodel.run"
+keywords:
+  - "qwen4 35b a3b"
+  - "rtx 3090"
+  - "strata"
+  - "llama.cpp"
+  - "MTP"
+  - "speculative decoding"
+  - "tok/s"
+canonical: "https://bestmodel.run/blog/qwen4-35b-a3b-rtx-3090-strata-mtp"
+---
+
+# Qwen4-35B-A3B numa RTX 3090: 207 tok/s com Strata e MTP, 17 formas medidas
+
+O Qwen4-35B-A3B é um MoE: 35 bilhões de parâmetros, mas só cerca de 3 bilhões ativos por token (8 de 256 especialistas). Isso o torna um ótimo candidato para uma placa de 24 GB, desde que os pesos certos fiquem no lugar certo. Medimos 17 formas de rodá-lo numa RTX 3090. Todos os números deste post foram medidos na mesma máquina, sem extrapolação.
+
+**Resumo:** o Strata (fork `qwen4-opt`), com todos os especialistas na placa e o MTP do próprio modelo chutando 3 tokens à frente, fez **~207 tok/s**. O melhor caminho do llama.cpp fez ~122 tok/s com MTP e ~105 sem. O llama.cpp continua mais rápido para ler prompt grande e para carregar.
+
+## O cenário
+
+- **Máquina:** RTX 3090 24 GB (PCIe 3.0 x16, 13,1 GB/s medidos), Ryzen 5 3500X, 31 GB DDR4, um HD de 6 TB e um NVMe sem DRAM.
+- **Modelo:** `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF`, arquivo `AD-IQ3_S` (31,1 GB). São 16,4 GB de especialistas, 3,1 GB de partes densas e 11,5 GB de tabela de n-gramas (PLE). A PLE é lida linha a linha a cada token, então pode ficar fora da placa.
+- **Teste:** decode guloso, prompt de 14 tokens, 200 tokens gerados, 3 repetições, mais um prompt de ~2 mil tokens para o prefill.
+
+## Placa inteira livre
+
+| Runner e configuração | Decode (tok/s) | Prefill (~2 mil tokens) | Como roda |
+|---|---|---|---|
+| **Strata `qwen4-opt`, MTP janela 3** | **~207** (200 / 205 / 215) | 2.045 | Os 10.240 especialistas ficam na placa (14,5 GB) e a PLE fica no NVMe. A camada MTP do modelo propõe 3 tokens e a placa confere de uma vez; 65–72% são aceitos. |
+| Strata, MTP janela 4 | ~197 | 2.050 | Igual, com 4 tokens propostos. Mais propostas erram. |
+| Strata, MTP janela 6 | ~187 | — | Igual, com 6. |
+| Strata sem MTP | ~154 | 2.045 | Mesma colocação; só o rascunho simples, que repete trechos do texto. |
+| llama.cpp, MTP n-max 3 | ~122 | 2.827 | GGUF único, todas as camadas na placa, PLE fora (`--lazy-mode on`). O MTP acerta 44–46%. |
+| llama.cpp, MTP n-max 4 | ~111 | 2.782 | Igual, com 4. |
+| llama.cpp sem MTP | ~105 | **2.937** | O caminho padrão. Carrega em 6 s. |
+| llama.cpp, cache de especialistas | ~66 | — | Só os especialistas mais usados na placa; o resto na RAM. |
+| llama.cpp, especialistas na CPU | 10,9 | — | Atenção na placa, especialistas na CPU. |
+
+Com e sem MTP, os primeiros tokens gerados são idênticos nos dois runners: a especulação muda a velocidade, não o texto.
+
+## Placa dividida com outro servidor (18 GB livres)
+
+| Runner e configuração | Decode (tok/s) | Como roda |
+|---|---|---|
+| **Strata, cache automático, MTP janela 3** | **137–196** (~163) | Cabem de 8.700 a 9.100 dos 10.240 especialistas. Os que faltam rodam na CPU, e o cache aprende quais manter na placa. |
+| Strata, cache automático, sem MTP | ~125 | Igual, sem MTP. |
+| llama.cpp, tudo na placa | 94,8 | Para caber, o contexto cai para 14.336 tokens. |
+| llama.cpp, cache de especialistas | 57,6–60,1 | Contexto de 32 mil tokens. |
+| llama.cpp, 7 camadas de especialistas na CPU | 29,9 | — |
+| llama.cpp, especialistas na CPU | 7,2 | — |
+
+## O disco importa mais do que parecia
+
+O mesmo arquivo num HD mecânico foi inutilizável em todo caminho que lê da RAM ou do disco: 1,26 tok/s no llama.cpp com especialistas na CPU (3 minutos só para carregar) e 9,8–18,6 tok/s no Strata com a PLE no HD. O Strata mediu 238 leituras aleatórias por segundo nesse disco. No NVMe, as mesmas configurações rodaram nas velocidades das tabelas. Se o seu modelo tem PLE, ela precisa estar num SSD.
+
+## O que precisa para rodar o Strata
+
+- O Strata oficial 0.2.25 recusa o Qwen4. Quem roda é a fork `alesha-pro/Strata`, branch `qwen4-opt`.
+- O README da fork omite duas opções de build: `-DSTRATA_ENABLE_CUDA=ON -DSTRATA_GEOMETRY=q4_lite`. Sem `q4_lite`, o motor recusa o modelo com "expert geometry is not whole blocks".
+- A partir do GGUF único é preciso preparar: o tronco de 40 camadas, o pack de especialistas, o MTP tirado da camada 40 do próprio arquivo, um perfil 40×256 e um GGUF só com a PLE. Leva alguns minutos; a carga do motor leva ~165 s.
+
+## O que não foi medido
+
+- Qualidade das respostas. Só conferimos que o MTP não muda o texto guloso.
+- Mais de um pedido ao mesmo tempo. Todos os números são de um pedido por vez.
+- O 319,6 tok/s divulgado pelo autor da fork é de outro arquivo (UD-IQ4_XS da Unsloth, modelo base). Sem MTP, ele mediu 181. Não é o mesmo experimento.
+
+## Teste você mesmo
+
+Esse modelo está no ar no [llms.surf cloud](https://cloud.llms.surf), rodando exatamente a configuração vencedora (pela API, medimos 199,7 tok/s). Quem quiser testar pode [mandar uma mensagem no WhatsApp](https://wa.me/5522981078606?text=Oi%21%20Quero%20uma%20chave%20de%20API%20tempor%C3%A1ria%20para%20testar%20o%20Qwen4%20no%20llms.surf) pedindo uma chave de API temporária.
+
+A medição completa, com os comandos para reproduzir, está em `docs/measurements/2026-12-04-qwen4-35b-a3b-3090-runners.md` no repositório do bestmodel.run. O comando `benchmark-probe sweetspot` agora mede sozinho as colocações de especialistas de um MoE no llama.cpp e diz qual é a mais rápida na sua placa. Se você rodou esse modelo em outro hardware, envie a medição em `/submit`.

@@ -29,8 +29,9 @@ jobs:
           python-version: "3.12"
       - name: Carry first-seen state from the last run
         run: |
-          if git ls-remote --exit-code --heads origin release-radar >/dev/null; then
-            git fetch origin release-radar
+          # exact ref: "--heads origin release-radar" also matches feat/release-radar
+          if git ls-remote --exit-code origin refs/heads/release-radar >/dev/null; then
+            git fetch origin refs/heads/release-radar:refs/remotes/origin/release-radar
             git checkout origin/release-radar -- data/release-radar || true
           fi
       - name: Scan the Hub

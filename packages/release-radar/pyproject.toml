@@ -1,0 +1,6 @@
+[project]
+name = "release-radar"
+version = "0.1.0"
+description = "New open-weight model releases per intent, from the Hugging Face Hub API"
+requires-python = ">=3.11"
+dependencies = []

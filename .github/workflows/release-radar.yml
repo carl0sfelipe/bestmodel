@@ -1,0 +1,56 @@
+# Daily release radar (packages/release-radar): new open-weight releases per intent from the
+# Hugging Face Hub. The result lives on the `release-radar` branch and one PR keeps it in view;
+# merging that PR is how a radar snapshot reaches main. Nothing here touches the measured pool.
+name: release-radar
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Carry first-seen state from the last run
+        run: |
+          if git ls-remote --exit-code --heads origin release-radar >/dev/null; then
+            git fetch origin release-radar
+            git checkout origin/release-radar -- data/release-radar || true
+          fi
+      - name: Scan the Hub
+        run: python packages/release-radar/src/release_radar.py --out data/release-radar
+      - name: Job summary
+        run: cat data/release-radar/RADAR.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to the release-radar branch and keep one PR open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "release-radar"
+          git config user.email "release-radar@users.noreply.github.com"
+          git switch -C release-radar
+          git add data/release-radar
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          new=$(python3 -c "import json;d=json.load(open('data/release-radar/radar.json'));print(sum(r['new'] for rows in d['intents'].values() for r in rows))")
+          git commit -m "data(radar): ${new} new release(s) on $(date -u +%F)"
+          git push --force origin release-radar
+          if [ "$(gh pr view release-radar --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit release-radar --body-file data/release-radar/RADAR.md
+          else
+            gh pr create --base main --head release-radar --title "Release radar" --body-file data/release-radar/RADAR.md
+          fi

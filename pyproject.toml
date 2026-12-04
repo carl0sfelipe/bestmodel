@@ -31,4 +31,5 @@ pythonpath = [
     "apps/intake-worker/src",
     "packages/fake-adapters/src",
     "packages/harvester/src",
+    "packages/release-radar/src",
 ]

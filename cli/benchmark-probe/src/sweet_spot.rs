@@ -38,6 +38,9 @@ pub struct KvCandidate {
     /// None = not even the minimum fit context keeps every layer on the GPU.
     pub max_gpu_ctx: Option<u64>,
     pub points: Vec<DepthPoint>,
+    /// Set when the fit said "fits" but the measurement failed (the fit is then dropped).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bench_error: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -56,6 +59,9 @@ pub struct SweetSpotReport {
     pub min_ctx: u64,
     pub candidates: Vec<KvCandidate>,
     pub recommended: Option<Recommendation>,
+    /// Mixture-of-experts GGUF: measured expert placements (see moe_paths).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub moe: Option<crate::moe_paths::MoeReport>,
 }
 
 pub struct SweetSpotRun {
@@ -67,6 +73,10 @@ pub struct SweetSpotRun {
     pub min_ctx: u64,
     pub threads: Option<u32>,
     pub measure: bool,
+    /// VRAM kept for KV cache + compute buffers when planning MoE paths.
+    pub moe_reserve_mib: u64,
+    /// Interleaved repeats per MoE path.
+    pub moe_reps: u32,
 }
 
 /// `llama-fit-params` prints the fitted CLI arguments as its last stdout
@@ -190,6 +200,9 @@ pub fn render_text(report: &SweetSpotReport) -> String {
             Some(ctx) => out.push_str(&format!("KV {:<5} max context fully on GPU: {ctx}\n", c.kv_type)),
             None => out.push_str(&format!("KV {:<5} does not fit fully on GPU\n", c.kv_type)),
         }
+        if let Some(e) = &c.bench_error {
+            out.push_str(&format!("  fit said yes, measurement failed: {e}\n"));
+        }
         for p in &c.points {
             let fmt = |v: Option<f64>| v.map(|x| format!("{x:>7.1}")).unwrap_or_else(|| "      -".to_string());
             out.push_str(&format!(
@@ -199,6 +212,9 @@ pub fn render_text(report: &SweetSpotReport) -> String {
                 fmt(p.decode_tok_s)
             ));
         }
+    }
+    if let Some(m) = &report.moe {
+        out.push_str(&crate::moe_paths::render_text(m));
     }
     match &report.recommended {
         Some(r) => out.push_str(&format!(
@@ -231,16 +247,41 @@ pub fn resolve_bin_dir(explicit: Option<&Path>) -> Result<PathBuf, String> {
 
 pub fn run(cfg: &SweetSpotRun) -> Result<SweetSpotReport, String> {
     let model = cfg.model.display().to_string();
+    let layout = crate::gguf_layout::read_layout(&cfg.model).ok();
     let mut candidates = Vec::new();
     for kv in &cfg.kv_types {
         let max_gpu_ctx = fit_ctx(cfg, kv)?;
-        let points = match (cfg.measure, max_gpu_ctx) {
-            (true, Some(ctx)) => bench_depths(cfg, kv, &depth_plan(ctx))?,
-            _ => Vec::new(),
+        let (points, bench_error) = match (cfg.measure, max_gpu_ctx) {
+            (true, Some(ctx)) => match bench_depths(cfg, kv, &depth_plan(ctx)) {
+                Ok(p) => (p, None),
+                // llama-fit-params can be optimistic (measured 2026-12-04: Qwen4-35B-A3B
+                // "fits" at 17,408 tokens on 18 GB free, llama-bench then hits a CUDA OOM).
+                // A failed bench drops that fit instead of aborting the whole report.
+                Err(e) => (Vec::new(), Some(e)),
+            },
+            _ => (Vec::new(), None),
         };
-        candidates.push(KvCandidate { kv_type: kv.clone(), max_gpu_ctx, points });
+        let max_gpu_ctx = if bench_error.is_some() { None } else { max_gpu_ctx };
+        candidates.push(KvCandidate { kv_type: kv.clone(), max_gpu_ctx, points, bench_error });
     }
-    let recommended = choose(&candidates, cfg.min_ctx, &model, cfg.ubatch);
+    let mut recommended = choose(&candidates, cfg.min_ctx, &model, cfg.ubatch);
+
+    let moe = match layout {
+        Some(l) if l.is_moe() && cfg.measure => Some(crate::moe_paths::run(&crate::moe_paths::MoeRun {
+            model: &cfg.model,
+            bin_dir: &cfg.bin_dir,
+            layout: l,
+            ctx: cfg.min_ctx,
+            reserve_mib: cfg.moe_reserve_mib,
+            reps: cfg.moe_reps,
+            ngen: MOE_GEN_TOKENS,
+            threads: cfg.threads,
+        })?),
+        _ => None,
+    };
+    if let Some(m) = &moe {
+        recommended = merge_moe_recommendation(recommended, &candidates, cfg.min_ctx, m);
+    }
     Ok(SweetSpotReport {
         model,
         ubatch: cfg.ubatch,
@@ -248,6 +289,74 @@ pub fn run(cfg: &SweetSpotRun) -> Result<SweetSpotReport, String> {
         min_ctx: cfg.min_ctx,
         candidates,
         recommended,
+        moe,
+    })
+}
+
+const MOE_GEN_TOKENS: u32 = 128;
+
+/// For a MoE model two measurements compete: the KV pick (every layer on the
+/// GPU, llama-bench at depth 0) and the fastest MoE placement (llama-completion
+/// at `--min-ctx`). The KV pick wins when it reaches `--min-ctx` and decodes at
+/// least as fast. Otherwise the MoE placement wins, and the reason still names
+/// the all-on-GPU alternative with its context ceiling, so the trade (speed vs
+/// context) is visible instead of silent. Measured 2026-12-04, RTX 3090 with
+/// another server holding 5.5 GB: Qwen4-35B-A3B fits fully on the GPU up to
+/// 14,336 tokens at ~95 tok/s, while at 32,768 the best placement is
+/// moe-cache at 60 tok/s.
+pub fn merge_moe_recommendation(
+    kv_pick: Option<Recommendation>,
+    candidates: &[KvCandidate],
+    min_ctx: u64,
+    moe: &crate::moe_paths::MoeReport,
+) -> Option<Recommendation> {
+    let (Some(best), Some(cmd)) = (&moe.best, &moe.server_command) else {
+        return kv_pick;
+    };
+    let path = moe.paths.iter().find(|p| &p.label == best)?;
+    let moe_tok_s = path.decode_tok_s.unwrap_or(0.0);
+    let kv_tok_s = kv_pick.as_ref().and_then(|k| {
+        candidates
+            .iter()
+            .find(|c| c.kv_type == k.kv_type)
+            .and_then(|c| c.points.iter().find(|p| p.depth == 0))
+            .and_then(|p| p.decode_tok_s)
+    });
+    if let (Some(k), Some(kv_t)) = (&kv_pick, kv_tok_s) {
+        if k.ctx >= min_ctx && kv_t >= moe_tok_s {
+            let mut k = k.clone();
+            k.reason = format!(
+                "{}; every layer on the GPU decodes {kv_t:.1} tok/s, faster than the best MoE placement ({best} {moe_tok_s:.1})",
+                k.reason
+            );
+            return Some(k);
+        }
+    }
+    let others: Vec<String> = moe
+        .paths
+        .iter()
+        .filter(|p| &p.label != best)
+        .map(|p| match p.decode_tok_s {
+            Some(t) => format!("{} {t:.1}", p.label),
+            None => format!("{} failed", p.label),
+        })
+        .collect();
+    let alternative = match (&kv_pick, kv_tok_s) {
+        (Some(k), Some(kv_t)) if k.ctx < min_ctx => format!(
+            ". If {} tokens of context are enough, every layer fits on the GPU at {kv_t:.1} tok/s: {}",
+            k.ctx, k.server_command
+        ),
+        _ => String::new(),
+    };
+    Some(Recommendation {
+        kv_type: "f16".into(),
+        ctx: moe.ctx,
+        reason: format!(
+            "MoE model: fastest measured expert placement at --min-ctx {} is {best} at {moe_tok_s:.1} tok/s decode (others: {}){alternative}",
+            moe.ctx,
+            if others.is_empty() { "none".into() } else { others.join(", ") }
+        ),
+        server_command: cmd.clone(),
     })
 }
 
@@ -318,8 +427,60 @@ mod tests {
         }
     }
 
+    fn moe_report(best: &str, tok_s: f64) -> crate::moe_paths::MoeReport {
+        let layout = crate::gguf_layout::GgufLayout {
+            architecture: "qwen4exp".into(), expert_count: 256, expert_used_count: 8, block_count: 40,
+            file_bytes: 0, expert_bytes: 1, ple_bytes: 0, dense_bytes: 1, expert_bytes_per_layer: vec![],
+        };
+        crate::moe_paths::MoeReport {
+            layout, free_vram_mib: 18_204, reserve_mib: 2048, ctx: 32_768, lazy_ple: true,
+            paths: vec![crate::moe_paths::PathResult {
+                label: best.into(), args: vec![], planned_vram_mib: 0, decode_runs: vec![Some(tok_s)],
+                decode_tok_s: Some(tok_s), prefill_tok_s: None, hit_rate: None, error: None,
+            }],
+            best: Some(best.into()),
+            server_command: Some(format!("llama-server --{best}")),
+        }
+    }
+
+    fn measured(kv: &str, ctx: u64, d0: f64) -> KvCandidate {
+        KvCandidate {
+            kv_type: kv.into(), max_gpu_ctx: Some(ctx),
+            points: vec![DepthPoint { depth: 0, prefill_tok_s: None, decode_tok_s: Some(d0) }], bench_error: None,
+        }
+    }
+
+    #[test]
+    fn moe_wins_below_min_ctx_but_names_the_gpu_alternative() {
+        // measured 2026-12-04: 14,336 tokens fully on GPU at ~95 tok/s vs moe-cache 60 at 32,768
+        let cands = vec![measured("f16", 14_336, 94.8)];
+        let kv = choose(&cands, 32_768, "m.gguf", 128);
+        let r = merge_moe_recommendation(kv, &cands, 32_768, &moe_report("moe-cache-13056", 60.1)).unwrap();
+        assert_eq!(r.server_command, "llama-server --moe-cache-13056");
+        assert!(r.reason.contains("14336 tokens of context are enough"), "{}", r.reason);
+        assert!(r.reason.contains("94.8"));
+    }
+
+    #[test]
+    fn gpu_wins_when_it_reaches_min_ctx_and_is_faster() {
+        let cands = vec![measured("f16", 236_032, 103.4)];
+        let kv = choose(&cands, 32_768, "m.gguf", 128);
+        let r = merge_moe_recommendation(kv, &cands, 32_768, &moe_report("moe-cache-15616", 66.2)).unwrap();
+        assert!(r.server_command.starts_with("llama-server -m m.gguf"), "{}", r.server_command);
+        assert!(r.reason.contains("faster than the best MoE placement"));
+    }
+
+    #[test]
+    fn moe_wins_when_faster_even_if_gpu_reaches_min_ctx() {
+        let cands = vec![measured("f16", 65_536, 50.0)];
+        let kv = choose(&cands, 32_768, "m.gguf", 128);
+        let r = merge_moe_recommendation(kv, &cands, 32_768, &moe_report("all-gpu", 109.0)).unwrap();
+        assert_eq!(r.server_command, "llama-server --all-gpu");
+        assert!(!r.reason.contains("tokens of context are enough"));
+    }
+
     fn cand(kv: &str, ctx: Option<u64>) -> KvCandidate {
-        KvCandidate { kv_type: kv.to_string(), max_gpu_ctx: ctx, points: vec![] }
+        KvCandidate { kv_type: kv.to_string(), max_gpu_ctx: ctx, points: vec![], bench_error: None }
     }
 
     #[test]

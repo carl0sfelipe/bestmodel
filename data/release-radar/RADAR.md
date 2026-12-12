@@ -1,110 +1,112 @@
-# Release radar — 2026-12-04
+# Release radar — 2026-12-12
 
 Open-weight releases per intent from the Hugging Face Hub (trending and newest, originals only).
 A discovery list, not a measurement: nothing here is a bestmodel.run number.
 
-## chat (15 releases, 15 new)
+## chat (15 releases, 1 new)
 
 | | Repo | Created | Likes | Trending | License | In pool |
 |---|---|---|---|---|---|---|
-| 🆕 | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) | 2026-11-23 | 2176 | 1817 | other | no |
-| 🆕 | [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b) | 2026-09-27 | 468 | 353 | apache-2.0 | no |
-| 🆕 | [openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) | 2026-11-18 | 618 | 175.5 | apache-2.0 | no |
-| 🆕 | [RecursiveSI/flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1) | 2026-12-02 | 160 | 127 | apache-2.0 | no |
-| 🆕 | [MinimaLabs/KLM-1.6-Chat](https://huggingface.co/MinimaLabs/KLM-1.6-Chat) | 2026-11-28 | 117 | 87 | apache-2.0 | no |
-| 🆕 | [InfiX-ai/InfiX-V1-base](https://huggingface.co/InfiX-ai/InfiX-V1-base) | 2026-11-20 | 125 | 50 | mit | no |
-| 🆕 | [baidu/ERNIE-5.5-Flash-Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) | 2026-11-23 | 425 | 34 | apache-2.0 | no |
-| 🆕 | [black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b) | 2026-12-04 | 34 | 34 | cc-by-nc-4.0 | no |
-| 🆕 | [inclusionAI/LingSante-3.1-flash](https://huggingface.co/inclusionAI/LingSante-3.1-flash) | 2026-11-19 | 201 | 33 | mit | no |
-| 🆕 | [ukisai/Swift-Inkling-2-GSQ-RCO-GGUF](https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF) | 2026-11-30 | 33 | 33 | apache-2.0 | no |
-| 🆕 | [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B) | 2026-10-19 | 990 | 32 | apache-2.0 | no |
-| 🆕 | [allenai/olmicro-275m-base](https://huggingface.co/allenai/olmicro-275m-base) | 2026-11-15 | 32 | 32 | apache-2.0 | no |
-| 🆕 | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) | 2026-10-05 | 698 | 31 | other | no |
-| 🆕 | [ai-sage/GigaChat4-37B-A4B-GGUF](https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF) | 2026-11-22 | 168 | 29.5 | other | no |
-| 🆕 | [soketlabs/EKA-1](https://huggingface.co/soketlabs/EKA-1) | 2026-11-30 | 32 | 29 | apache-2.0 | no |
+|  | [Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) | 2026-12-08 | 1084 | 493 | apache-2.0 | no |
+|  | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) | 2026-11-23 | 3060 | 382 | other | no |
+|  | [openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) | 2026-11-18 | 1278 | 232 | apache-2.0 | no |
+|  | [black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b) | 2026-12-04 | 590 | 223 | cc-by-nc-4.0 | no |
+|  | [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b) | 2026-09-27 | 935 | 130 | apache-2.0 | no |
+|  | [Zyphra/ZAYA1.5-8B-Diffusion](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion) | 2026-12-09 | 104 | 83 | apache-2.0 | no |
+|  | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB) | 2026-11-18 | 101 | 52 | other | no |
+|  | [rwb-ai/BerryLM-OS](https://huggingface.co/rwb-ai/BerryLM-OS) | 2026-10-02 | 52 | 50 | apache-2.0 | no |
+|  | [soketlabs/EKA-1](https://huggingface.co/soketlabs/EKA-1) | 2026-11-30 | 117 | 47 | apache-2.0 | no |
+|  | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) | 2026-08-25 | 2572 | 44 | other | no |
+|  | [internlm/Sage-Evolve-35B](https://huggingface.co/internlm/Sage-Evolve-35B) | 2026-12-03 | 45 | 44 | mit | no |
+|  | [Rhine-AI/basil-1b](https://huggingface.co/Rhine-AI/basil-1b) | 2026-12-08 | 44 | 44 | — | no |
+|  | [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) | 2026-10-23 | 1438 | 39 | other | no |
+| 🆕 | [ego-ai/Gemma-4-31B-Persona-Voice-GGUF](https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF) | 2026-12-10 | 39 | 39 | apache-2.0 | no |
+|  | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) | 2026-10-05 | 774 | 36 | other | no |
 
-## code (0 releases, 0 new)
-
-| | Repo | Created | Likes | Trending | License | In pool |
-|---|---|---|---|---|---|---|
-
-## image (15 releases, 15 new)
+## code (1 releases, 1 new)
 
 | | Repo | Created | Likes | Trending | License | In pool |
 |---|---|---|---|---|---|---|
-| 🆕 | [inclusionAI/Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) | 2026-11-25 | 382 | 196 | mit | no |
-| 🆕 | [nvidia/Nemotron-Labs-Image-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) | 2026-09-24 | 514 | 174 | other | no |
-| 🆕 | [sensenova/SenseNova-U1.6-8B-MoT](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT) | 2026-11-16 | 94 | 33 | apache-2.0 | no |
-| 🆕 | [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) | 2026-09-14 | 3723 | 32 | other | no |
-| 🆕 | [GrayShine/WeGen2](https://huggingface.co/GrayShine/WeGen2) | 2026-11-17 | 25 | 25 | — | no |
-| 🆕 | [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 2026-11-03 | 1588 | 24 | other | no |
-| 🆕 | [OpenMOSS-Team/MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT) | 2026-10-11 | 993 | 22 | apache-2.0 | no |
-| 🆕 | [Retro-Diffusion/rd-flow-64](https://huggingface.co/Retro-Diffusion/rd-flow-64) | 2026-11-24 | 63 | 18 | other | no |
-| 🆕 | [PrunaAI/P-Image-OSS-Comfy](https://huggingface.co/PrunaAI/P-Image-OSS-Comfy) | 2026-10-28 | 348 | 13 | other | no |
-| 🆕 | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) | 2026-10-09 | 1104 | 11 | other | no |
-| 🆕 | [OpenMOSS-Team/MOSS-Image-Base](https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base) | 2026-10-11 | 690 | 10 | apache-2.0 | no |
-| 🆕 | [Pinkstack/LiliPixel-V1-190M](https://huggingface.co/Pinkstack/LiliPixel-V1-190M) | 2026-11-19 | 71 | 8 | openmdw-1.1 | no |
-| 🆕 | [briaai/Fibo-2.0-dev](https://huggingface.co/briaai/Fibo-2.0-dev) | 2026-10-18 | 234 | 6 | other | no |
-| 🆕 | [inclusionAI/Ming-Image-0.1-Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design) | 2026-09-17 | 439 | 3 | mit | no |
-| 🆕 | [Qwen/Qwen-Image-2.1-PE-T2I](https://huggingface.co/Qwen/Qwen-Image-2.1-PE-T2I) | 2026-09-20 | 73 | 3 | other | no |
+| 🆕 | [DuoNeural/LFM2.5-8B-A1B-Hermes-Agentic-Coder-Abliterated-v3-GGUF](https://huggingface.co/DuoNeural/LFM2.5-8B-A1B-Hermes-Agentic-Coder-Abliterated-v3-GGUF) | 2026-09-18 | 22 | 1.4 | apache-2.0 | no |
 
-## audio (8 releases, 8 new)
+## image (12 releases, 0 new)
 
 | | Repo | Created | Likes | Trending | License | In pool |
 |---|---|---|---|---|---|---|
-| 🆕 | [BreezeBlue/Breeze-TTS-2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) | 2026-08-25 | 1006 | 17 | other | no |
-| 🆕 | [Edge0/Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | 2026-10-14 | 426 | 5 | apache-2.0 | no |
-| 🆕 | [KittenML/kitten-tts-2](https://huggingface.co/KittenML/kitten-tts-2) | 2026-09-30 | 232 | 5 | other | no |
-| 🆕 | [inclusionAI/Ming-3.0-tts-tiny](https://huggingface.co/inclusionAI/Ming-3.0-tts-tiny) | 2026-09-22 | 69 | 4 | mit | no |
-| 🆕 | [KittenML/kitten-tts-2-mini](https://huggingface.co/KittenML/kitten-tts-2-mini) | 2026-11-13 | 66 | 4 | apache-2.0 | no |
-| 🆕 | [KittenML/kitten-tts-2-pico](https://huggingface.co/KittenML/kitten-tts-2-pico) | 2026-11-13 | 22 | 4 | apache-2.0 | no |
-| 🆕 | [inclusionAI/Ming-3.0-tts-0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | 2026-09-22 | 244 | 3 | mit | no |
-| 🆕 | [Aratako/Irodori-TTS-v4-Large](https://huggingface.co/Aratako/Irodori-TTS-v4-Large) | 2026-09-27 | 101 | 3 | gemma | no |
+|  | [inclusionAI/Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) | 2026-11-25 | 511 | 39 | mit | no |
+|  | [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) | 2026-09-14 | 3773 | 34 | other | no |
+|  | [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 2026-11-03 | 1633 | 31 | other | no |
+|  | [nvidia/Nemotron-Labs-Image-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) | 2026-09-24 | 635 | 19 | other | no |
+|  | [GrayShine/WeGen2](https://huggingface.co/GrayShine/WeGen2) | 2026-11-17 | 41 | 15 | — | no |
+|  | [OpenMOSS-Team/MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT) | 2026-10-11 | 1008 | 14 | apache-2.0 | no |
+|  | [OpenMOSS-Team/MOSS-Image-Base](https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base) | 2026-10-11 | 703 | 12 | apache-2.0 | no |
+|  | [sensenova/SenseNova-U1.6-8B-MoT](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT) | 2026-11-16 | 106 | 12 | apache-2.0 | no |
+|  | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) | 2026-10-09 | 1121 | 10 | other | no |
+|  | [Retro-Diffusion/rd-flow-64](https://huggingface.co/Retro-Diffusion/rd-flow-64) | 2026-11-24 | 77 | 10 | other | no |
+|  | [PrunaAI/P-Image-OSS-Comfy](https://huggingface.co/PrunaAI/P-Image-OSS-Comfy) | 2026-10-28 | 355 | 4 | other | no |
+|  | [Pinkstack/LiliPixel-V1-190M](https://huggingface.co/Pinkstack/LiliPixel-V1-190M) | 2026-11-19 | 75 | 4 | openmdw-1.1 | no |
 
-## music (1 releases, 1 new)
-
-| | Repo | Created | Likes | Trending | License | In pool |
-|---|---|---|---|---|---|---|
-| 🆕 | [m-a-p/YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B) | 2026-09-09 | 1215 | 16 | cc-by-nc-4.0 | no |
-
-## video (6 releases, 6 new)
+## audio (5 releases, 0 new)
 
 | | Repo | Created | Likes | Trending | License | In pool |
 |---|---|---|---|---|---|---|
-| 🆕 | [IFM/PAN2](https://huggingface.co/IFM/PAN2) | 2026-10-07 | 208 | 5 | apache-2.0 | no |
-| 🆕 | [kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD](https://huggingface.co/kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD) | 2026-10-29 | 23 | 5 | mit | no |
-| 🆕 | [kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers) | 2026-09-09 | 38 | 2 | mit | no |
-| 🆕 | [kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers) | 2026-09-09 | 34 | 2 | mit | no |
-| 🆕 | [wanvideo/wan-3-0-video](https://huggingface.co/wanvideo/wan-3-0-video) | 2026-09-04 | 58 | 1 | — | no |
-| 🆕 | [zuanfilm/H3_HD_2K_Detailer](https://huggingface.co/zuanfilm/H3_HD_2K_Detailer) | 2026-08-24 | 41 | 1 | mit | no |
+|  | [Aratako/Irodori-TTS-v5-Small](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) | 2026-12-07 | 243 | 108 | mit | no |
+|  | [inclusionAI/Ming-3.0-tts-0.5B](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | 2026-09-22 | 258 | 14 | mit | no |
+|  | [BreezeBlue/Breeze-TTS-2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) | 2026-08-25 | 1018 | 11 | other | no |
+|  | [inclusionAI/Ming-3.0-tts-tiny](https://huggingface.co/inclusionAI/Ming-3.0-tts-tiny) | 2026-09-22 | 73 | 4 | mit | no |
+|  | [Edge0/Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) | 2026-10-14 | 430 | 3 | apache-2.0 | no |
 
-## image-to-3d (4 releases, 4 new)
-
-| | Repo | Created | Likes | Trending | License | In pool |
-|---|---|---|---|---|---|---|
-| 🆕 | [speridlabs/idol](https://huggingface.co/speridlabs/idol) | 2026-10-28 | 1905 | 21 | apache-2.0 | no |
-| 🆕 | [hi3d-official/Hi3Dv1.0](https://huggingface.co/hi3d-official/Hi3Dv1.0) | 2026-10-16 | 186 | 5 | other | no |
-| 🆕 | [hyz317/HairDeck](https://huggingface.co/hyz317/HairDeck) | 2026-10-27 | 96 | 5 | apache-2.0 | no |
-| 🆕 | [speridlabs/idol-turbo](https://huggingface.co/speridlabs/idol-turbo) | 2026-11-03 | 63 | 1 | apache-2.0 | no |
-
-## vision (15 releases, 15 new)
+## music (1 releases, 0 new)
 
 | | Repo | Created | Likes | Trending | License | In pool |
 |---|---|---|---|---|---|---|
-| 🆕 | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 2026-12-03 | 3772 | 3477 | apache-2.0 | no |
-| 🆕 | [baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) | 2026-11-25 | 1739 | 1467 | mit | no |
-| 🆕 | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | 2026-11-17 | 4109 | 799 | apache-2.0 | no |
-| 🆕 | [ibm-granite/granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b) | 2026-11-23 | 467 | 376 | apache-2.0 | no |
-| 🆕 | [google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) | 2026-12-01 | 213 | 195 | other | no |
-| 🆕 | [PaddlePaddle/PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) | 2026-08-31 | 384 | 84.5 | apache-2.0 | no |
-| 🆕 | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | 2026-10-17 | 5306 | 75.5 | mit | no |
-| 🆕 | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | 2026-08-24 | 7031 | 41 | other | yes |
-| 🆕 | [caveman-so/caveling-2-mini-GGUF](https://huggingface.co/caveman-so/caveling-2-mini-GGUF) | 2026-11-30 | 127 | 40 | apache-2.0 | no |
-| 🆕 | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | 2026-11-02 | 1835 | 38.5 | other | no |
-| 🆕 | [migtissera/Tess-4.5-26B-A3B-GGUF](https://huggingface.co/migtissera/Tess-4.5-26B-A3B-GGUF) | 2026-11-27 | 40 | 38 | apache-2.0 | no |
-| 🆕 | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) | 2026-09-10 | 4943 | 34 | mit | yes |
-| 🆕 | [qvac/VisionPsy2-850M-GGUF](https://huggingface.co/qvac/VisionPsy2-850M-GGUF) | 2026-10-15 | 33 | 32 | apache-2.0 | no |
-| 🆕 | [thinkingmachines/Inkling-2-Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) | 2026-11-04 | 665 | 30.5 | apache-2.0 | no |
-| 🆕 | [AminiTech/Soma-1X-lite](https://huggingface.co/AminiTech/Soma-1X-lite) | 2026-11-25 | 44 | 29 | apache-2.0 | no |
+|  | [m-a-p/YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B) | 2026-09-09 | 1236 | 15 | cc-by-nc-4.0 | no |
+
+## video (7 releases, 1 new)
+
+| | Repo | Created | Likes | Trending | License | In pool |
+|---|---|---|---|---|---|---|
+|  | [GensPI/Vidu-S3](https://huggingface.co/GensPI/Vidu-S3) | 2026-12-02 | 595 | 319 | other | no |
+|  | [Efficient-Large-Model/SANA-Video_2.5](https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5) | 2026-11-30 | 50 | 44 | apache-2.0 | no |
+| 🆕 | [CCP6/DopeRef](https://huggingface.co/CCP6/DopeRef) | 2026-12-10 | 22 | 22 | other | no |
+|  | [IFM/PAN2](https://huggingface.co/IFM/PAN2) | 2026-10-07 | 220 | 9 | apache-2.0 | no |
+|  | [wanvideo/wan-3-0-video](https://huggingface.co/wanvideo/wan-3-0-video) | 2026-09-04 | 63 | 5 | — | no |
+|  | [kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers) | 2026-09-09 | 41 | 3 | mit | no |
+|  | [VAST-AI/EdenLive](https://huggingface.co/VAST-AI/EdenLive) | 2026-10-12 | 29 | 3 | other | no |
+
+## image-to-3d (10 releases, 0 new)
+
+| | Repo | Created | Likes | Trending | License | In pool |
+|---|---|---|---|---|---|---|
+|  | [facebook/grog3d](https://huggingface.co/facebook/grog3d) | 2026-11-26 | 217 | 156 | fair-noncommercial-research-license | no |
+|  | [tazmannner/H3-Image-to-Splat](https://huggingface.co/tazmannner/H3-Image-to-Splat) | 2026-12-07 | 82 | 56 | mit | no |
+|  | [wushuang98/Direct3D-V3](https://huggingface.co/wushuang98/Direct3D-V3) | 2026-11-19 | 56 | 41 | mit | no |
+|  | [weikaih/BLIP-3D](https://huggingface.co/weikaih/BLIP-3D) | 2026-11-30 | 29 | 28 | cc-by-nc-4.0 | no |
+|  | [speridlabs/idol](https://huggingface.co/speridlabs/idol) | 2026-10-28 | 1923 | 16 | apache-2.0 | no |
+|  | [hi3d-official/Hi3Dv1.0](https://huggingface.co/hi3d-official/Hi3Dv1.0) | 2026-10-16 | 190 | 4 | other | no |
+|  | [speridlabs/idol-turbo](https://huggingface.co/speridlabs/idol-turbo) | 2026-11-03 | 66 | 3 | apache-2.0 | no |
+|  | [hyz317/HairDeck](https://huggingface.co/hyz317/HairDeck) | 2026-10-27 | 98 | 2 | apache-2.0 | no |
+|  | [jgkwak/solv3r](https://huggingface.co/jgkwak/solv3r) | 2026-11-05 | 28 | 2 | other | no |
+|  | [AlayaLab/MeshAxiom-Base](https://huggingface.co/AlayaLab/MeshAxiom-Base) | 2026-10-15 | 20 | 1 | — | no |
+
+## vision (15 releases, 2 new)
+
+| | Repo | Created | Likes | Trending | License | In pool |
+|---|---|---|---|---|---|---|
+|  | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 2026-12-03 | 8591 | 2893 | apache-2.0 | no |
+|  | [baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) | 2026-11-25 | 3174 | 585 | mit | no |
+|  | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | 2026-11-17 | 4270 | 233 | apache-2.0 | no |
+|  | [Cactus-Compute/mirage](https://huggingface.co/Cactus-Compute/mirage) | 2026-11-05 | 863 | 203 | apache-2.0 | no |
+|  | [google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) | 2026-12-01 | 877 | 194 | other | no |
+|  | [ibm-granite/granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b) | 2026-11-23 | 1126 | 134 | apache-2.0 | no |
+|  | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | 2026-10-17 | 5807 | 118 | mit | no |
+|  | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | 2026-11-02 | 2116 | 98 | other | no |
+|  | [PaddlePaddle/PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) | 2026-08-31 | 783 | 77 | apache-2.0 | no |
+|  | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | 2026-08-24 | 7359 | 72 | other | yes |
+| 🆕 | [thinkingmachines/Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) | 2026-12-09 | 60 | 59 | apache-2.0 | no |
+|  | [thinkingmachines/Inkling-2-Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) | 2026-11-04 | 722 | 43 | apache-2.0 | no |
+|  | [zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) | 2026-08-25 | 3296 | 42 | mit | yes |
+| 🆕 | [Cloudflare/clef-2](https://huggingface.co/Cloudflare/clef-2) | 2026-12-08 | 40 | 38 | apache-2.0 | no |
+|  | [ScarletKc/ScarletKc-3.0-Flash-GGUF](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash-GGUF) | 2026-12-05 | 26 | 24 | apache-2.0 | no |
 
 - `3d-editor` skipped: an agent driving a 3D tool (Forma); releases are tools, not model weights

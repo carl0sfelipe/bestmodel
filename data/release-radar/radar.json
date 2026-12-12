@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T18:08:34+00:00",
+ "generated_at": "2026-12-12T02:31:02+00:00",
  "source": "https://huggingface.co/api/models",
  "settings": {
   "window_days": 120,
@@ -10,579 +10,505 @@
  "intents": {
   "chat": [
    {
+    "repo": "Nanbeige/Nanbeige4.3-3B",
+    "intent": "chat",
+    "created_at": "2026-12-08T01:40:01.000Z",
+    "likes": 1084,
+    "downloads": 5992,
+    "trending": 493.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   },
+   {
     "repo": "Amazon-FMR/Ergo",
     "intent": "chat",
     "created_at": "2026-11-23T19:59:25.000Z",
-    "likes": 2176,
-    "downloads": 10312,
-    "trending": 1817.0,
+    "likes": 3060,
+    "downloads": 43114,
+    "trending": 382.0,
     "license": "other",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "google/cellgemma-e4b",
-    "intent": "chat",
-    "created_at": "2026-09-27T03:08:55.000Z",
-    "likes": 468,
-    "downloads": 6108,
-    "trending": 353.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "openbmb/MiniCPM5-15B-A2.5B",
     "intent": "chat",
     "created_at": "2026-11-18T12:49:58.000Z",
-    "likes": 618,
-    "downloads": 15,
-    "trending": 175.5,
+    "likes": 1278,
+    "downloads": 35308,
+    "trending": 232.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "RecursiveSI/flint-v1.1",
-    "intent": "chat",
-    "created_at": "2026-12-02T04:30:48.000Z",
-    "likes": 160,
-    "downloads": 693,
-    "trending": 127.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "MinimaLabs/KLM-1.6-Chat",
-    "intent": "chat",
-    "created_at": "2026-11-28T14:20:58.000Z",
-    "likes": 117,
-    "downloads": 1060,
-    "trending": 87.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "InfiX-ai/InfiX-V1-base",
-    "intent": "chat",
-    "created_at": "2026-11-20T07:33:29.000Z",
-    "likes": 125,
-    "downloads": 3662,
-    "trending": 50.0,
-    "license": "mit",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "baidu/ERNIE-5.5-Flash-Preview",
-    "intent": "chat",
-    "created_at": "2026-11-23T09:00:29.000Z",
-    "likes": 425,
-    "downloads": 10418,
-    "trending": 34.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "black-forest-labs/flung-8b",
     "intent": "chat",
     "created_at": "2026-12-04T09:17:50.000Z",
-    "likes": 34,
-    "downloads": 0,
-    "trending": 34.0,
+    "likes": 590,
+    "downloads": 4878,
+    "trending": 223.0,
     "license": "cc-by-nc-4.0",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "inclusionAI/LingSante-3.1-flash",
+    "repo": "google/cellgemma-e4b",
     "intent": "chat",
-    "created_at": "2026-11-19T04:30:30.000Z",
-    "likes": 201,
-    "downloads": 3924,
-    "trending": 33.0,
+    "created_at": "2026-09-27T03:08:55.000Z",
+    "likes": 935,
+    "downloads": 22750,
+    "trending": 130.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "Zyphra/ZAYA1.5-8B-Diffusion",
+    "intent": "chat",
+    "created_at": "2026-12-09T13:01:37.000Z",
+    "likes": 104,
+    "downloads": 246,
+    "trending": 83.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-11T02:40:07+00:00",
+    "new": false
+   },
+   {
+    "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+    "intent": "chat",
+    "created_at": "2026-11-18T20:44:14.000Z",
+    "likes": 101,
+    "downloads": 28482,
+    "trending": 52.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-07T22:54:44+00:00",
+    "new": false
+   },
+   {
+    "repo": "rwb-ai/BerryLM-OS",
+    "intent": "chat",
+    "created_at": "2026-10-02T08:47:25.000Z",
+    "likes": 52,
+    "downloads": 874,
+    "trending": 50.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   },
+   {
+    "repo": "soketlabs/EKA-1",
+    "intent": "chat",
+    "created_at": "2026-11-30T13:27:12.000Z",
+    "likes": 117,
+    "downloads": 4437,
+    "trending": 47.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "zai-org/GLM-5.3",
+    "intent": "chat",
+    "created_at": "2026-08-25T06:42:50.000Z",
+    "likes": 2572,
+    "downloads": 595514,
+    "trending": 44.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-11T02:40:07+00:00",
+    "new": false
+   },
+   {
+    "repo": "internlm/Sage-Evolve-35B",
+    "intent": "chat",
+    "created_at": "2026-12-03T10:10:04.000Z",
+    "likes": 45,
+    "downloads": 4922,
+    "trending": 44.0,
     "license": "mit",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "first_seen": "2026-12-11T02:40:07+00:00",
+    "new": false
    },
    {
-    "repo": "ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
+    "repo": "Rhine-AI/basil-1b",
     "intent": "chat",
-    "created_at": "2026-11-30T15:58:26.000Z",
-    "likes": 33,
-    "downloads": 2519,
-    "trending": 33.0,
+    "created_at": "2026-12-08T13:09:16.000Z",
+    "likes": 44,
+    "downloads": 485,
+    "trending": 44.0,
+    "license": null,
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-11T02:40:07+00:00",
+    "new": false
+   },
+   {
+    "repo": "LiquidAI/LFM3-1.7B",
+    "intent": "chat",
+    "created_at": "2026-10-23T21:35:42.000Z",
+    "likes": 1438,
+    "downloads": 160284,
+    "trending": 39.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-generation"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   },
+   {
+    "repo": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "intent": "chat",
+    "created_at": "2026-12-10T10:40:20.000Z",
+    "likes": 39,
+    "downloads": 0,
+    "trending": 39.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "XHToken/Spark-X2.6-4B",
-    "intent": "chat",
-    "created_at": "2026-10-19T03:19:51.000Z",
-    "likes": 990,
-    "downloads": 29191,
-    "trending": 32.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "allenai/olmicro-275m-base",
-    "intent": "chat",
-    "created_at": "2026-11-15T23:16:37.000Z",
-    "likes": 32,
-    "downloads": 10364,
-    "trending": 32.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
+    "first_seen": "2026-12-12T02:31:02+00:00",
     "new": true
    },
    {
     "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
     "intent": "chat",
     "created_at": "2026-10-05T04:26:43.000Z",
-    "likes": 698,
-    "downloads": 203206,
-    "trending": 31.0,
+    "likes": 774,
+    "downloads": 228074,
+    "trending": 36.0,
     "license": "other",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   }
+  ],
+  "code": [
    {
-    "repo": "ai-sage/GigaChat4-37B-A4B-GGUF",
-    "intent": "chat",
-    "created_at": "2026-11-22T23:04:23.000Z",
-    "likes": 168,
-    "downloads": 81847,
-    "trending": 29.5,
-    "license": "other",
-    "pipeline_tags": [
-     "text-generation"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "soketlabs/EKA-1",
-    "intent": "chat",
-    "created_at": "2026-11-30T13:27:12.000Z",
-    "likes": 32,
-    "downloads": 261,
-    "trending": 29.0,
+    "repo": "DuoNeural/LFM2.5-8B-A1B-Hermes-Agentic-Coder-Abliterated-v3-GGUF",
+    "intent": "code",
+    "created_at": "2026-09-18T22:10:25.000Z",
+    "likes": 22,
+    "downloads": 13280,
+    "trending": 1.4,
     "license": "apache-2.0",
     "pipeline_tags": [
      "text-generation"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
+    "first_seen": "2026-12-12T02:31:02+00:00",
     "new": true
    }
   ],
-  "code": [],
   "image": [
    {
     "repo": "inclusionAI/Ming-Image-0.2-Design",
     "intent": "image",
     "created_at": "2026-11-25T04:02:44.000Z",
-    "likes": 382,
-    "downloads": 2443,
-    "trending": 196.0,
+    "likes": 511,
+    "downloads": 4288,
+    "trending": 39.0,
     "license": "mit",
     "pipeline_tags": [
      "text-to-image"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "nvidia/Nemotron-Labs-Image-30B-A3B",
-    "intent": "image",
-    "created_at": "2026-09-24T21:13:25.000Z",
-    "likes": 514,
-    "downloads": 3877,
-    "trending": 174.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "sensenova/SenseNova-U1.6-8B-MoT",
-    "intent": "image",
-    "created_at": "2026-11-16T17:00:53.000Z",
-    "likes": 94,
-    "downloads": 1554,
-    "trending": 33.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "Qwen/Qwen-Image-2.1",
     "intent": "image",
     "created_at": "2026-09-14T03:47:26.000Z",
-    "likes": 3723,
-    "downloads": 286228,
-    "trending": 32.0,
+    "likes": 3773,
+    "downloads": 310088,
+    "trending": 34.0,
     "license": "other",
     "pipeline_tags": [
      "text-to-image"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
+   },
+   {
+    "repo": "MiniMaxAI/MiniMax-H3-Image",
+    "intent": "image",
+    "created_at": "2026-11-03T06:34:36.000Z",
+    "likes": 1633,
+    "downloads": 1219947,
+    "trending": 31.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-to-image"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "nvidia/Nemotron-Labs-Image-30B-A3B",
+    "intent": "image",
+    "created_at": "2026-09-24T21:13:25.000Z",
+    "likes": 635,
+    "downloads": 5083,
+    "trending": 19.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-to-image"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
    },
    {
     "repo": "GrayShine/WeGen2",
     "intent": "image",
     "created_at": "2026-11-17T13:51:38.000Z",
-    "likes": 25,
-    "downloads": 108,
-    "trending": 25.0,
+    "likes": 41,
+    "downloads": 521,
+    "trending": 15.0,
     "license": null,
     "pipeline_tags": [
      "text-to-image"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "MiniMaxAI/MiniMax-H3-Image",
-    "intent": "image",
-    "created_at": "2026-11-03T06:34:36.000Z",
-    "likes": 1588,
-    "downloads": 1270578,
-    "trending": 24.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "OpenMOSS-Team/MOSS-Image-SFT",
     "intent": "image",
     "created_at": "2026-10-11T07:01:17.000Z",
-    "likes": 993,
-    "downloads": 13561,
-    "trending": 22.0,
+    "likes": 1008,
+    "downloads": 12806,
+    "trending": 14.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "text-to-image"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "Retro-Diffusion/rd-flow-64",
-    "intent": "image",
-    "created_at": "2026-11-24T17:01:07.000Z",
-    "likes": 63,
-    "downloads": 6207,
-    "trending": 18.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "PrunaAI/P-Image-OSS-Comfy",
-    "intent": "image",
-    "created_at": "2026-10-28T11:26:05.000Z",
-    "likes": 348,
-    "downloads": 1632938,
-    "trending": 13.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "Qwen/Qwen-Image-2.1-Turbo",
-    "intent": "image",
-    "created_at": "2026-10-09T04:50:01.000Z",
-    "likes": 1104,
-    "downloads": 29812,
-    "trending": 11.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "OpenMOSS-Team/MOSS-Image-Base",
     "intent": "image",
     "created_at": "2026-10-11T06:49:17.000Z",
-    "likes": 690,
-    "downloads": 8047,
-    "trending": 10.0,
+    "likes": 703,
+    "downloads": 7680,
+    "trending": 12.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "text-to-image"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
+   },
+   {
+    "repo": "sensenova/SenseNova-U1.6-8B-MoT",
+    "intent": "image",
+    "created_at": "2026-11-16T17:00:53.000Z",
+    "likes": 106,
+    "downloads": 2914,
+    "trending": 12.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-to-image"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "Qwen/Qwen-Image-2.1-Turbo",
+    "intent": "image",
+    "created_at": "2026-10-09T04:50:01.000Z",
+    "likes": 1121,
+    "downloads": 30991,
+    "trending": 10.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-to-image"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "Retro-Diffusion/rd-flow-64",
+    "intent": "image",
+    "created_at": "2026-11-24T17:01:07.000Z",
+    "likes": 77,
+    "downloads": 11881,
+    "trending": 10.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-to-image"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "PrunaAI/P-Image-OSS-Comfy",
+    "intent": "image",
+    "created_at": "2026-10-28T11:26:05.000Z",
+    "likes": 355,
+    "downloads": 899605,
+    "trending": 4.0,
+    "license": "other",
+    "pipeline_tags": [
+     "text-to-image"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
    },
    {
     "repo": "Pinkstack/LiliPixel-V1-190M",
     "intent": "image",
     "created_at": "2026-11-19T16:48:00.000Z",
-    "likes": 71,
-    "downloads": 1083,
-    "trending": 8.0,
+    "likes": 75,
+    "downloads": 1398,
+    "trending": 4.0,
     "license": "openmdw-1.1",
     "pipeline_tags": [
      "text-to-image"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "briaai/Fibo-2.0-dev",
-    "intent": "image",
-    "created_at": "2026-10-18T13:44:10.000Z",
-    "likes": 234,
-    "downloads": 1203,
-    "trending": 6.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "inclusionAI/Ming-Image-0.1-Design",
-    "intent": "image",
-    "created_at": "2026-09-17T07:17:31.000Z",
-    "likes": 439,
-    "downloads": 819,
-    "trending": 3.0,
-    "license": "mit",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "Qwen/Qwen-Image-2.1-PE-T2I",
-    "intent": "image",
-    "created_at": "2026-09-20T08:45:29.000Z",
-    "likes": 73,
-    "downloads": 5059,
-    "trending": 3.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-image"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
    }
   ],
   "audio": [
    {
-    "repo": "BreezeBlue/Breeze-TTS-2",
+    "repo": "Aratako/Irodori-TTS-v5-Small",
     "intent": "audio",
-    "created_at": "2026-08-25T16:39:34.000Z",
-    "likes": 1006,
-    "downloads": 19462,
-    "trending": 17.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-speech"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "Edge0/Audio8-TTS-Realistic-Air",
-    "intent": "audio",
-    "created_at": "2026-10-14T03:02:49.000Z",
-    "likes": 426,
-    "downloads": 26933,
-    "trending": 5.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-to-speech"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "KittenML/kitten-tts-2",
-    "intent": "audio",
-    "created_at": "2026-09-30T00:43:12.000Z",
-    "likes": 232,
-    "downloads": 81119,
-    "trending": 5.0,
-    "license": "other",
-    "pipeline_tags": [
-     "text-to-speech"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "inclusionAI/Ming-3.0-tts-tiny",
-    "intent": "audio",
-    "created_at": "2026-09-22T12:46:28.000Z",
-    "likes": 69,
-    "downloads": 8481,
-    "trending": 4.0,
+    "created_at": "2026-12-07T14:17:43.000Z",
+    "likes": 243,
+    "downloads": 0,
+    "trending": 108.0,
     "license": "mit",
     "pipeline_tags": [
      "text-to-speech"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "KittenML/kitten-tts-2-mini",
-    "intent": "audio",
-    "created_at": "2026-11-13T03:34:38.000Z",
-    "likes": 66,
-    "downloads": 21507,
-    "trending": 4.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-to-speech"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "KittenML/kitten-tts-2-pico",
-    "intent": "audio",
-    "created_at": "2026-11-13T03:33:53.000Z",
-    "likes": 22,
-    "downloads": 6974,
-    "trending": 4.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "text-to-speech"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "first_seen": "2026-12-08T21:24:01+00:00",
+    "new": false
    },
    {
     "repo": "inclusionAI/Ming-3.0-tts-0.5B",
     "intent": "audio",
     "created_at": "2026-09-22T12:46:58.000Z",
-    "likes": 244,
-    "downloads": 17713,
-    "trending": 3.0,
+    "likes": 258,
+    "downloads": 18349,
+    "trending": 14.0,
     "license": "mit",
     "pipeline_tags": [
      "text-to-speech"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "Aratako/Irodori-TTS-v4-Large",
+    "repo": "BreezeBlue/Breeze-TTS-2",
     "intent": "audio",
-    "created_at": "2026-09-27T12:21:00.000Z",
-    "likes": 101,
-    "downloads": 0,
-    "trending": 3.0,
-    "license": "gemma",
+    "created_at": "2026-08-25T16:39:34.000Z",
+    "likes": 1018,
+    "downloads": 17784,
+    "trending": 11.0,
+    "license": "other",
     "pipeline_tags": [
      "text-to-speech"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
+   },
+   {
+    "repo": "inclusionAI/Ming-3.0-tts-tiny",
+    "intent": "audio",
+    "created_at": "2026-09-22T12:46:28.000Z",
+    "likes": 73,
+    "downloads": 4174,
+    "trending": 4.0,
+    "license": "mit",
+    "pipeline_tags": [
+     "text-to-speech"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "Edge0/Audio8-TTS-Realistic-Air",
+    "intent": "audio",
+    "created_at": "2026-10-14T03:02:49.000Z",
+    "likes": 430,
+    "downloads": 28345,
+    "trending": 3.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-to-speech"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
    }
   ],
   "music": [
@@ -590,170 +516,275 @@
     "repo": "m-a-p/YuE2-3B",
     "intent": "music",
     "created_at": "2026-09-09T18:30:33.000Z",
-    "likes": 1215,
-    "downloads": 18981,
-    "trending": 16.0,
+    "likes": 1236,
+    "downloads": 17979,
+    "trending": 15.0,
     "license": "cc-by-nc-4.0",
     "pipeline_tags": [
      "text-to-audio"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    }
   ],
   "video": [
    {
+    "repo": "GensPI/Vidu-S3",
+    "intent": "video",
+    "created_at": "2026-12-02T06:08:10.000Z",
+    "likes": 595,
+    "downloads": 0,
+    "trending": 319.0,
+    "license": "other",
+    "pipeline_tags": [
+     "image-to-video"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-07T22:54:44+00:00",
+    "new": false
+   },
+   {
+    "repo": "Efficient-Large-Model/SANA-Video_2.5",
+    "intent": "video",
+    "created_at": "2026-11-30T10:53:11.000Z",
+    "likes": 50,
+    "downloads": 0,
+    "trending": 44.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "text-to-video"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-08T21:24:01+00:00",
+    "new": false
+   },
+   {
+    "repo": "CCP6/DopeRef",
+    "intent": "video",
+    "created_at": "2026-12-10T07:48:52.000Z",
+    "likes": 22,
+    "downloads": 1063,
+    "trending": 22.0,
+    "license": "other",
+    "pipeline_tags": [
+     "image-to-video"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-12T02:31:02+00:00",
+    "new": true
+   },
+   {
     "repo": "IFM/PAN2",
     "intent": "video",
     "created_at": "2026-10-07T23:42:01.000Z",
-    "likes": 208,
-    "downloads": 1070,
-    "trending": 5.0,
+    "likes": 220,
+    "downloads": 1059,
+    "trending": 9.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-video"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD",
-    "intent": "video",
-    "created_at": "2026-10-29T10:20:48.000Z",
-    "likes": 23,
-    "downloads": 302,
-    "trending": 5.0,
-    "license": "mit",
-    "pipeline_tags": [
-     "image-to-video"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers",
-    "intent": "video",
-    "created_at": "2026-09-09T10:55:43.000Z",
-    "likes": 38,
-    "downloads": 416,
-    "trending": 2.0,
-    "license": "mit",
-    "pipeline_tags": [
-     "image-to-video"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
-    "intent": "video",
-    "created_at": "2026-09-09T10:56:23.000Z",
-    "likes": 34,
-    "downloads": 2162,
-    "trending": 2.0,
-    "license": "mit",
-    "pipeline_tags": [
-     "image-to-video"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "wanvideo/wan-3-0-video",
     "intent": "video",
     "created_at": "2026-09-04T16:22:54.000Z",
-    "likes": 58,
+    "likes": 63,
     "downloads": 0,
-    "trending": 1.0,
+    "trending": 5.0,
     "license": null,
     "pipeline_tags": [
      "text-to-video"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "zuanfilm/H3_HD_2K_Detailer",
+    "repo": "kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers",
     "intent": "video",
-    "created_at": "2026-08-24T15:21:46.000Z",
+    "created_at": "2026-09-09T10:55:43.000Z",
     "likes": 41,
-    "downloads": 0,
-    "trending": 1.0,
+    "downloads": 458,
+    "trending": 3.0,
     "license": "mit",
     "pipeline_tags": [
-     "text-to-video"
+     "image-to-video"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "first_seen": "2026-12-07T22:54:44+00:00",
+    "new": false
+   },
+   {
+    "repo": "VAST-AI/EdenLive",
+    "intent": "video",
+    "created_at": "2026-10-12T01:59:14.000Z",
+    "likes": 29,
+    "downloads": 411,
+    "trending": 3.0,
+    "license": "other",
+    "pipeline_tags": [
+     "image-to-video"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
    }
   ],
   "image-to-3d": [
    {
+    "repo": "facebook/grog3d",
+    "intent": "image-to-3d",
+    "created_at": "2026-11-26T02:19:04.000Z",
+    "likes": 217,
+    "downloads": 0,
+    "trending": 156.0,
+    "license": "fair-noncommercial-research-license",
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   },
+   {
+    "repo": "tazmannner/H3-Image-to-Splat",
+    "intent": "image-to-3d",
+    "created_at": "2026-12-07T14:21:34.000Z",
+    "likes": 82,
+    "downloads": 0,
+    "trending": 56.0,
+    "license": "mit",
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-08T21:24:01+00:00",
+    "new": false
+   },
+   {
+    "repo": "wushuang98/Direct3D-V3",
+    "intent": "image-to-3d",
+    "created_at": "2026-11-19T12:58:34.000Z",
+    "likes": 56,
+    "downloads": 5890,
+    "trending": 41.0,
+    "license": "mit",
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-06T17:54:35+00:00",
+    "new": false
+   },
+   {
+    "repo": "weikaih/BLIP-3D",
+    "intent": "image-to-3d",
+    "created_at": "2026-11-30T21:52:01.000Z",
+    "likes": 29,
+    "downloads": 261,
+    "trending": 28.0,
+    "license": "cc-by-nc-4.0",
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   },
+   {
     "repo": "speridlabs/idol",
     "intent": "image-to-3d",
     "created_at": "2026-10-28T15:55:17.000Z",
-    "likes": 1905,
-    "downloads": 30506,
-    "trending": 21.0,
+    "likes": 1923,
+    "downloads": 18665,
+    "trending": 16.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-to-3d"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "hi3d-official/Hi3Dv1.0",
     "intent": "image-to-3d",
     "created_at": "2026-10-16T07:51:15.000Z",
-    "likes": 186,
+    "likes": 190,
     "downloads": 0,
-    "trending": 5.0,
+    "trending": 4.0,
     "license": "other",
     "pipeline_tags": [
      "image-to-3d"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "hyz317/HairDeck",
-    "intent": "image-to-3d",
-    "created_at": "2026-10-27T23:31:26.000Z",
-    "likes": 96,
-    "downloads": 5225,
-    "trending": 5.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "image-to-3d"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "speridlabs/idol-turbo",
     "intent": "image-to-3d",
     "created_at": "2026-11-03T09:07:17.000Z",
-    "likes": 63,
-    "downloads": 836,
-    "trending": 1.0,
+    "likes": 66,
+    "downloads": 622,
+    "trending": 3.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-to-3d"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
+   },
+   {
+    "repo": "hyz317/HairDeck",
+    "intent": "image-to-3d",
+    "created_at": "2026-10-27T23:31:26.000Z",
+    "likes": 98,
+    "downloads": 4031,
+    "trending": 2.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "jgkwak/solv3r",
+    "intent": "image-to-3d",
+    "created_at": "2026-11-05T22:28:26.000Z",
+    "likes": 28,
+    "downloads": 7474,
+    "trending": 2.0,
+    "license": "other",
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-10T00:08:00+00:00",
+    "new": false
+   },
+   {
+    "repo": "AlayaLab/MeshAxiom-Base",
+    "intent": "image-to-3d",
+    "created_at": "2026-10-15T15:32:15.000Z",
+    "likes": 20,
+    "downloads": 386,
+    "trending": 1.0,
+    "license": null,
+    "pipeline_tags": [
+     "image-to-3d"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-06T17:54:35+00:00",
+    "new": false
    }
   ],
   "vision": [
@@ -761,226 +792,226 @@
     "repo": "Qwen/Qwen4-35B-A3B",
     "intent": "vision",
     "created_at": "2026-12-03T02:45:46.000Z",
-    "likes": 3772,
-    "downloads": 12,
-    "trending": 3477.0,
+    "likes": 8591,
+    "downloads": 244580,
+    "trending": 2893.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "baidu/Unlimited-SVG",
     "intent": "vision",
     "created_at": "2026-11-25T03:40:42.000Z",
-    "likes": 1739,
-    "downloads": 20060,
-    "trending": 1467.0,
+    "likes": 3174,
+    "downloads": 36815,
+    "trending": 585.0,
     "license": "mit",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "thinkingmachines/Inkling-2-Mini",
     "intent": "vision",
     "created_at": "2026-11-17T00:26:57.000Z",
-    "likes": 4109,
-    "downloads": 300528,
-    "trending": 799.0,
+    "likes": 4270,
+    "downloads": 432732,
+    "trending": 233.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "ibm-granite/granite-docling-v2-2b",
+    "repo": "Cactus-Compute/mirage",
     "intent": "vision",
-    "created_at": "2026-11-23T14:03:57.000Z",
-    "likes": 467,
-    "downloads": 6054,
-    "trending": 376.0,
+    "created_at": "2026-11-05T19:01:53.000Z",
+    "likes": 863,
+    "downloads": 138258,
+    "trending": 203.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "first_seen": "2026-12-07T22:54:44+00:00",
+    "new": false
    },
    {
     "repo": "google/medgemma-2-26B-A4B-it",
     "intent": "vision",
     "created_at": "2026-12-01T10:30:53.000Z",
-    "likes": 213,
-    "downloads": 1,
-    "trending": 195.0,
+    "likes": 877,
+    "downloads": 10807,
+    "trending": 194.0,
     "license": "other",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "repo": "ibm-granite/granite-docling-v2-2b",
     "intent": "vision",
-    "created_at": "2026-08-31T14:40:35.000Z",
-    "likes": 384,
-    "downloads": 51,
-    "trending": 84.5,
+    "created_at": "2026-11-23T14:03:57.000Z",
+    "likes": 1126,
+    "downloads": 28774,
+    "trending": 134.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "intent": "vision",
     "created_at": "2026-10-17T02:40:38.000Z",
-    "likes": 5306,
-    "downloads": 549434,
-    "trending": 75.5,
+    "likes": 5807,
+    "downloads": 519541,
+    "trending": 118.0,
     "license": "mit",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "Qwen/Qwen3.8-Flash-Next",
-    "intent": "vision",
-    "created_at": "2026-08-24T08:24:59.000Z",
-    "likes": 7031,
-    "downloads": 672098,
-    "trending": 41.0,
-    "license": "other",
-    "pipeline_tags": [
-     "image-text-to-text"
-    ],
-    "in_pool": true,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
-   },
-   {
-    "repo": "caveman-so/caveling-2-mini-GGUF",
-    "intent": "vision",
-    "created_at": "2026-11-30T05:13:07.000Z",
-    "likes": 127,
-    "downloads": 61104,
-    "trending": 40.0,
-    "license": "apache-2.0",
-    "pipeline_tags": [
-     "image-text-to-text"
-    ],
-    "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
     "repo": "moonshotai/Kimi-K3.1-Pro",
     "intent": "vision",
     "created_at": "2026-11-02T04:13:51.000Z",
-    "likes": 1835,
-    "downloads": 143262,
-    "trending": 38.5,
+    "likes": 2116,
+    "downloads": 154314,
+    "trending": 98.0,
     "license": "other",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "migtissera/Tess-4.5-26B-A3B-GGUF",
+    "repo": "PaddlePaddle/PaddleOCR-VL-1.8",
     "intent": "vision",
-    "created_at": "2026-11-27T00:26:18.000Z",
-    "likes": 40,
-    "downloads": 13517,
-    "trending": 38.0,
+    "created_at": "2026-08-31T14:40:35.000Z",
+    "likes": 783,
+    "downloads": 50548,
+    "trending": 77.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "repo": "Qwen/Qwen3.8-Flash-Next",
     "intent": "vision",
-    "created_at": "2026-09-10T02:17:58.000Z",
-    "likes": 4943,
-    "downloads": 667337,
-    "trending": 34.0,
-    "license": "mit",
+    "created_at": "2026-08-24T08:24:59.000Z",
+    "likes": 7359,
+    "downloads": 543515,
+    "trending": 72.0,
+    "license": "other",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": true,
     "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "new": false
    },
    {
-    "repo": "qvac/VisionPsy2-850M-GGUF",
+    "repo": "thinkingmachines/Inkling-2-Mini-Base",
     "intent": "vision",
-    "created_at": "2026-10-15T10:09:05.000Z",
-    "likes": 33,
-    "downloads": 879,
-    "trending": 32.0,
+    "created_at": "2026-12-09T21:59:57.000Z",
+    "likes": 60,
+    "downloads": 24,
+    "trending": 59.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
+    "first_seen": "2026-12-12T02:31:02+00:00",
     "new": true
    },
    {
     "repo": "thinkingmachines/Inkling-2-Small",
     "intent": "vision",
     "created_at": "2026-11-04T19:51:05.000Z",
-    "likes": 665,
-    "downloads": 159878,
-    "trending": 30.5,
+    "likes": 722,
+    "downloads": 231561,
+    "trending": 43.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
     "first_seen": "2026-12-04T18:08:34+00:00",
+    "new": false
+   },
+   {
+    "repo": "zai-org/GLM-5.3-Flash",
+    "intent": "vision",
+    "created_at": "2026-08-25T06:43:14.000Z",
+    "likes": 3296,
+    "downloads": 5061232,
+    "trending": 42.0,
+    "license": "mit",
+    "pipeline_tags": [
+     "image-text-to-text"
+    ],
+    "in_pool": true,
+    "first_seen": "2026-12-11T02:40:07+00:00",
+    "new": false
+   },
+   {
+    "repo": "Cloudflare/clef-2",
+    "intent": "vision",
+    "created_at": "2026-12-08T22:06:42.000Z",
+    "likes": 40,
+    "downloads": 2,
+    "trending": 38.0,
+    "license": "apache-2.0",
+    "pipeline_tags": [
+     "image-text-to-text"
+    ],
+    "in_pool": false,
+    "first_seen": "2026-12-12T02:31:02+00:00",
     "new": true
    },
    {
-    "repo": "AminiTech/Soma-1X-lite",
+    "repo": "ScarletKc/ScarletKc-3.0-Flash-GGUF",
     "intent": "vision",
-    "created_at": "2026-11-25T06:16:03.000Z",
-    "likes": 44,
-    "downloads": 1960,
-    "trending": 29.0,
+    "created_at": "2026-12-05T07:23:13.000Z",
+    "likes": 26,
+    "downloads": 37810,
+    "trending": 24.0,
     "license": "apache-2.0",
     "pipeline_tags": [
      "image-text-to-text"
     ],
     "in_pool": false,
-    "first_seen": "2026-12-04T18:08:34+00:00",
-    "new": true
+    "first_seen": "2026-12-11T02:40:07+00:00",
+    "new": false
    }
   ]
  },

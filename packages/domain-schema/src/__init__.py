@@ -11,6 +11,13 @@ from cpu_spec import CpuSpec
 from gpu_spec import GpuSpec
 from model_arch import ModelArch, ModelArchitecture
 from quant_profile import KvCacheFormat, QuantFormat, QuantProfile
+from workflow_run import (
+    WeightVerificationStatus,
+    WorkflowMetrics,
+    WorkflowModality,
+    WorkflowRun,
+    WorkflowWeightRef,
+)
 
 __all__ = [
     "GpuSpec",
@@ -28,4 +35,9 @@ __all__ = [
     "BenchmarkReport",
     "RuntimeEngine",
     "HardwareClass",
+    "WorkflowModality",
+    "WeightVerificationStatus",
+    "WorkflowWeightRef",
+    "WorkflowMetrics",
+    "WorkflowRun",
 ]

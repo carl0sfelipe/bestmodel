@@ -14,14 +14,17 @@ import {
 
 const PAGE_SIZE = 25;
 
-export default function ClaimsClient() {
+export default function ClaimsClient({ initialClaims = [] }: { initialClaims?: Claim[] }) {
   const [status, setStatus] = useState<ClaimStatus | "">("");
   const [sort, setSort] = useState<ClaimSort>("recent");
-  const [rows, setRows] = useState<Claim[]>([]);
+  const [rows, setRows] = useState<Claim[]>(initialClaims);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(initialClaims.length === 0);
   const [paging, setPaging] = useState(false);
-  const [exhausted, setExhausted] = useState(false);
+  const [exhausted, setExhausted] = useState(
+    initialClaims.length > 0 && initialClaims.length < PAGE_SIZE,
+  );
+  const hasHydratedInitial = useRef(initialClaims.length > 0);
 
   // Guards against a slow first page landing after the filters already moved on.
   const runId = useRef(0);
@@ -50,6 +53,10 @@ export default function ClaimsClient() {
   );
 
   useEffect(() => {
+    if (hasHydratedInitial.current && status === "" && sort === "recent") {
+      hasHydratedInitial.current = false;
+      return;
+    }
     setLoading(true);
     setExhausted(false);
     void fetchPage(0, status, sort);

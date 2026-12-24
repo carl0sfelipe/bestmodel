@@ -217,6 +217,27 @@ def _eval_score_value(raw: dict) -> float | None:
     return _real_or_none(value)
 
 
+def active_params_from_name(name: str) -> float | None:
+    """Active params a MoE states in its own name: "35B-A3B" -> 3.0.
+
+    The source lists many of these as dense. Taking all 35B as read per token
+    puts the decode ceiling ~10x too low and discards real runs as impossible.
+    Only the explicit total-active pair counts; anything else stays unknown.
+    """
+    match = re.search(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)b-a(\d+(?:\.\d+)?)b(?![a-z0-9])", name, re.I)
+    if match is None:
+        return None
+    total, active = float(match.group(1)), float(match.group(2))
+    return active if 0 < active < total else None
+
+
+def _moe_fields(hf_id: str, is_moe, active) -> dict:
+    stated = _real_or_none(active)
+    if stated is None:
+        stated = active_params_from_name(hf_id)
+    return {"active_params_b": stated, "is_moe": 1 if is_moe or stated is not None else 0}
+
+
 def model_row_from_catalog(raw: dict) -> dict:
     return {
         "slug": slugify(raw["hfId"]),
@@ -224,8 +245,7 @@ def model_row_from_catalog(raw: dict) -> dict:
         "display_name": raw["displayName"],
         "family": raw.get("family"),
         "params_b": _real_or_none(raw.get("params")),
-        "active_params_b": _real_or_none(raw.get("activeParams")),
-        "is_moe": 1 if raw.get("isMoE") else 0,
+        **_moe_fields(raw["hfId"], raw.get("isMoE"), raw.get("activeParams")),
         "category": model_category(raw["displayName"], raw.get("hfId") or ""),
         "eval_score": _eval_score_value(raw),
         "raw_json": _compact(raw),
@@ -241,8 +261,7 @@ def model_row_from_run_model(run_model: dict) -> dict:
         "display_name": display,
         "family": run_model.get("family"),
         "params_b": _real_or_none(run_model.get("params")),
-        "active_params_b": None,
-        "is_moe": 0,
+        **_moe_fields(run_model["hfId"], False, None),
         "category": model_category(display, run_model.get("hfId") or ""),
         "eval_score": None,
         "raw_json": _compact(run_model),
@@ -276,12 +295,16 @@ def run_row(run: dict, rig_key: str, model_slug: str) -> dict:
 def _get_json(client: httpx.Client, path: str) -> dict | list:
     url = f"{API_BASE}{path}"
     for attempt in range(MAX_ATTEMPTS):
-        response = client.get(url)
-        if response.status_code == 200:
-            return response.json()
+        try:
+            response = client.get(url)
+            if response.status_code == 200:
+                return response.json()
+            problem = f"HTTP {response.status_code}"
+        except httpx.TransportError as exc:
+            problem = type(exc).__name__
         if attempt == MAX_ATTEMPTS - 1:
-            raise RuntimeError(f"FATAL: {url} -> HTTP {response.status_code} after retries")
-        print(f"retry {attempt + 1} for {path} (HTTP {response.status_code})")
+            raise RuntimeError(f"FATAL: {url} -> {problem} after retries")
+        print(f"retry {attempt + 1} for {path} ({problem})", flush=True)
         time.sleep(RETRY_BACKOFF_S)
     raise RuntimeError(f"unreachable: {url}")
 

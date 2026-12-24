@@ -1,0 +1,40 @@
+{
+  "source": "cloud-anchors-2026-08-31",
+  "measuredAt": "2026-08-31T12:22:35Z",
+  "host": {
+    "notes": "Text runs of the 2026-08-31 anchor session. Raw log: apps/pool-backend/first-party/anchors-modal-2026-08-31.jsonl (the image and audio runs of the same log are merged by src/first_party.py)."
+  },
+  "models": [
+    {"hfId": "unsloth/Llama-3.1-8B-Instruct-GGUF", "displayName": "Llama 3.1 8B Instruct GGUF", "family": "Llama", "params": 8},
+    {"hfId": "unsloth/Qwen2.5-Coder-7B-Instruct-GGUF", "displayName": "Qwen2.5 Coder 7B Instruct GGUF", "family": "Qwen", "params": 7}
+  ],
+  "rigs": [
+    {
+      "key": "l4-24gb",
+      "label": "L4 24GB (modal)",
+      "hw_class": "DISCRETE_GPU",
+      "mem_gb": 24,
+      "gpu_count": 1,
+      "bandwidth_gbs": 300
+    },
+    {
+      "key": "a10-24gb",
+      "label": "A10 24GB (modal)",
+      "hw_class": "DISCRETE_GPU",
+      "mem_gb": 24,
+      "gpu_count": 1,
+      "bandwidth_gbs": 600
+    }
+  ],
+  "runs": [
+    {"id": "anchor-20260831-l4-llama31-8b-rep0", "model_slug": "unsloth-llama-3-1-8b-instruct-gguf", "rig_key": "l4-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 44.99, "tok_s_prefill": 507.29, "ttft_ms": 617.01, "peak_vram_gb": 5.34, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:18:42Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-l4-llama31-8b-rep1", "model_slug": "unsloth-llama-3-1-8b-instruct-gguf", "rig_key": "l4-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 44.76, "tok_s_prefill": null, "ttft_ms": null, "peak_vram_gb": 5.35, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:18:48Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-l4-llama31-8b-rep2", "model_slug": "unsloth-llama-3-1-8b-instruct-gguf", "rig_key": "l4-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 43.49, "tok_s_prefill": null, "ttft_ms": null, "peak_vram_gb": 5.36, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:18:54Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-a10-llama31-8b-rep0", "model_slug": "unsloth-llama-3-1-8b-instruct-gguf", "rig_key": "a10-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 77.05, "tok_s_prefill": 810.16, "ttft_ms": 386.34, "peak_vram_gb": 5.38, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:21:20Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-a10-llama31-8b-rep1", "model_slug": "unsloth-llama-3-1-8b-instruct-gguf", "rig_key": "a10-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 75.83, "tok_s_prefill": null, "ttft_ms": null, "peak_vram_gb": 5.39, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:21:23Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-a10-llama31-8b-rep2", "model_slug": "unsloth-llama-3-1-8b-instruct-gguf", "rig_key": "a10-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 73.61, "tok_s_prefill": null, "ttft_ms": null, "peak_vram_gb": 5.4, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:21:27Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-l4-qwen25-coder-7b-rep0", "model_slug": "unsloth-qwen2-5-coder-7b-instruct-gguf", "rig_key": "l4-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 47.24, "tok_s_prefill": 545.27, "ttft_ms": 572.2, "peak_vram_gb": 4.83, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:22:24Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-l4-qwen25-coder-7b-rep1", "model_slug": "unsloth-qwen2-5-coder-7b-instruct-gguf", "rig_key": "l4-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 47.31, "tok_s_prefill": null, "ttft_ms": null, "peak_vram_gb": 4.84, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:22:29Z", "recipe": "cloud-anchor-2026-08-31"},
+    {"id": "anchor-20260831-l4-qwen25-coder-7b-rep2", "model_slug": "unsloth-qwen2-5-coder-7b-instruct-gguf", "rig_key": "l4-24gb", "bits": 4, "quant": null, "engine": "llama.cpp", "tok_s_out": 46.81, "tok_s_prefill": null, "ttft_ms": null, "peak_vram_gb": 4.84, "context_length": 4096, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1, "created_at": "2026-08-31T12:22:35Z", "recipe": "cloud-anchor-2026-08-31"}
+  ]
+}

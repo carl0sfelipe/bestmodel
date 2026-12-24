@@ -23,3 +23,9 @@ CTX_ALLOWANCE_GB = 2.0
 FIT_TIGHT = 0.12
 FIT_OK = 0.35
 BITS_DOMAIN = (1, 2, 3, 4, 5, 6, 7, 8, 16)
+# One stream of a model with >= 1B params: nothing real comes near this. It
+# also covers runs exempt from the roofline (the pool holds 85M tok/s entries).
+ABSOLUTE_MAX_TOK_S = 20_000
+ABSOLUTE_MIN_PARAMS_B = 1.0
+# Below this a "peak VRAM" is a counter that never saw the model (issue #27).
+MIN_PEAK_VRAM_GB = 0.05

@@ -58,6 +58,9 @@ services:
       # S28: quem modera denúncias (fake pego). Dial do dono — sobrescreva
       # em deploy/.env (vírgula-lista de handles). Vazio = ninguém modera.
       MODERATOR_HANDLES: ${MODERATOR_HANDLES:-carl0sfelipe}
+      # Capture bot: handles with their own daily claim ceiling. Empty = none.
+      CAPTURE_BOT_HANDLES: ${CAPTURE_BOT_HANDLES:-}
+      CAPTURE_BOT_DAILY_LIMIT: ${CAPTURE_BOT_DAILY_LIMIT:-50}
       # S30: OAuth sign-in (GitHub / Hugging Face). Empty pair = provider
       # answers 503 "not configured"; set both in deploy/.env to enable.
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}

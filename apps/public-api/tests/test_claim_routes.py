@@ -316,3 +316,148 @@ def test_create_claim_rejects_non_http_source_url(client, database, monkeypatch)
         headers=_auth(token),
     )
     assert response.status_code == 422
+
+
+# --- one claim per source -----------------------------------------------------
+
+SOURCE = "https://www.reddit.com/r/LocalLLaMA/comments/abc/3090_numbers/"
+
+
+def test_the_same_source_twice_is_409_and_adds_no_row(client, database, monkeypatch):
+    token = _session_token(client, database, monkeypatch, HANDLE_A)
+    payload = _claim_payload(source_url=SOURCE, gpu_model_id="gpu-rtx-3090")
+    first = client.post("/v1/claims", json=payload, headers=_auth(token))
+    assert first.status_code == 200, first.text
+    again = client.post("/v1/claims", json=payload, headers=_auth(token))
+    assert again.status_code == 409
+    assert again.json()["existing_claim_id"] == first.json()["id"]
+    assert len(database._claims) == 1
+
+
+def test_a_repeat_is_409_even_with_no_claims_left_today(client, database, monkeypatch):
+    token = _session_token(client, database, monkeypatch, HANDLE_A)
+    payload = _claim_payload(source_url=SOURCE)
+    assert client.post("/v1/claims", json=payload, headers=_auth(token)).status_code == 200
+    assert client.post("/v1/claims", json=_claim_payload(), headers=_auth(token)).status_code == 200
+    assert client.post("/v1/claims", json=payload, headers=_auth(token)).status_code == 409
+    assert client.post("/v1/claims", json=_claim_payload(), headers=_auth(token)).status_code == 429
+
+
+def test_one_source_may_carry_several_setups_and_no_source_never_collides(client, database, monkeypatch):
+    monkeypatch.setenv("CAPTURE_BOT_HANDLES", HANDLE_A)
+    token = _session_token(client, database, monkeypatch, HANDLE_A)
+    setups = [
+        {"source_url": SOURCE},
+        {"source_url": SOURCE, "quantization_profile_id": "q-gguf-q4-k-m"},
+        {"source_url": SOURCE, "gpu_model_id": "gpu-rtx-3090"},
+        {},
+        {},
+    ]
+    for setup in setups:
+        response = client.post("/v1/claims", json=_claim_payload(**setup), headers=_auth(token))
+        assert response.status_code == 200, (setup, response.text)
+
+
+def test_losing_the_race_to_the_index_is_still_a_409(client, database, monkeypatch):
+    token = _session_token(client, database, monkeypatch, HANDLE_A)
+    payload = _claim_payload(source_url=SOURCE)
+    first = client.post("/v1/claims", json=payload, headers=_auth(token)).json()
+    real, calls = database.find_run_claim_by_source, []
+
+    def blind_the_first_check(*key):
+        calls.append(key)
+        # 1st: the pre-check misses the other request; then the insert and the re-read see it
+        return None if len(calls) == 1 else real(*key)
+
+    monkeypatch.setattr(database, "find_run_claim_by_source", blind_the_first_check)
+    lost = client.post("/v1/claims", json=payload, headers=_auth(token))
+    assert (lost.status_code, lost.json()["existing_claim_id"]) == (409, first["id"])
+
+
+@pytest.mark.parametrize("field", ["gpu_model_id", "inference_runtime_id"])
+def test_an_id_outside_the_catalog_is_404_not_500(client, database, monkeypatch, field):
+    token = _session_token(client, database, monkeypatch, HANDLE_A)
+    response = client.post("/v1/claims", json=_claim_payload(**{field: "nope"}), headers=_auth(token))
+    assert response.status_code == 404
+    assert field in response.json()["detail"]
+
+
+def test_the_capture_bot_has_its_own_ceiling_and_nobody_else_moves(client, database, monkeypatch):
+    monkeypatch.setenv("CAPTURE_BOT_HANDLES", f"other-bot, {HANDLE_A}")
+    monkeypatch.setenv("CAPTURE_BOT_DAILY_LIMIT", "4")
+    bot = _session_token(client, database, monkeypatch, HANDLE_A)
+    statuses = [client.post("/v1/claims", json=_claim_payload(), headers=_auth(bot)).status_code for _ in range(5)]
+    assert statuses == [200, 200, 200, 200, 429]
+    person = _session_token(client, database, monkeypatch, HANDLE_B)
+    statuses = [client.post("/v1/claims", json=_claim_payload(), headers=_auth(person)).status_code for _ in range(3)]
+    assert statuses == [200, 200, 429]
+
+
+# --- from a post on the internet to the wall -----------------------------------
+
+
+def _harvest_scripts(monkeypatch):
+    import importlib
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3] / "infra" / "scripts"))
+    return importlib.import_module("review_harvest"), importlib.import_module("publish_harvested_claims")
+
+
+def test_an_approved_post_becomes_a_claim_with_its_source(client, database, monkeypatch, tmp_path, capsys):
+    import json
+
+    review, publisher = _harvest_scripts(monkeypatch)
+    monkeypatch.setenv("CAPTURE_BOT_HANDLES", HANDLE_A)
+    token = _session_token(client, database, monkeypatch, HANDLE_A)
+    cell = {"gpu_model_id": "gpu-rtx-3090", "metric": "decode_tok_s", "unit": "tok/s"}
+    post = {
+        "source_url": SOURCE,
+        "harvested_at": "2026-12-24",
+        "cells": [
+            {**cell, "model_release_id": "model-qwen3-8b", "value": 110.0, "quantization_profile_id": "q-gguf-q4-k-m"},
+            {**cell, "model_release_id": "model-qwen3-8b", "value": 71.0, "quantization_profile_id": "q-fp8"},
+            {**cell, "model_release_id": "model-qwen3-8b", "value": 9999.0, "quantization_profile_id": "q-fp16"},
+            {**cell, "model_release_id": "model-from-the-future", "value": 12.0},
+        ],
+    }
+    fixture = tmp_path / "post.json"
+    fixture.write_text(json.dumps(post))
+    run = lambda *argv: review.main(["--dir", str(tmp_path), *argv])  # noqa: E731
+    assert run("add", str(fixture)) == 0
+    assert run("add", str(fixture)) == 0
+    assert "added 0, already staged 4" in capsys.readouterr().out
+    q4, q8, absurd, future = review.pending(tmp_path)
+    for row in (q4, q8, future):
+        assert run("approve", row["cell_id"], "--reviewer", "carlos") == 0
+    assert run("reject", absurd["cell_id"], "--reviewer", "carlos") == 0
+    assert review.pending(tmp_path) == []
+
+    sent = []
+
+    def request(method, path, body):
+        sent.append(method)
+        response = client.request(method, path, json=body, headers=_auth(token))
+        return response.status_code, response.json()
+
+    counts, _ = publisher.publish(tmp_path, request, dry_run=True)
+    assert sent == ["GET"] and not database._claims
+    assert not (tmp_path / "catalog-missing.jsonl").exists()
+
+    counts, ok = publisher.publish(tmp_path, request, dry_run=False)
+    assert ok and (counts["created"], counts["not in catalog"]) == (2, 1)
+    assert sent.count("POST") == 2  # the model outside the catalog never reached the API
+    missing = json.loads((tmp_path / "catalog-missing.jsonl").read_text())
+    assert missing["slug"] == "from-the-future"
+
+    wall = client.get("/v1/claims").json()
+    claims = wall["items"] if isinstance(wall, dict) else wall
+    assert {(c["source_url"], c["claimed_metrics"]["decode_tok_s"], c["status"]) for c in claims} == {
+        (SOURCE, 110.0, "open"),
+        (SOURCE, 71.0, "open"),
+    }
+
+    counts, ok = publisher.publish(tmp_path, request, dry_run=False)
+    assert ok and (counts["created"], counts["already there"]) == (0, 2)
+    assert len(database._claims) == 2
+    assert len((tmp_path / "catalog-missing.jsonl").read_text().splitlines()) == 1

@@ -173,3 +173,26 @@ def test_malformed_fixture_raises_value_error(
     if expected_field is not None:
         assert expected_field in str(excinfo.value)
     assert not staging.exists()
+
+
+def test_quantizations_of_one_model_are_separate_cells(tmp_path: Path) -> None:
+    base = {"gpu_model_id": "gpu-rtx-3090", "model_release_id": "m", "metric": "decode_tok_s", "unit": "tok/s"}
+    fixture = tmp_path / "post.json"
+    fixture.write_text(
+        json.dumps(
+            {
+                "source_url": SOURCE_URL,
+                "cells": [
+                    {**base, "value": 40, "quantization_profile_id": "q4", "context_tokens": 8192},
+                    {**base, "value": 25, "quantization_profile_id": "q8"},
+                ],
+            }
+        )
+    )
+    staging = tmp_path / "staging.jsonl"
+    assert harvest(fixture, staging).added == 2
+    assert harvest(fixture, staging).skipped == 2
+    first, second = _staged_rows(staging)
+    assert first["cell_id"] != second["cell_id"]
+    assert (first["quantization_profile_id"], first["context_tokens"]) == ("q4", 8192)
+    assert "context_tokens" not in second

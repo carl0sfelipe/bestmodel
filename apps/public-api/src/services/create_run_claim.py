@@ -5,10 +5,18 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from src.dependencies.database_session_provider import DatabaseSession
+from src.dependencies.database_session_provider import DatabaseSession, DuplicateSourceClaim
 from src.services.auth_common import AuthError, hours_ago_iso, utcnow_iso
 from src.services.claim_view import claim_view
 from src.services.compute_claim_prior import compute_claim_prior
+
+
+class DuplicateClaim(AuthError):
+    """409 that names the claim already made from the same source."""
+
+    def __init__(self, existing_claim_id: str) -> None:
+        super().__init__(409, "this source already has a claim for the same model, quantization and GPU")
+        self.existing_claim_id = existing_claim_id
 
 
 def create_run_claim(
@@ -16,15 +24,20 @@ def create_run_claim(
     caller: dict,
     payload: dict[str, Any],
 ) -> dict[str, Any]:
-    from src.services.rate_limit_policy import claim_limit
+    from src.services.rate_limit_policy import claim_limit_for
+
+    # before the limit: a repeat writes nothing, so it answers 409 even when
+    # the account has no claims left today
+    _reject_duplicate_source(session, payload)
 
     reputation = session.fetch_reputation_by_user(caller["id"])
     tier = reputation["tier"] if reputation else "L0"
+    limit = claim_limit_for(caller["handle"], tier)
     used = session.count_claims_since(caller["id"], hours_ago_iso(24))
-    if used >= claim_limit(tier):
+    if used >= limit:
         raise AuthError(
             429,
-            f"claim limit reached ({claim_limit(tier)} per 24h at {tier}); "
+            f"claim limit reached ({limit} per 24h at {tier}); "
             "verified runs raise your ceiling",
         )
 
@@ -48,6 +61,13 @@ def create_run_claim(
         quant = session.fetch_quantization_profile_by_id(payload["quantization_profile_id"])
         if quant is None:
             raise AuthError(404, "unknown quantization_profile_id")
+    # both are foreign keys: unchecked, a typo became a 500 at insert time
+    if payload.get("gpu_model_id") and session.fetch_gpu_by_id(payload["gpu_model_id"]) is None:
+        raise AuthError(404, f"unknown gpu_model_id: {payload['gpu_model_id']}")
+    if payload.get("inference_runtime_id") and (
+        session.fetch_runtime_by_id(payload["inference_runtime_id"]) is None
+    ):
+        raise AuthError(404, f"unknown inference_runtime_id: {payload['inference_runtime_id']}")
 
     prior = compute_claim_prior(
         session,
@@ -75,9 +95,27 @@ def create_run_claim(
         "created_at": now,
         "updated_at": now,
     }
-    session.insert_run_claim(record)
+    try:
+        session.insert_run_claim(record)
+    except DuplicateSourceClaim:
+        # two identical posts raced past the check above; the index decided
+        _reject_duplicate_source(session, payload)
+        raise
     session.commit()
     return claim_view(record, votes=[])
+
+
+def _reject_duplicate_source(session: DatabaseSession, payload: dict[str, Any]) -> None:
+    if not payload.get("source_url"):
+        return
+    existing = session.find_run_claim_by_source(
+        payload["source_url"],
+        payload["model_release_id"],
+        payload.get("quantization_profile_id"),
+        payload.get("gpu_model_id"),
+    )
+    if existing is not None:
+        raise DuplicateClaim(str(existing["id"]))
 
 
 def _reject_non_positive(metrics: dict) -> None:

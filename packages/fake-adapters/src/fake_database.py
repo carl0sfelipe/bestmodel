@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from run_record import BenchmarkRunRecord, BenchmarkScenarioRecord, SigningKeyRecord
-from src.dependencies.database_session_provider import DatabaseSession
+from src.dependencies.database_session_provider import DatabaseSession, DuplicateSourceClaim
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _SEED_DIR = _REPO_ROOT / "infra" / "seed"
@@ -632,7 +632,37 @@ class FakeDatabase(DatabaseSession):
             "p50_prefill_tok_s": median("prefill_tok_s"),
         }
 
+    def find_run_claim_by_source(
+        self,
+        source_url: str,
+        model_release_id: str,
+        quantization_profile_id: str | None,
+        gpu_model_id: str | None,
+    ) -> dict[str, Any] | None:
+        wanted = (source_url, model_release_id, quantization_profile_id or "", gpu_model_id or "")
+        return next(
+            (
+                c
+                for c in self._claims
+                if (
+                    c.get("source_url"),
+                    c["model_release_id"],
+                    c.get("quantization_profile_id") or "",
+                    c.get("gpu_model_id") or "",
+                )
+                == wanted
+            ),
+            None,
+        )
+
     def insert_run_claim(self, record: dict[str, Any]) -> None:
+        if record.get("source_url") and self.find_run_claim_by_source(
+            record["source_url"],
+            record["model_release_id"],
+            record.get("quantization_profile_id"),
+            record.get("gpu_model_id"),
+        ):
+            raise DuplicateSourceClaim
         stored = dict(record)
         stored.setdefault("external_ref", None)
         stored.setdefault("source", None)

@@ -1,0 +1,51 @@
+# Hourly check of the site, the API, the snapshot and the scheduled jobs. The table lives in one
+# issue, "Site watch". Editing an issue notifies nobody, so the job comments only when a check
+# enters or leaves red. GitHub delays schedules under load: this is not a five-minute uptime monitor.
+name: site-watch
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+  deployments: read
+
+concurrency:
+  group: site-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find the issue
+        run: |
+          number=$(gh issue list --state open --search '"Site watch" in:title' --json number,title \
+                   -q 'map(select(.title == "Site watch")) | .[0].number // empty')
+          echo "NUMBER=$number" >> "$GITHUB_ENV"
+          if [ -n "$number" ]; then gh issue view "$number" --json body -q .body > "$RUNNER_TEMP/previous.md"; fi
+      - name: Check
+        run: |
+          python infra/scripts/site_watch.py --previous "$RUNNER_TEMP/previous.md" \
+            --out "$RUNNER_TEMP/body.md" --changes "$RUNNER_TEMP/changes.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the issue
+        run: |
+          if [ -n "$NUMBER" ]; then
+            gh issue edit "$NUMBER" --body-file "$RUNNER_TEMP/body.md"
+          else
+            NUMBER=$(basename "$(gh issue create --title "Site watch" --body-file "$RUNNER_TEMP/body.md")")
+          fi
+          if [ -s "$RUNNER_TEMP/changes.md" ]; then gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/changes.md"; fi

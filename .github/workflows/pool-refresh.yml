@@ -1,0 +1,103 @@
+# Weekly refresh of the snapshot the site ships (apps/web-next/public/data/derived).
+#
+# Actions may not open PRs in this repo, so the result is a data/pool-refresh-<date> branch and
+# one issue, "Pool refresh", with the numbers to review. Nothing reaches main without a merge.
+# The job stops when the pool shrinks more than 5% or grows more than 60%; run it by hand with
+# allow_big_change to accept a jump that size.
+name: pool-refresh
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"   # Monday 04:41 UTC
+  workflow_dispatch:
+    inputs:
+      allow_big_change:
+        description: "Accept a drop above 5% or a growth above 60%"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write   # a push made with GITHUB_TOKEN does not start CI; the job starts it itself
+
+concurrency:
+  group: pool-refresh
+  cancel-in-progress: false
+
+env:
+  DERIVED: apps/web-next/public/data/derived
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sync the public pool and export it
+        run: bash apps/pool-backend/scripts/sync-all.sh
+      - name: Fetch the newest refresh still waiting for a merge
+        run: |
+          pending=$(git ls-remote --heads origin 'refs/heads/data/pool-refresh-*' | awk '{print $2}' | sort | tail -1)
+          if [ -n "$pending" ]; then
+            git fetch --depth=1 origin "$pending"
+            mkdir -p "$RUNNER_TEMP/pending"
+            for name in hardware models pool stats; do
+              git show "FETCH_HEAD:$DERIVED/$name.json" > "$RUNNER_TEMP/pending/$name.json"
+            done
+          fi
+      - name: Guard, merge and write the site snapshot
+        id: publish
+        working-directory: apps/pool-backend
+        env:
+          BIG: ${{ inputs.allow_big_change && '--allow-big-change' || '' }}
+        run: uv run python -m src.publish_web_next $BIG --also-compare "$RUNNER_TEMP/pending" --summary "$RUNNER_TEMP/summary.md"
+      - name: The snapshot must describe itself
+        if: steps.publish.outputs.changed == 'true'
+        run: node apps/web-next/scripts/check-snapshot.mjs
+      - name: Push the data branch and start CI on it
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="data/pool-refresh-$(date -u +%F)"
+          git config user.name "pool-refresh"
+          git config user.email "pool-refresh@users.noreply.github.com"
+          git switch -C "$branch"
+          git add "$DERIVED" apps/web-next/public/llms.txt
+          git commit -m "data(pool): refresh the site snapshot, $(date -u +%F)"
+          # same-day reruns replace their own branch; this never touches main
+          git push --force origin "HEAD:refs/heads/$branch"
+          gh workflow run ci.yml --ref "$branch"
+          {
+            echo
+            echo "Branch: [\`$branch\`]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$branch) · [open the PR]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)"
+          } >> "$RUNNER_TEMP/summary.md"
+      - name: Update the "Pool refresh" issue
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="$RUNNER_TEMP/body.md"
+          if [ -f "$RUNNER_TEMP/summary.md" ]; then
+            cat "$RUNNER_TEMP/summary.md" > "$body"
+          else
+            echo "**failed before the snapshot was compared**" > "$body"
+          fi
+          printf '\nLast run: %s UTC · %s · [log](%s)\n' "$(date -u '+%F %H:%M')" "$RESULT" "$RUN_URL" >> "$body"
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+          number=$(gh issue list --state open --search '"Pool refresh" in:title' --json number,title \
+                   -q 'map(select(.title == "Pool refresh")) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$body"
+          else
+            gh issue create --title "Pool refresh" --body-file "$body"
+          fi

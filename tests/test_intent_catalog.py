@@ -135,7 +135,7 @@ def test_web_next_does_not_restate_intent_rows():
 
 def test_pool_backend_suite_runs():
     uv = shutil.which("uv")
-    assert uv, "uv is required to run the pool-backend intent catalog suite"
+    assert uv, "uv is required to run the pool-backend suite"
     proc = subprocess.run(
         [
             uv,
@@ -144,7 +144,7 @@ def test_pool_backend_suite_runs():
             str(REPO / "apps/pool-backend"),
             "pytest",
             "-q",
-            "tests/test_intent_catalog.py",
+            "tests",
         ],
         cwd=REPO / "apps/pool-backend",
         capture_output=True,

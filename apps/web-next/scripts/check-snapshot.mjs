@@ -42,10 +42,25 @@ if (stats.snapshotAt !== hardware.snapshotAt) {
   problems.push(`snapshotAt: stats.json ${stats.snapshotAt} vs hardware.json ${hardware.snapshotAt}`);
 }
 
+// llms.txt quotes the same totals to agents; it has to quote today's.
+const llms = await readFile(path.join(here, "..", "public", "llms.txt"), "utf8");
+const quoted = (pattern) => llms.match(pattern)?.[1] ?? "nothing";
+const quotes = [
+  ["date", /^## Snapshot totals \(.*, (\d{4}-\d{2}-\d{2})\)$/m, stats.snapshotAt.slice(0, 10)],
+  ["runs", /^- runs: (\d+)$/m, String(stats.totals.runs)],
+  ["models", /^- models: (\d+)$/m, String(stats.totals.models)],
+  ["rigs", /^- rigs: (\d+)$/m, String(stats.totals.rigs)],
+];
+for (const [label, pattern, expected] of quotes) {
+  if (quoted(pattern) !== expected) {
+    problems.push(`llms.txt ${label}: says ${quoted(pattern)}, stats.json says ${expected}`);
+  }
+}
+
 if (problems.length) {
   console.error("snapshot check FAILED:");
   for (const problem of problems) console.error(`  - ${problem}`);
-  console.error("Regenerate stats.json from the files beside it; never edit the totals by hand.");
+  console.error("Regenerate with apps/pool-backend (src.publish_web_next); never edit the totals by hand.");
   process.exit(1);
 }
 

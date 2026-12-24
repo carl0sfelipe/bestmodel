@@ -1,0 +1,25 @@
+{
+  "note": "Owner-measured multimodal runs. The community pool stores tok/s only, so these cells are aggregated from the raw logs below and merged into the web-next snapshot after every export. Text runs do not belong here: they go in ../local-runs/.",
+  "sources": [
+    {"path": "apps/pool-backend/first-party/sweep-rtx3090-2026-08-31.jsonl"},
+    {"path": "apps/pool-backend/first-party/anchors-modal-2026-08-31.jsonl"},
+    {"path": "docs/measurements/2026-09-23-audio-pt-br-3090.jsonl"}
+  ],
+  "exclude": [
+    {"modelSlug": "piper-en_US-amy-medium", "reason": "the sweep produced no audio: '# channels not specified'"}
+  ],
+  "excludeTags": [
+    {"tag": "wer", "reason": "accuracy pass (reported basis), not a speed repetition"}
+  ],
+  "rigs": [
+    {"key": "l4-24gb", "label": "L4 24GB (modal)", "hwClass": "DISCRETE_GPU", "memGb": 24, "gpuCount": 1, "bandwidthGBs": 300}
+  ],
+  "models": [
+    {"slug": "sd-turbo", "displayName": "sd-turbo", "category": "image", "family": "image"},
+    {"slug": "sdxl-turbo", "displayName": "sdxl-turbo", "category": "image", "family": "image"},
+    {"slug": "stable-diffusion-v1-5", "displayName": "stable-diffusion-v1-5", "category": "image", "family": "image"},
+    {"slug": "animatediff-lightning-4step", "displayName": "animatediff-lightning-4step", "category": "video", "family": "video"},
+    {"slug": "whisper-large-v3", "hfId": "openai/whisper-large-v3", "displayName": "Whisper Large v3", "family": "Whisper", "paramsB": 1.54, "category": "audio", "isMoE": false},
+    {"slug": "whisper-large-v3-turbo", "hfId": "openai/whisper-large-v3-turbo", "displayName": "Whisper Large v3 Turbo", "family": "Whisper", "paramsB": 0.81, "category": "audio", "isMoE": false}
+  ]
+}

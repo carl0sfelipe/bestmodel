@@ -1,0 +1,76 @@
+# Known advisories in the four lockfiles. Informative on purpose: an advisory published overnight
+# must not block an unrelated merge, so findings go to the job summary and to a warning.
+name: dependency-audit
+
+on:
+  schedule:
+    - cron: "37 5 * * 2"   # Tuesday 05:37 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &lockfiles
+      - Cargo.lock
+      - uv.lock
+      - apps/pool-backend/uv.lock
+      - apps/web-next/package-lock.json
+      - .github/workflows/dependency-audit.yml
+  pull_request:
+    paths: *lockfiles
+
+permissions:
+  contents: read
+
+env:
+  REPORT: |
+    {
+      echo "### $TITLE"; echo; echo '```'; cat "$RUNNER_TEMP/audit.txt"; echo '```'
+    } >> "$GITHUB_STEP_SUMMARY"
+    if [ "$code" -ne 0 ]; then echo "::warning title=$TITLE::advisories or an audit failure, see the job summary"; fi
+
+jobs:
+  cargo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - name: cargo audit
+        env:
+          TITLE: cargo audit
+        run: |
+          code=0; cargo audit --color never > "$RUNNER_TEMP/audit.txt" 2>&1 || code=$?
+          eval "$REPORT"
+
+  pip-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [".", apps/pool-backend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: pip-audit
+        env:
+          TITLE: pip-audit (${{ matrix.project }})
+        run: |
+          uv export --project "${{ matrix.project }}" --frozen --all-groups --no-emit-project --format requirements-txt \
+            > "$RUNNER_TEMP/requirements.txt"
+          code=0; uvx pip-audit --disable-pip -r "$RUNNER_TEMP/requirements.txt" > "$RUNNER_TEMP/audit.txt" 2>&1 || code=$?
+          eval "$REPORT"
+
+  npm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: npm audit
+        working-directory: apps/web-next
+        env:
+          TITLE: npm audit
+        run: |
+          code=0; npm audit --package-lock-only > "$RUNNER_TEMP/audit.txt" 2>&1 || code=$?
+          eval "$REPORT"

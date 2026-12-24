@@ -1,0 +1,24 @@
+# Weekly dependency updates. Minor and patch bumps come grouped, one PR per ecosystem;
+# majors come alone because they need a reader.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /apps/web-next
+    schedule: { interval: weekly, day: tuesday }
+    commit-message: { prefix: "fix(deps)" }
+    groups:
+      web-next: { update-types: [minor, patch] }
+
+  - package-ecosystem: uv
+    directories: ["/", "/apps/pool-backend"]
+    schedule: { interval: weekly, day: tuesday }
+    commit-message: { prefix: "fix(deps)" }
+    groups:
+      python: { update-types: [minor, patch] }
+
+  - package-ecosystem: cargo
+    directory: /
+    schedule: { interval: weekly, day: tuesday }
+    commit-message: { prefix: "fix(deps)" }
+    groups:
+      rust: { update-types: [minor, patch] }

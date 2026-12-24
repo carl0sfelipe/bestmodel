@@ -16,6 +16,15 @@ Full cycle (sync → **local lab overlay** → plausibility → derived → publ
 bash scripts/sync-all.sh
 ```
 
+The site's snapshot (`apps/web-next/public/data/derived`) is a separate last
+step, normally run by the weekly workflow. It keeps the first-party multimodal
+cells, refuses a pool that shrank more than 5% or grew more than 60%, and
+changes nothing when there are no new runs:
+
+```bash
+uv run python -m src.publish_web_next              # --allow-big-change to accept a jump
+```
+
 First-party llama-bench runs live in `local-runs/*.json` and are
 re-applied after every remote sync by `src.import_local_runs` (so they
 survive a localmaxxing pull). To publish the overlay onto

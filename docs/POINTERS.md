@@ -51,7 +51,7 @@ STALE (do not treat as prod):
 |---|---|
 | `docs/direction-2026-09-19.md` § D4 item 3 | Superseded by `docs/direction-2026-09-21.md` D4/D8 (catalog, not the PR #11 hand-edit). The rest of v3 still binds |
 | `docs/architecture.md` | 2026-08 graph: no web-next, no OAuth, no Omarchy, no S23 dual-path |
-| `README.md` “What's here” / `apps/web` | Prod front is `apps/web-next` |
+| `apps/web` | Archived. Prod front is `apps/web-next` |
 | `docs/backlog.md` heading **S30** | That S30 is mural (31/08). OAuth on 19/09 reused the id |
 | `deploy/systemd/bestmodel-backup.service` in git | Path `/home/beelink/...`. Live units: `~/.config/systemd/user/` |
 | Root `AGENTS.md` “read order” of 7 files | That dump is the anti-pattern this catalog exists to stop |
@@ -105,6 +105,17 @@ escalation.
 | OPEN | `docs/measurements/2026-09-23-audio-pt-br-3090.md` | Audio × this 3090: 39.22×real measured |
 | SKIP | `specs/en/L07-native-audio-bench.md` | native audio bench cut list — not built |
 | SKIP | withdrawn incident/handoff paths | left the public tree in 592af53 |
+
+---
+
+## Job: refresh-data
+
+| Verb | Path | One line |
+|---|---|---|
+| OPEN | `.github/workflows/pool-refresh.yml` | weekly pool snapshot; ends in a branch and an issue |
+| OPEN | `data/harvest/README.md` | internet runs → reviewed claims |
+| OPEN | `apps/pool-backend/README.md` | sync, curation, export |
+| SKIP | `apps/web/**` | archived; the refresh does not write there |
 
 ---
 

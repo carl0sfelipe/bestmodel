@@ -36,17 +36,16 @@ edit wins. Root → subtree:
 | `infra/AGENTS.md` | Docker stack (ports!), migrations, seed, gate, scripts |
 | `packages/AGENTS.md` | Shared Python packages (+ one per package) |
 | `apps/AGENTS.md` | Services: public-api, intake-worker (+ one per app) |
-| `apps/web/AGENTS.md` | Static site + data pipeline |
+| `apps/web-next/README.md` | The live site (Next.js on Vercel) and its snapshot |
+| `apps/web/AGENTS.md` | Archived static site. Do not edit; `/v1/pick` and the CLIs still read its `data/derived` |
 | `apps/pool-backend/AGENTS.md` | Pool sync, plausibility curation, local match API |
 | `cli/benchmark-probe/AGENTS.md` | The Rust CLI (measurement agent) |
 | `cli/comfy-lab/AGENTS.md` | Diffusion vertical tooling |
 | `tests/AGENTS.md` | Root-level integration/regression suites |
 
-External-facing LLM entry point: `llms.txt` (root). Deployed site copy:
-`apps/web/site/llms.txt`. Reader journey (human vs agent) is
-`html[data-journey]` via `apps/web/site/assets/journey.js`
-(`data-key="bestmodel.run.journey"`). Do not confuse with the human-only
-goal vs hardware switcher (`.journey-btn[data-journey]`).
+External-facing LLM entry point: `llms.txt` (root). The deployed copy is
+`apps/web-next/public/llms.txt`; the pool refresh rewrites its counts. The
+reader's view (human vs agent) is resolved in `apps/web-next/middleware.ts`.
 
 ## Language & commit rules
 
@@ -86,6 +85,20 @@ goal vs hardware switcher (`.journey-btn[data-journey]`).
 
 ## Current status snapshot (keep updated)
 
+- **How data gets in (2026-12).** Two paths; keep them apart.
+  1. *Pool snapshot, weekly*: `.github/workflows/pool-refresh.yml` syncs
+     localmaxxing, re-applies the lab runs in `apps/pool-backend`, curates,
+     and pushes `data/pool-refresh-<date>` plus the "Pool refresh" issue. A
+     person merges. It stops when the pool shrinks more than 5% or grows more
+     than 60%, unless run by hand with `allow_big_change`.
+  2. *Claims with a source*: fixture → `infra/scripts/review_harvest.py` →
+     `infra/scripts/publish_harvested_claims.py` (`--dry-run` first). Always
+     `reported`, never in the pool. See `data/harvest/README.md`.
+- **What watches it**: the "Site watch" issue (`infra/scripts/site_watch.py`),
+  the "Pool refresh" and "Release radar" issues, and `dependency-audit.yml`.
+- **Known gap**: the weekly refresh writes only to `apps/web-next`. `/v1/pick`
+  and the CLIs still read `apps/web/data/derived`, so they answer from the
+  September pool until the owner decides where the shared snapshot lives.
 - Phase 0: **COMPLETE** (S00–S12 committed; `make gate` green: infra → seed →
   pytest + cargo → CLI signed report → API 202 → worker validated →
   leaderboard; VRAM P50 error ~6%).

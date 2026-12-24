@@ -1,10 +1,10 @@
 # apps/pool-backend/ — Map
 
-Executable prompt pack (pre-plan) for the local backend that industrializes
-the website data: syncs localmaxxing's public pool into SQLite, applies
-roofline plausibility curation, exports the derived JSONs consumed by
-`../bestmodel-web`, and serves the match/decision API on port 8790.
-No product code exists until the executor sessions run.
+The pipeline behind the site's numbers: syncs localmaxxing's public pool into
+SQLite, applies roofline plausibility curation, exports the derived JSONs, and
+serves a local match API on port 8790. `.github/workflows/pool-refresh.yml`
+runs it every Monday and `src/publish_web_next.py` writes the result to
+`apps/web-next/public/data/derived`.
 
 - Read order: `README.md` -> `specs/`. The executor contract
   (`CONTRATO-GLOBAL.md`, `ESTADO.md`, `PROMPT-EXECUTOR.md`) is not in this

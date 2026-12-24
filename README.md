@@ -19,9 +19,10 @@ community-measured pool feeding a calibrated predictor:
 |---|---|
 | [`apps/public-api/`](apps/public-api) | FastAPI: hardware↔model matching, submission intake, leaderboard |
 | [`apps/intake-worker/`](apps/intake-worker) | Anti-fraud pipeline: evidence checks, roofline plausibility, dedup, trust scores |
-| [`apps/web/`](apps/web) | The static site at bestmodel.run + its data pipeline |
+| [`apps/web-next/`](apps/web-next) | The site at bestmodel.run (Next.js on Vercel), with the pool snapshot it ships |
+| [`apps/web/`](apps/web) | The first static site, archived. Its `data/derived` still feeds `/v1/pick` and the CLIs |
 | [`apps/pool-backend/`](apps/pool-backend) | Pool sync + plausibility curation + local match API |
-| [`packages/`](packages) | `domain-schema`, `roofline-kernel` (prediction), `runtime-probes`, `recommendation-engine`, `fake-adapters` |
+| [`packages/`](packages) | `domain-schema`, `roofline-kernel` (prediction), `runtime-probes`, `recommendation-engine`, `intent-catalog`, `harvester`, `release-radar`, `fake-adapters` |
 | [`cli/benchmark-probe/`](cli/benchmark-probe) | Rust measurement agent: detects hardware/runtimes, runs standardized scenarios, signs reports (Ed25519), uploads |
 | [`cli/canirunit/`](cli/canirunit) | `suggest`: deterministic best-model ranking for a GPU from the measured pool (no LLM) |
 | [`cli/comfy-lab/`](cli/comfy-lab) | Diffusion vertical: ComfyUI probe, workflow analyzer, lab runner |
@@ -35,7 +36,7 @@ community-measured pool feeding a calibrated predictor:
 make check-ports   # verify no collision with services already on this machine
 make infra-up      # postgres :5434 · redis :6380 · minio :9002-9003 · meilisearch :7701
 make migrate       # schema
-make seed          # catalog: 23 GPUs × 57 models × 9 quants × 4 runtimes
+make seed          # catalog: 32 GPUs × 81 models × 9 quants × 5 runtimes
 make test          # full pytest suite
 make gate          # end-to-end: CLI signed report → API → worker → leaderboard
 ```
@@ -68,6 +69,18 @@ Architecture: [`docs/architecture.md`](docs/architecture.md)
   plausibility voting, shareable result cards, duels, trending feeds
   ([spec](specs/en/L02-social-platform.md))
 - Track B/C details: [`docs/backlog.md`](docs/backlog.md)
+
+## How data gets in
+
+Two paths, and they never mix:
+
+| | Pool snapshot | Claims with a source |
+|---|---|---|
+| What | Community runs from localmaxxing plus our own signed lab runs | Numbers found in a post, an issue or a blog, each with its link |
+| Shown as | `measured` or `reported`, by how many runs agree | `reported` at most, until a signed run settles it |
+| Where | The site's answers, `/m/*`, `/hardware`, `llms.txt` | `/claims` and `/wall` |
+| How it arrives | `.github/workflows/pool-refresh.yml`, every Monday: sync, plausibility check, size guard, then a `data/pool-refresh-<date>` branch and the "Pool refresh" issue | A person reviews each run (`data/harvest/README.md`), then `infra/scripts/publish_harvested_claims.py` posts it |
+| Last step | Merging the branch | The API refuses a source it already has |
 
 ## Data sources & attribution
 

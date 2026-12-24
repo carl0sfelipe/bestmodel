@@ -14,7 +14,7 @@ measured (pool median) > reported (1–2 runs) > extrapolated (bandwidth-scaled)
   is a second axis, only for humans.
 - `?as=agent` — HTML contract: clone, honesty ladder, match API.
 - If the site asked who is reading, it did not have enough signal to guess.
-- Deployed twin of this file: `apps/web/site/llms.txt`
+- Deployed twin of this file: `apps/web-next/public/llms.txt`
 
 ## Docs
 

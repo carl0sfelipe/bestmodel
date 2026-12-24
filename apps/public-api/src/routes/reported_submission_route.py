@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from src.dependencies.database_session_provider import DatabaseSession, get_database_session
+from src.dependencies.edge_guard import client_ip
 from src.schemas.reported_submission_schema import ReportedSubmissionBody
 from src.services.submit_reported_run import (
     ReportedRejected,
@@ -31,7 +32,7 @@ async def submit_reported(
     try:
         contributor = authenticate_contributor(session, request.headers.get("authorization"))
         body = _validate_body(await _parse_json_body(request))
-        status_code, content = submit_reported_run(session, body, contributor, _client_ip(request))
+        status_code, content = submit_reported_run(session, body, contributor, client_ip(request))
     except ReportedRejected as exc:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
     return JSONResponse(status_code=status_code, content=content)
@@ -54,7 +55,3 @@ def _validate_body(payload: dict) -> ReportedSubmissionBody:
         return ReportedSubmissionBody(**payload)
     except ValidationError as exc:
         raise ReportedRejected(400, f"invalid reported submission: {exc.errors()}") from exc
-
-
-def _client_ip(request: Request) -> str:
-    return request.client.host if request.client else "unknown"

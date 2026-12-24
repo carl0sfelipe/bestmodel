@@ -33,6 +33,7 @@ from env vars (e.g. `DATABASE_URL`, `REDIS_URL`, `TRUSTED_ED25519_PUBLIC_KEY_PAT
 | `dependencies/auth_provider.py` | `WebAuthnConfig` (env `AUTH_RP_ID`, `AUTH_RP_NAME`, `AUTH_EXPECTED_ORIGIN`), `get_current_user` bearer resolver (401 on missing/revoked/expired) + `get_optional_user` (degrades to anonymous) |
 | `dependencies/database_session_provider.py` | `DatabaseSession` ABC + PostgresSession; jsonb via `Json()` (finding B2) |
 | `dependencies/artifact_vault_provider.py` | LocalArtifactVault (filesystem under `ARTIFACT_VAULT_DIR`) |
+| `dependencies/edge_guard.py` | ASGI middleware on every request: visitor address (env `CLIENT_IP_HEADER`, trusted only from a private peer), per-IP limits (`RATE_LIMIT_PER_MINUTE` 240, `RATE_LIMIT_COMPUTE_PER_MINUTE` 60, `RATE_LIMIT_SIGNUP_PER_HOUR` 10), body cap (1 MB; 64 MB on `/v1/submissions`), security headers. Counters are per process: move them to Redis before running more than one worker |
 | `dependencies/redis_queue_provider.py` | RedisStreamQueue, lazy connect, stream `benchmark_runs` |
 | `schemas/` | Pydantic request/form models (SubmissionForm carries optional catalog binding overrides) |
 

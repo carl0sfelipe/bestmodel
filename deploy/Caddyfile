@@ -1,12 +1,14 @@
 # Caddy edge: automatic HTTPS for the API domain.
 {$API_DOMAIN} {
-	reverse_proxy api:8000
+	reverse_proxy api:8000 {
+		# The API counts per-visitor limits by this header (CLIENT_IP_HEADER).
+		# Overwriting it stops a client from choosing its own address.
+		header_up CF-Connecting-IP {remote_host}
+	}
 	# Multipart submissions can carry artifact files.
 	request_body {
 		max_size 64MB
 	}
-	header {
-		Strict-Transport-Security "max-age=31536000"
-		X-Content-Type-Options "nosniff"
-	}
+	# Security headers are set by the API (src/dependencies/edge_guard.py), so
+	# they also hold behind the Cloudflare tunnel, which skips this file.
 }

@@ -47,9 +47,13 @@ services:
         BESTMODEL_GIT_SHA: ${BESTMODEL_GIT_SHA:-unknown}
         BESTMODEL_BUILT_AT: ${BESTMODEL_BUILT_AT:-unknown}
     environment:
+      BESTMODEL_ENV: production
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379/0
       ARTIFACT_VAULT_DIR: /artifacts
+      # Header that carries the visitor's address. The Cloudflare tunnel sets
+      # it; the Caddyfile overwrites it with the address Caddy saw.
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-CF-Connecting-IP}
       TRUSTED_ED25519_PUBLIC_KEY_PATH: /secrets/trusted_public.pem
       AUTH_RP_ID: ${AUTH_RP_ID:-bestmodel.run}
       AUTH_RP_NAME: bestmodel

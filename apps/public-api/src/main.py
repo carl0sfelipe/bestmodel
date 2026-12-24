@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.dependencies.artifact_vault_provider import LocalArtifactVault
 from src.dependencies.auth_provider import WebAuthnConfig
 from src.dependencies.database_session_provider import DatabaseSessionProvider
+from src.dependencies.edge_guard import EdgeGuard
 from src.dependencies.redis_queue_provider import RedisStreamQueue
 from src.routes import (
     auth_route,
@@ -48,8 +49,19 @@ DEFAULT_ARTIFACT_VAULT_DIR = "./artifacts"
 DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
 
 
+def database_url() -> str:
+    """The development default must never be what production falls back to."""
+    url = os.environ.get("DATABASE_URL")
+    if not url and os.environ.get("BESTMODEL_ENV") == "production":
+        raise RuntimeError("DATABASE_URL is required when BESTMODEL_ENV=production")
+    return url or DEFAULT_DATABASE_URL
+
+
 def create_app() -> FastAPI:
     app = FastAPI(title="bestmodel Public API", version="0.1.0")
+    # Added before CORS so CORS wraps it: a 429 still carries the CORS headers
+    # the browser needs to read it, and preflights are not counted.
+    app.add_middleware(EdgeGuard)
     origins = [
         origin.strip()
         for origin in os.environ.get("CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",")
@@ -61,9 +73,7 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    app.state.database_provider = DatabaseSessionProvider(
-        os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
-    )
+    app.state.database_provider = DatabaseSessionProvider(database_url())
     app.state.artifact_vault = LocalArtifactVault(
         Path(os.environ.get("ARTIFACT_VAULT_DIR", DEFAULT_ARTIFACT_VAULT_DIR))
     )

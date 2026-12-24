@@ -19,7 +19,7 @@ from pathlib import Path
 
 from src.config import DB_PATH
 from src.db import connect, migrate
-from src.sync_pool import upsert_rigs, upsert_runs
+from src.sync_pool import model_row_from_run_model, slugify, upsert_models, upsert_rigs, upsert_runs
 
 HERE = Path(__file__).resolve().parent.parent
 LOCAL_DIR = HERE / "local-runs"
@@ -71,6 +71,15 @@ def import_sqlite(bundles: list[dict]) -> int:
     for bundle in bundles:
         upsert_rigs(conn, bundle["rigs"])
         existing = {row[0] for row in conn.execute("SELECT slug FROM lm_model")}
+        # a bundle may describe models the pool has never seen; the pool's own
+        # row wins when there is one
+        own_models = [
+            model_row_from_run_model(model)
+            for model in bundle.get("models", [])
+            if slugify(model["hfId"]) not in existing
+        ]
+        upsert_models(conn, own_models)
+        existing |= {row["slug"] for row in own_models}
         rows = [run_row(run) for run in bundle["runs"] if run["model_slug"] in existing]
         skipped = [run["model_slug"] for run in bundle["runs"] if run["model_slug"] not in existing]
         if skipped:

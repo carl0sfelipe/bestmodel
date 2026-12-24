@@ -14,9 +14,9 @@ export const metadata = {
  * The anchor log (app/cloud-anchors/anchor-log.json) is the raw run record
  * of the 2026-08-31 anchor session: 19 runs on two rented cards, with the
  * host's driver and torch build, the timestamp of every run and the value
- * each run produced. It is the repo file anchors-modal-2026-08-31.jsonl with
- * two normalizations applied: the hardware strings are reduced to the GPU
- * model, and the rental host's name is dropped, because the site publishes
+ * each run produced. It is the repo file
+ * apps/pool-backend/first-party/anchors-modal-2026-08-31.jsonl with two
+ * normalizations applied: the hardware strings are reduced to the GPU model, and the rental host's name is dropped, because the site publishes
  * no cloud plans, prices or provider options. The sha256 of the untouched
  * source file travels with it so the copy is checkable.
  *

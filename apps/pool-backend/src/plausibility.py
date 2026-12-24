@@ -9,10 +9,16 @@ its model and rig; never deletes or alters lm_run rows.
 import sqlite3
 from datetime import datetime, timezone
 
-from src.config import DB_PATH, IMPOSSIBLE_FRACTION, SUSPICIOUS_FRACTION
+from src.config import (
+    ABSOLUTE_MAX_TOK_S,
+    ABSOLUTE_MIN_PARAMS_B,
+    IMPOSSIBLE_FRACTION,
+    SUSPICIOUS_FRACTION,
+)
 from src.db import connect, migrate
 
 REASON_RATIO = "ratio_vs_ceiling"
+REASON_ABSOLUTE = "absolute_ceiling"
 REASON_SPEC_DECODING = "spec_decoding"
 REASON_MTP_ENABLED = "mtp_enabled"
 REASON_BATCH_GT_1 = "batch_gt_1"
@@ -60,8 +66,25 @@ def verdict_for(ratio: float) -> str:
     return "ok"
 
 
+def beyond_any_hardware(row: sqlite3.Row) -> bool:
+    """A single stream faster than any machine, whatever the exemption."""
+    single_stream = (row["batch_size"] or 1) <= 1 and (row["concurrency"] or 1) <= 1
+    return (
+        single_stream
+        and (row["params_b"] or 0) >= ABSOLUTE_MIN_PARAMS_B
+        and row["tok_s_out"] > ABSOLUTE_MAX_TOK_S
+    )
+
+
 def compute_flag(row: sqlite3.Row) -> dict:
     """ceiling/ratio/verdict for one run; exempt rows carry 0.0 sentinels."""
+    if beyond_any_hardware(row):
+        return {
+            "ceiling_tok_s": float(ABSOLUTE_MAX_TOK_S),
+            "ratio": round(row["tok_s_out"] / ABSOLUTE_MAX_TOK_S, 4),
+            "verdict": "impossible",
+            "reason": REASON_ABSOLUTE,
+        }
     reason = exemption_reason(row)
     if reason is not None:
         return {"ceiling_tok_s": 0.0, "ratio": 0.0, "verdict": "exempt", "reason": reason}

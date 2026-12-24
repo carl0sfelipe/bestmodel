@@ -19,7 +19,7 @@ import sys
 from math import floor
 from typing import Any
 
-from src.config import DB_PATH
+from src.config import MIN_PEAK_VRAM_GB
 from src.db import connect, migrate
 
 OUT_DIR = "out/derived"
@@ -137,7 +137,7 @@ def _vram_samples(conn: sqlite3.Connection) -> dict[str, dict[int, list[float]]]
     """peakVramGb per (model, bits) over clean single-stream runs."""
     samples: dict[str, dict[int, list[float]]] = {}
     for row in conn.execute(SS_SQL):
-        if row["bits"] is None or not row["peak_vram_gb"] or row["peak_vram_gb"] <= 0:
+        if row["bits"] is None or (row["peak_vram_gb"] or 0) < MIN_PEAK_VRAM_GB:
             continue
         per_bits = samples.setdefault(row["model_slug"], {})
         per_bits.setdefault(row["bits"], []).append(row["peak_vram_gb"])
@@ -201,7 +201,7 @@ def build_cells(conn: sqlite3.Connection) -> list[dict]:
             cell["_prefill"].append(row["tok_s_prefill"])
         if row["ttft_ms"] and row["ttft_ms"] > 0:
             cell["_ttft"].append(row["ttft_ms"])
-        if row["peak_vram_gb"] and row["peak_vram_gb"] > 0:
+        if (row["peak_vram_gb"] or 0) >= MIN_PEAK_VRAM_GB:
             cell["_vram"].append(row["peak_vram_gb"])
         if row["context_length"] is not None:
             cell["_ctx"].append(row["context_length"])

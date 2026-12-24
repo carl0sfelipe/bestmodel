@@ -1,5 +1,5 @@
 {
- "snapshotAt": "2026-09-18T17:08:19.808Z",
+ "snapshotAt": "2026-12-24T12:16:26.098179+00:00",
  "rigs": [
   {
    "key": "cmp-170hx-64gb",
@@ -7,8 +7,8 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 64,
    "gpuCount": 1,
-   "bandwidthGBs": 1493,
-   "runCount": 1819
+   "bandwidthGBs": null,
+   "runCount": 2535
   },
   {
    "key": "rtx-3090-24gb",
@@ -17,7 +17,34 @@
    "memGb": 24,
    "gpuCount": 1,
    "bandwidthGBs": 936.2,
-   "runCount": 655
+   "runCount": 1245
+  },
+  {
+   "key": "arc-pro-b65-32gb",
+   "label": "Arc Pro B65 32GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 32,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 999
+  },
+  {
+   "key": "rtx-a6000-48gb",
+   "label": "RTX A6000 48GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 48,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 786
+  },
+  {
+   "key": "rtx-3060-12gb",
+   "label": "RTX 3060 12GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 12,
+   "gpuCount": 1,
+   "bandwidthGBs": 360,
+   "runCount": 726
   },
   {
    "key": "rtx-3060-12gb-x2",
@@ -29,22 +56,13 @@
    "runCount": 562
   },
   {
-   "key": "rtx-3060-12gb",
-   "label": "RTX 3060 12GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 12,
-   "gpuCount": 1,
-   "bandwidthGBs": 360,
-   "runCount": 552
-  },
-  {
    "key": "arc-pro-b70-32gb",
    "label": "Arc Pro B70 32GB",
    "hwClass": "DISCRETE_GPU",
    "memGb": 32,
    "gpuCount": 1,
-   "bandwidthGBs": 608,
-   "runCount": 339
+   "bandwidthGBs": null,
+   "runCount": 470
   },
   {
    "key": "rtx-5090-32gb",
@@ -53,16 +71,34 @@
    "memGb": 32,
    "gpuCount": 1,
    "bandwidthGBs": 1792,
-   "runCount": 320
+   "runCount": 451
   },
   {
-   "key": "ryzen-ai-max-395-128gb",
-   "label": "Ryzen AI Max 395 128GB",
-   "hwClass": "UNIFIED",
+   "key": "arc-pro-b65-32gb-x4",
+   "label": "Arc Pro B65 32GB ×4",
+   "hwClass": "DISCRETE_GPU",
    "memGb": 128,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 375
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-workstation-edition-96gb",
+   "label": "RTX PRO 6000 Blackwell Workstation Edition 96GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 96,
    "gpuCount": 1,
-   "bandwidthGBs": 256,
-   "runCount": 300
+   "bandwidthGBs": null,
+   "runCount": 327
+  },
+  {
+   "key": "rtx-3090-24gb-x2",
+   "label": "RTX 3090 24GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 48,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 315
   },
   {
    "key": "radeon-ai-pro-r9700-32gb-x3",
@@ -71,7 +107,34 @@
    "memGb": 96,
    "gpuCount": 3,
    "bandwidthGBs": null,
-   "runCount": 299
+   "runCount": 314
+  },
+  {
+   "key": "radeon-ai-pro-r9700-32gb",
+   "label": "Radeon AI Pro R9700 32GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 32,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 303
+  },
+  {
+   "key": "ryzen-ai-max-395-128gb",
+   "label": "Ryzen AI Max 395 128GB",
+   "hwClass": "UNIFIED",
+   "memGb": 128,
+   "gpuCount": 1,
+   "bandwidthGBs": 256,
+   "runCount": 292
+  },
+  {
+   "key": "rtx-3060-ti-8gb",
+   "label": "RTX 3060 Ti 8GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 8,
+   "gpuCount": 1,
+   "bandwidthGBs": 448,
+   "runCount": 263
   },
   {
    "key": "rtx-4070-12gb",
@@ -80,16 +143,7 @@
    "memGb": 12,
    "gpuCount": 1,
    "bandwidthGBs": 504,
-   "runCount": 261
-  },
-  {
-   "key": "gb10-grace-blackwell-128gb",
-   "label": "GB10 Grace Blackwell 128GB",
-   "hwClass": "UNIFIED",
-   "memGb": 128,
-   "gpuCount": 1,
-   "bandwidthGBs": 273,
-   "runCount": 191
+   "runCount": 257
   },
   {
    "key": "arc-pro-b70-32gb-x4",
@@ -98,7 +152,34 @@
    "memGb": 128,
    "gpuCount": 4,
    "bandwidthGBs": null,
-   "runCount": 189
+   "runCount": 235
+  },
+  {
+   "key": "ryzen-ai-max-395-96gb",
+   "label": "Ryzen AI Max 395 96GB",
+   "hwClass": "UNIFIED",
+   "memGb": 96,
+   "gpuCount": 1,
+   "bandwidthGBs": 256,
+   "runCount": 232
+  },
+  {
+   "key": "gb10-grace-blackwell-128gb",
+   "label": "GB10 Grace Blackwell 128GB",
+   "hwClass": "UNIFIED",
+   "memGb": 128,
+   "gpuCount": 1,
+   "bandwidthGBs": 273,
+   "runCount": 221
+  },
+  {
+   "key": "rx-9070-xt-16gb",
+   "label": "RX 9070 XT 16GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 200
   },
   {
    "key": "rx-570-4gb-x2",
@@ -110,13 +191,13 @@
    "runCount": 174
   },
   {
-   "key": "rtx-3060-ti-8gb",
-   "label": "RTX 3060 Ti 8GB",
+   "key": "rtx-3090-24gb-x4",
+   "label": "RTX 3090 24GB ×4",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 8,
-   "gpuCount": 1,
-   "bandwidthGBs": 448,
-   "runCount": 163
+   "memGb": 96,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 149
   },
   {
    "key": "rtx-pro-6000-blackwell-96gb",
@@ -124,7 +205,7 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 96,
    "gpuCount": 1,
-   "bandwidthGBs": 1792,
+   "bandwidthGBs": null,
    "runCount": 147
   },
   {
@@ -134,16 +215,34 @@
    "memGb": 64,
    "gpuCount": 1,
    "bandwidthGBs": 256,
-   "runCount": 143
+   "runCount": 137
   },
   {
-   "key": "rtx-3090-24gb-x2",
-   "label": "RTX 3090 24GB ×2",
+   "key": "arc-pro-b70-32gb-x2",
+   "label": "Arc Pro B70 32GB ×2",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 48,
+   "memGb": 64,
    "gpuCount": 2,
    "bandwidthGBs": null,
-   "runCount": 116
+   "runCount": 133
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-x4",
+   "label": "RTX PRO 6000 Blackwell Max-Q Workstation Edition 96GB ×4",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 384,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 132
+  },
+  {
+   "key": "cmp-170hx-64gb-x8",
+   "label": "CMP 170HX 64GB ×8",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 512,
+   "gpuCount": 8,
+   "bandwidthGBs": null,
+   "runCount": 129
   },
   {
    "key": "rx-7900-xtx-24gb",
@@ -152,16 +251,34 @@
    "memGb": 24,
    "gpuCount": 1,
    "bandwidthGBs": 960,
+   "runCount": 126
+  },
+  {
+   "key": "rx-570-4gb",
+   "label": "RX 570 4GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 4,
+   "gpuCount": 1,
+   "bandwidthGBs": 224,
+   "runCount": 111
+  },
+  {
+   "key": "arc-pro-b65-32gb-x2",
+   "label": "Arc Pro B65 32GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 64,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 110
   },
   {
-   "key": "radeon-ai-pro-r9700-32gb",
-   "label": "Radeon AI Pro R9700 32GB",
+   "key": "radeon-ai-pro-r9700-32gb-x4",
+   "label": "Radeon AI Pro R9700 32GB ×4",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 32,
-   "gpuCount": 1,
-   "bandwidthGBs": 640,
-   "runCount": 103
+   "memGb": 128,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 104
   },
   {
    "key": "bc-250-8gb",
@@ -173,6 +290,33 @@
    "runCount": 102
   },
   {
+   "key": "cmp-170hx-64gb-x2",
+   "label": "CMP 170HX 64GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 128,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 102
+  },
+  {
+   "key": "m5-max-64gb",
+   "label": "M5 Max 64GB",
+   "hwClass": "UNIFIED",
+   "memGb": 64,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 91
+  },
+  {
+   "key": "cmp-170hx-64gb-x4",
+   "label": "CMP 170HX 64GB ×4",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 256,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 90
+  },
+  {
    "key": "cpu-amd-ryzen-7-7840hs",
    "label": "AMD Ryzen 7 7840HS",
    "hwClass": "CPU_ONLY",
@@ -182,22 +326,13 @@
    "runCount": 87
   },
   {
-   "key": "rx-570-4gb",
-   "label": "RX 570 4GB",
+   "key": "rtx-3090-ti-24gb",
+   "label": "RTX 3090 Ti 24GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 4,
+   "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 224,
-   "runCount": 82
-  },
-  {
-   "key": "arc-pro-b70-32gb-x2",
-   "label": "Arc Pro B70 32GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 64,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 58
+   "bandwidthGBs": 936.2,
+   "runCount": 77
   },
   {
    "key": "m5-max-128gb",
@@ -205,8 +340,17 @@
    "hwClass": "UNIFIED",
    "memGb": 128,
    "gpuCount": 1,
-   "bandwidthGBs": 614,
-   "runCount": 56
+   "bandwidthGBs": null,
+   "runCount": 65
+  },
+  {
+   "key": "rtx-5070-12gb",
+   "label": "RTX 5070 12GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 12,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 64
   },
   {
    "key": "rtx-3080-12gb",
@@ -215,7 +359,43 @@
    "memGb": 12,
    "gpuCount": 1,
    "bandwidthGBs": null,
-   "runCount": 54
+   "runCount": 63
+  },
+  {
+   "key": "rtx-5080-16gb",
+   "label": "RTX 5080 16GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 63
+  },
+  {
+   "key": "gb10-grace-blackwell-512gb",
+   "label": "GB10 Grace Blackwell 512GB",
+   "hwClass": "UNIFIED",
+   "memGb": 512,
+   "gpuCount": 1,
+   "bandwidthGBs": 273,
+   "runCount": 59
+  },
+  {
+   "key": "rtx-5060-ti-16gb-x2",
+   "label": "RTX 5060 Ti 16GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 32,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 59
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb",
+   "label": "RTX PRO 6000 Blackwell Max-Q Workstation Edition 96GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 96,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 55
   },
   {
    "key": "rtx-pro-6000-blackwell-96gb-x2",
@@ -227,22 +407,103 @@
    "runCount": 52
   },
   {
-   "key": "gb10-grace-blackwell-256gb",
-   "label": "GB10 Grace Blackwell 256GB",
-   "hwClass": "UNIFIED",
-   "memGb": 256,
-   "gpuCount": 1,
-   "bandwidthGBs": 273,
-   "runCount": 41
-  },
-  {
    "key": "radeon-ai-pro-r9700-32gb-x2",
    "label": "Radeon AI Pro R9700 32GB ×2",
    "hwClass": "DISCRETE_GPU",
    "memGb": 64,
    "gpuCount": 2,
    "bandwidthGBs": null,
-   "runCount": 39
+   "runCount": 49
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-workstation-edition-96gb-x2",
+   "label": "RTX PRO 6000 Blackwell Workstation Edition 96GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 192,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 49
+  },
+  {
+   "key": "gb10-grace-blackwell-256gb",
+   "label": "GB10 Grace Blackwell 256GB",
+   "hwClass": "UNIFIED",
+   "memGb": 256,
+   "gpuCount": 1,
+   "bandwidthGBs": 273,
+   "runCount": 47
+  },
+  {
+   "key": "rtx-5070-ti-16gb-x2",
+   "label": "RTX 5070 Ti 16GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 32,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 46
+  },
+  {
+   "key": "arc-pro-b65-32gb-x3",
+   "label": "Arc Pro B65 32GB ×3",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 96,
+   "gpuCount": 3,
+   "bandwidthGBs": null,
+   "runCount": 45
+  },
+  {
+   "key": "tesla-v100-32gb-x2",
+   "label": "Tesla V100 32GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 64,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 45
+  },
+  {
+   "key": "multi-gpu-32gb-x2",
+   "label": "Multi-GPU 32GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 64,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 42
+  },
+  {
+   "key": "arc-pro-b60-24gb",
+   "label": "Arc Pro B60 24GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 24,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 41
+  },
+  {
+   "key": "gtx-1080-ti-11gb",
+   "label": "GTX 1080 Ti 11GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 11,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 41
+  },
+  {
+   "key": "tesla-v100-32gb",
+   "label": "Tesla V100 32GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 32,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 41
+  },
+  {
+   "key": "rtx-2080-ti-11gb",
+   "label": "RTX 2080 Ti 11GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 11,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 40
   },
   {
    "key": "rtx-pro-6000-blackwell-96gb-x4",
@@ -254,13 +515,13 @@
    "runCount": 38
   },
   {
-   "key": "cmp-170hx-64gb-x8",
-   "label": "CMP 170HX 64GB ×8",
+   "key": "instinct-mi210-64gb",
+   "label": "Instinct MI210 64GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 512,
-   "gpuCount": 8,
+   "memGb": 64,
+   "gpuCount": 1,
    "bandwidthGBs": null,
-   "runCount": 37
+   "runCount": 33
   },
   {
    "key": "m3-ultra-512gb",
@@ -269,43 +530,25 @@
    "memGb": 512,
    "gpuCount": 1,
    "bandwidthGBs": 800,
-   "runCount": 36
-  },
-  {
-   "key": "arc-pro-b60-24gb",
-   "label": "Arc Pro B60 24GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 24,
-   "gpuCount": 1,
-   "bandwidthGBs": 456,
    "runCount": 33
   },
   {
-   "key": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "label": "RTX PRO 6000 Blackwell Workstation Edition 96GB",
+   "key": "rtx-4090-24gb",
+   "label": "RTX 4090 24GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 96,
+   "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 1792,
-   "runCount": 31
+   "bandwidthGBs": 1008,
+   "runCount": 33
   },
   {
-   "key": "tesla-v100-32gb",
-   "label": "Tesla V100 32GB",
+   "key": "arc-pro-b60-24gb-x2",
+   "label": "Arc Pro B60 24GB ×2",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 32,
-   "gpuCount": 1,
-   "bandwidthGBs": 900,
+   "memGb": 48,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 31
-  },
-  {
-   "key": "rtx-5070-12gb",
-   "label": "RTX 5070 12GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 12,
-   "gpuCount": 1,
-   "bandwidthGBs": 672,
-   "runCount": 30
   },
   {
    "key": "cmp-170hx-64gb-x10",
@@ -317,22 +560,13 @@
    "runCount": 29
   },
   {
-   "key": "arc-pro-b60-24gb-x2",
-   "label": "Arc Pro B60 24GB ×2",
+   "key": "rtx-5060-ti-16gb",
+   "label": "RTX 5060 Ti 16GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 48,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 27
-  },
-  {
-   "key": "gtx-1080-ti-11gb",
-   "label": "GTX 1080 Ti 11GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 11,
+   "memGb": 16,
    "gpuCount": 1,
-   "bandwidthGBs": 484,
-   "runCount": 27
+   "bandwidthGBs": null,
+   "runCount": 28
   },
   {
    "key": "m1-max-64gb",
@@ -340,8 +574,8 @@
    "hwClass": "UNIFIED",
    "memGb": 64,
    "gpuCount": 1,
-   "bandwidthGBs": 400,
-   "runCount": 25
+   "bandwidthGBs": null,
+   "runCount": 26
   },
   {
    "key": "multi-gpu-72gb-x3",
@@ -350,7 +584,16 @@
    "memGb": 216,
    "gpuCount": 3,
    "bandwidthGBs": null,
-   "runCount": 25
+   "runCount": 26
+  },
+  {
+   "key": "rtx-3090-24gb-x8",
+   "label": "RTX 3090 24GB ×8",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 192,
+   "gpuCount": 8,
+   "bandwidthGBs": null,
+   "runCount": 26
   },
   {
    "key": "rtx3060-rtx2080-pooled-20gb-20gb",
@@ -362,20 +605,29 @@
    "runCount": 25
   },
   {
+   "key": "rx-6700-xt-12gb",
+   "label": "RX 6700 XT 12GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 12,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 25
+  },
+  {
+   "key": "gtx-1080-ti-11gb-x2",
+   "label": "GTX 1080 Ti 11GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 22,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 24
+  },
+  {
    "key": "rx-7900-xtx-24gb-x2",
    "label": "RX 7900 XTX 24GB ×2",
    "hwClass": "DISCRETE_GPU",
    "memGb": 48,
    "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 25
-  },
-  {
-   "key": "rtx-3090-24gb-x8",
-   "label": "RTX 3090 24GB ×8",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 192,
-   "gpuCount": 8,
    "bandwidthGBs": null,
    "runCount": 24
   },
@@ -385,7 +637,16 @@
    "hwClass": "UNIFIED",
    "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 307,
+   "bandwidthGBs": null,
+   "runCount": 23
+  },
+  {
+   "key": "rtx-3090-24gb-x6",
+   "label": "RTX 3090 24GB ×6",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 144,
+   "gpuCount": 6,
+   "bandwidthGBs": null,
    "runCount": 23
   },
   {
@@ -407,13 +668,22 @@
    "runCount": 22
   },
   {
-   "key": "rtx-4090-24gb",
-   "label": "RTX 4090 24GB",
+   "key": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-x2",
+   "label": "RTX PRO 6000 Blackwell Max-Q Workstation Edition 96GB ×2",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 24,
-   "gpuCount": 1,
-   "bandwidthGBs": 1008,
+   "memGb": 192,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 22
+  },
+  {
+   "key": "rtx-5070-ti-16gb",
+   "label": "RTX 5070 Ti 16GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 21
   },
   {
    "key": "ryzen-ai-max-385-24gb",
@@ -421,26 +691,8 @@
    "hwClass": "UNIFIED",
    "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 256,
-   "runCount": 21
-  },
-  {
-   "key": "cmp-170hx-64gb-x2",
-   "label": "CMP 170HX 64GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 128,
-   "gpuCount": 2,
    "bandwidthGBs": null,
-   "runCount": 20
-  },
-  {
-   "key": "rx-6700-xt-12gb",
-   "label": "RX 6700 XT 12GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 12,
-   "gpuCount": 1,
-   "bandwidthGBs": 384,
-   "runCount": 20
+   "runCount": 21
   },
   {
    "key": "rtx-2080-8gb",
@@ -448,16 +700,16 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 8,
    "gpuCount": 1,
-   "bandwidthGBs": 448,
+   "bandwidthGBs": null,
    "runCount": 19
   },
   {
-   "key": "rx-9070-xt-16gb",
-   "label": "RX 9070 XT 16GB",
+   "key": "t4-16gb",
+   "label": "T4 16GB",
    "hwClass": "DISCRETE_GPU",
    "memGb": 16,
    "gpuCount": 1,
-   "bandwidthGBs": 646,
+   "bandwidthGBs": null,
    "runCount": 19
   },
   {
@@ -479,12 +731,21 @@
    "runCount": 18
   },
   {
-   "key": "rtx-5080-16gb",
-   "label": "RTX 5080 16GB",
+   "key": "l4-24gb",
+   "label": "L4 24GB (modal)",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 16,
+   "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 960,
+   "bandwidthGBs": 300,
+   "runCount": 16
+  },
+  {
+   "key": "rtx-5090-32gb-x2",
+   "label": "RTX 5090 32GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 64,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 16
   },
   {
@@ -493,8 +754,26 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 768,
+   "bandwidthGBs": null,
    "runCount": 16
+  },
+  {
+   "key": "rtx-a6000-48gb-x2",
+   "label": "RTX A6000 48GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 96,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 16
+  },
+  {
+   "key": "minisforum-um790-pro-64gb",
+   "label": "Minisforum UM790 Pro 64GB",
+   "hwClass": "UNIFIED",
+   "memGb": 64,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 15
   },
   {
    "key": "rx-7700-xt-12gb",
@@ -502,7 +781,7 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 12,
    "gpuCount": 1,
-   "bandwidthGBs": 622,
+   "bandwidthGBs": null,
    "runCount": 15
   },
   {
@@ -515,19 +794,28 @@
    "runCount": 15
   },
   {
-   "key": "cmp-170hx-64gb-x4",
-   "label": "CMP 170HX 64GB ×4",
+   "key": "tenstorrent-p150-32gb",
+   "label": "Tenstorrent P150 32GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 256,
-   "gpuCount": 4,
+   "memGb": 32,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 15
+  },
+  {
+   "key": "m4-pro-48gb",
+   "label": "M4 Pro 48GB",
+   "hwClass": "UNIFIED",
+   "memGb": 48,
+   "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 14
   },
   {
-   "key": "rtx-5060-ti-16gb-x2",
-   "label": "RTX 5060 Ti 16GB ×2",
+   "key": "rtx-3090-ti-24gb-x2",
+   "label": "RTX 3090 Ti 24GB ×2",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 32,
+   "memGb": 48,
    "gpuCount": 2,
    "bandwidthGBs": null,
    "runCount": 14
@@ -538,7 +826,7 @@
    "hwClass": "UNIFIED",
    "memGb": 64,
    "gpuCount": 1,
-   "bandwidthGBs": 307,
+   "bandwidthGBs": null,
    "runCount": 13
   },
   {
@@ -547,21 +835,12 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 57,
    "gpuCount": 1,
-   "bandwidthGBs": 640,
-   "runCount": 13
-  },
-  {
-   "key": "rtx-3090-24gb-x4",
-   "label": "RTX 3090 24GB ×4",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 96,
-   "gpuCount": 4,
    "bandwidthGBs": null,
    "runCount": 13
   },
   {
-   "key": "rtx-5090-32gb-x2",
-   "label": "RTX 5090 32GB ×2",
+   "key": "tenstorrent-p150-32gb-x2",
+   "label": "Tenstorrent P150 32GB ×2",
    "hwClass": "DISCRETE_GPU",
    "memGb": 64,
    "gpuCount": 2,
@@ -574,7 +853,7 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 3,
    "gpuCount": 1,
-   "bandwidthGBs": 192,
+   "bandwidthGBs": null,
    "runCount": 12
   },
   {
@@ -587,15 +866,6 @@
    "runCount": 12
   },
   {
-   "key": "rtx-5060-ti-16gb",
-   "label": "RTX 5060 Ti 16GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 16,
-   "gpuCount": 1,
-   "bandwidthGBs": 448,
-   "runCount": 12
-  },
-  {
    "key": "b200-192gb",
    "label": "B200 192GB",
    "hwClass": "DISCRETE_GPU",
@@ -605,13 +875,22 @@
    "runCount": 11
   },
   {
-   "key": "gb10-grace-blackwell-512gb",
-   "label": "GB10 Grace Blackwell 512GB",
-   "hwClass": "UNIFIED",
-   "memGb": 512,
+   "key": "rtx-pro-6000-blackwell-server-edition-96gb",
+   "label": "RTX PRO 6000 Blackwell Server Edition 96GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 96,
    "gpuCount": 1,
-   "bandwidthGBs": 273,
+   "bandwidthGBs": null,
    "runCount": 11
+  },
+  {
+   "key": "cmp-170hx-64gb-x6",
+   "label": "CMP 170HX 64GB ×6",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 384,
+   "gpuCount": 6,
+   "bandwidthGBs": null,
+   "runCount": 10
   },
   {
    "key": "h100-80gb",
@@ -623,12 +902,21 @@
    "runCount": 10
   },
   {
-   "key": "m4-pro-48gb",
-   "label": "M4 Pro 48GB",
+   "key": "radeon-890m-64gb",
+   "label": "Radeon 890M 64GB",
    "hwClass": "UNIFIED",
-   "memGb": 48,
+   "memGb": 64,
    "gpuCount": 1,
-   "bandwidthGBs": 273,
+   "bandwidthGBs": null,
+   "runCount": 10
+  },
+  {
+   "key": "radeon-pro-555x-4gb",
+   "label": "Radeon Pro 555X 4GB (MacBookPro15,1)",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 4,
+   "gpuCount": 1,
+   "bandwidthGBs": 94.1,
    "runCount": 10
   },
   {
@@ -664,17 +952,35 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 16,
    "gpuCount": 1,
-   "bandwidthGBs": 646,
+   "bandwidthGBs": null,
    "runCount": 9
   },
   {
-   "key": "rtx-3090-ti-24gb",
-   "label": "RTX 3090 Ti 24GB",
+   "key": "rtx-5090-32gb-x4",
+   "label": "RTX 5090 32GB ×4",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 24,
-   "gpuCount": 1,
-   "bandwidthGBs": 936,
+   "memGb": 128,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
    "runCount": 9
+  },
+  {
+   "key": "tenstorrent-p150-32gb-x4",
+   "label": "Tenstorrent P150 32GB ×4",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 128,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 9
+  },
+  {
+   "key": "arc-b580-12gb",
+   "label": "Arc B580 12GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 12,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 8
   },
   {
    "key": "cpu-amd-ryzen-7-8745h-w-radeon-780m",
@@ -686,11 +992,20 @@
    "runCount": 8
   },
   {
-   "key": "radeon-ai-pro-r9700-32gb-x4",
-   "label": "Radeon AI Pro R9700 32GB ×4",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 128,
-   "gpuCount": 4,
+   "key": "gb10-grace-blackwell-384gb",
+   "label": "GB10 Grace Blackwell 384GB",
+   "hwClass": "UNIFIED",
+   "memGb": 384,
+   "gpuCount": 1,
+   "bandwidthGBs": 273,
+   "runCount": 8
+  },
+  {
+   "key": "orin-nano-super-developer-kit-8gb",
+   "label": "Orin Nano Super Developer Kit 8GB",
+   "hwClass": "UNIFIED",
+   "memGb": 8,
+   "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 8
   },
@@ -704,13 +1019,13 @@
    "runCount": 8
   },
   {
-   "key": "tesla-v100-32gb-x2",
-   "label": "Tesla V100 32GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 64,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 8
+   "key": "cpu-i7-9750h-32gb",
+   "label": "Intel i7-9750H 32GB (CPU only)",
+   "hwClass": "CPU_ONLY",
+   "memGb": 32,
+   "gpuCount": 0,
+   "bandwidthGBs": 37.5,
+   "runCount": 7
   },
   {
    "key": "gb10-grace-blackwell-121gb",
@@ -740,22 +1055,40 @@
    "runCount": 7
   },
   {
-   "key": "minisforum-um790-pro-64gb",
-   "label": "Minisforum UM790 Pro 64GB",
+   "key": "m5-ultra-256gb",
+   "label": "M5 Ultra 256GB",
    "hwClass": "UNIFIED",
-   "memGb": 64,
+   "memGb": 256,
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 7
   },
   {
-   "key": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-x4",
-   "label": "RTX PRO 6000 Blackwell Max-Q Workstation Edition 96GB ×4",
+   "key": "rtx-3050-8gb",
+   "label": "RTX 3050 8GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 8,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 7
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-server-edition-96gb-x4",
+   "label": "RTX PRO 6000 Blackwell Server Edition 96GB ×4",
    "hwClass": "DISCRETE_GPU",
    "memGb": 384,
    "gpuCount": 4,
    "bandwidthGBs": null,
    "runCount": 7
+  },
+  {
+   "key": "m5-pro-48gb",
+   "label": "M5 Pro 48GB",
+   "hwClass": "UNIFIED",
+   "memGb": 48,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 6
   },
   {
    "key": "multi-gpu-28gb-x2",
@@ -767,12 +1100,21 @@
    "runCount": 6
   },
   {
-   "key": "rtx-3050-8gb",
-   "label": "RTX 3050 8GB",
+   "key": "multi-gpu-48gb-x2",
+   "label": "Multi-GPU 48GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 96,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 6
+  },
+  {
+   "key": "rtx-2060-super-8gb",
+   "label": "RTX 2060 Super 8GB",
    "hwClass": "DISCRETE_GPU",
    "memGb": 8,
    "gpuCount": 1,
-   "bandwidthGBs": 224,
+   "bandwidthGBs": null,
    "runCount": 6
   },
   {
@@ -781,6 +1123,24 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 32,
    "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 6
+  },
+  {
+   "key": "rtx-4070-ti-16gb",
+   "label": "RTX 4070 Ti 16GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": 504,
+   "runCount": 6
+  },
+  {
+   "key": "rtx-4080-super-16gb",
+   "label": "RTX 4080 Super 16GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 6
   },
@@ -812,37 +1172,46 @@
    "runCount": 5
   },
   {
-   "key": "rtx-2060-super-8gb",
-   "label": "RTX 2060 Super 8GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 8,
+   "key": "cpu-amd-ryzen-7-9800x3d",
+   "label": "AMD Ryzen 7 9800X3D",
+   "hwClass": "CPU_ONLY",
+   "memGb": 32,
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 5
   },
   {
-   "key": "rtx-5070-ti-16gb",
-   "label": "RTX 5070 Ti 16GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 16,
+   "key": "m4-max-128gb",
+   "label": "M4 Max 128GB",
+   "hwClass": "UNIFIED",
+   "memGb": 128,
    "gpuCount": 1,
-   "bandwidthGBs": 896,
+   "bandwidthGBs": null,
    "runCount": 5
   },
   {
-   "key": "rx-5700-8gb",
-   "label": "RX 5700 8GB",
+   "key": "rtx-3090-24gb-x3",
+   "label": "RTX 3090 24GB ×3",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 8,
-   "gpuCount": 1,
-   "bandwidthGBs": 224,
+   "memGb": 72,
+   "gpuCount": 3,
+   "bandwidthGBs": null,
    "runCount": 5
   },
   {
-   "key": "cpu-amd-ryzen-7-9800x3d",
-   "label": "AMD Ryzen 7 9800X3D",
+   "key": "rtx-pro-6000-blackwell-server-edition-96gb-x8",
+   "label": "RTX PRO 6000 Blackwell Server Edition 96GB ×8",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 768,
+   "gpuCount": 8,
+   "bandwidthGBs": null,
+   "runCount": 5
+  },
+  {
+   "key": "cpu-amd-epyc-7343-16-core-processor",
+   "label": "AMD EPYC 7343 16-Core Processor",
    "hwClass": "CPU_ONLY",
-   "memGb": 62,
+   "memGb": 512,
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 4
@@ -857,11 +1226,20 @@
    "runCount": 4
   },
   {
-   "key": "multi-gpu-48gb-x2",
-   "label": "Multi-GPU 48GB ×2",
+   "key": "multi-gpu-19gb-x2",
+   "label": "Multi-GPU 19GB ×2",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 96,
+   "memGb": 38,
    "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 4
+  },
+  {
+   "key": "multi-gpu-88gb-x3",
+   "label": "Multi-GPU 88GB ×3",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 264,
+   "gpuCount": 3,
    "bandwidthGBs": null,
    "runCount": 4
   },
@@ -871,7 +1249,16 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 34,
    "gpuCount": 1,
-   "bandwidthGBs": 640,
+   "bandwidthGBs": null,
+   "runCount": 4
+  },
+  {
+   "key": "rtx-3060-12gb-x3",
+   "label": "RTX 3060 12GB ×3",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 36,
+   "gpuCount": 3,
+   "bandwidthGBs": null,
    "runCount": 4
   },
   {
@@ -880,7 +1267,25 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 20,
    "gpuCount": 1,
-   "bandwidthGBs": 448,
+   "bandwidthGBs": 360,
+   "runCount": 4
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-server-edition-96gb-x2",
+   "label": "RTX PRO 6000 Blackwell Server Edition 96GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 192,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 4
+  },
+  {
+   "key": "rx-5700-8gb",
+   "label": "RX 5700 8GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 8,
+   "gpuCount": 1,
+   "bandwidthGBs": 224,
    "runCount": 4
   },
   {
@@ -889,6 +1294,24 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 16,
    "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 4
+  },
+  {
+   "key": "rx-7900-xt-20gb-x2",
+   "label": "RX 7900 XT 20GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 40,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 4
+  },
+  {
+   "key": "t4-16gb-x2",
+   "label": "T4 16GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 32,
+   "gpuCount": 2,
    "bandwidthGBs": null,
    "runCount": 4
   },
@@ -918,6 +1341,15 @@
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 4
+  },
+  {
+   "key": "a10-24gb",
+   "label": "A10 24GB (modal)",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 24,
+   "gpuCount": 1,
+   "bandwidthGBs": 600,
+   "runCount": 3
   },
   {
    "key": "a100-40gb",
@@ -952,7 +1384,7 @@
    "hwClass": "UNIFIED",
    "memGb": 16,
    "gpuCount": 1,
-   "bandwidthGBs": 120,
+   "bandwidthGBs": null,
    "runCount": 3
   },
   {
@@ -961,7 +1393,7 @@
    "hwClass": "UNIFIED",
    "memGb": 64,
    "gpuCount": 1,
-   "bandwidthGBs": 546,
+   "bandwidthGBs": null,
    "runCount": 3
   },
   {
@@ -970,7 +1402,16 @@
    "hwClass": "UNIFIED",
    "memGb": 24,
    "gpuCount": 1,
-   "bandwidthGBs": 273,
+   "bandwidthGBs": null,
+   "runCount": 3
+  },
+  {
+   "key": "multi-gpu-72gb-x8",
+   "label": "Multi-GPU 72GB ×8",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 576,
+   "gpuCount": 8,
+   "bandwidthGBs": null,
    "runCount": 3
   },
   {
@@ -992,55 +1433,55 @@
    "runCount": 3
   },
   {
-   "key": "rtx-2080-ti-11gb",
-   "label": "RTX 2080 Ti 11GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 11,
-   "gpuCount": 1,
-   "bandwidthGBs": 616,
-   "runCount": 3
-  },
-  {
-   "key": "rtx-5090-32gb-x4",
-   "label": "RTX 5090 32GB ×4",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 128,
-   "gpuCount": 4,
-   "bandwidthGBs": null,
-   "runCount": 3
-  },
-  {
-   "key": "rx-7900-xt-20gb-x2",
-   "label": "RX 7900 XT 20GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 40,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 3
-  },
-  {
-   "key": "t4-16gb",
-   "label": "T4 16GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 16,
-   "gpuCount": 1,
-   "bandwidthGBs": 320,
-   "runCount": 3
-  },
-  {
-   "key": "tenstorrent-p150-32gb",
-   "label": "Tenstorrent P150 32GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 32,
-   "gpuCount": 1,
-   "bandwidthGBs": null,
-   "runCount": 3
-  },
-  {
-   "key": "arc-b580-12gb",
-   "label": "Arc B580 12GB",
+   "key": "rtx-4070-ti-12gb",
+   "label": "RTX 4070 Ti 12GB",
    "hwClass": "DISCRETE_GPU",
    "memGb": 12,
+   "gpuCount": 1,
+   "bandwidthGBs": 504,
+   "runCount": 3
+  },
+  {
+   "key": "rtx-5060-ti-56gb-x7",
+   "label": "RTX 5060 Ti 56GB ×7",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 392,
+   "gpuCount": 7,
+   "bandwidthGBs": null,
+   "runCount": 3
+  },
+  {
+   "key": "rx-7900-xt-20gb",
+   "label": "RX 7900 XT 20GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 20,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 3
+  },
+  {
+   "key": "b300-288gb",
+   "label": "B300 288GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 288,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 2
+  },
+  {
+   "key": "bc-250-8gb-x2",
+   "label": "BC-250 8GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 2
+  },
+  {
+   "key": "core-ultra-9-285hx-128gb",
+   "label": "Core Ultra 9 285HX 128GB",
+   "hwClass": "UNIFIED",
+   "memGb": 128,
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 2
@@ -1091,30 +1532,12 @@
    "runCount": 2
   },
   {
-   "key": "instinct-mi210-64gb",
-   "label": "Instinct MI210 64GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 64,
-   "gpuCount": 1,
-   "bandwidthGBs": null,
-   "runCount": 2
-  },
-  {
    "key": "m1-pro-32gb",
    "label": "M1 Pro 32GB",
    "hwClass": "UNIFIED",
    "memGb": 32,
    "gpuCount": 1,
-   "bandwidthGBs": 200,
-   "runCount": 2
-  },
-  {
-   "key": "m5-pro-48gb",
-   "label": "M5 Pro 48GB",
-   "hwClass": "UNIFIED",
-   "memGb": 48,
-   "gpuCount": 1,
-   "bandwidthGBs": 307,
+   "bandwidthGBs": null,
    "runCount": 2
   },
   {
@@ -1127,19 +1550,19 @@
    "runCount": 2
   },
   {
-   "key": "orin-nano-super-developer-kit-8gb",
-   "label": "Orin Nano Super Developer Kit 8GB",
-   "hwClass": "UNIFIED",
-   "memGb": 8,
-   "gpuCount": 1,
-   "bandwidthGBs": null,
-   "runCount": 2
-  },
-  {
    "key": "rtx-2080-ti-11gb-x2",
    "label": "RTX 2080 Ti 11GB ×2",
    "hwClass": "DISCRETE_GPU",
    "memGb": 22,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 2
+  },
+  {
+   "key": "rtx-3080-20gb-x2",
+   "label": "RTX 3080 20GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 40,
    "gpuCount": 2,
    "bandwidthGBs": null,
    "runCount": 2
@@ -1154,38 +1577,11 @@
    "runCount": 2
   },
   {
-   "key": "rtx-3090-ti-24gb-x2",
-   "label": "RTX 3090 Ti 24GB ×2",
+   "key": "rtx-4060-8gb",
+   "label": "RTX 4060 8GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 48,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 2
-  },
-  {
-   "key": "rtx-5070-ti-16gb-x2",
-   "label": "RTX 5070 Ti 16GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 32,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 2
-  },
-  {
-   "key": "rtx-a6000-48gb-x2",
-   "label": "RTX A6000 48GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 96,
-   "gpuCount": 2,
-   "bandwidthGBs": null,
-   "runCount": 2
-  },
-  {
-   "key": "rtx-a6000-96gb-x2",
-   "label": "RTX A6000 96GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 192,
-   "gpuCount": 2,
+   "memGb": 8,
+   "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 2
   },
@@ -1199,21 +1595,12 @@
    "runCount": 2
   },
   {
-   "key": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb",
-   "label": "RTX PRO 6000 Blackwell Max-Q Workstation Edition 96GB",
+   "key": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb-x3",
+   "label": "RTX PRO 6000 Blackwell Max-Q Workstation Edition 96GB ×3",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 96,
-   "gpuCount": 1,
-   "bandwidthGBs": 1792,
-   "runCount": 2
-  },
-  {
-   "key": "rx-5700-4gb",
-   "label": "RX 5700 4GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 4,
-   "gpuCount": 1,
-   "bandwidthGBs": 224,
+   "memGb": 288,
+   "gpuCount": 3,
+   "bandwidthGBs": null,
    "runCount": 2
   },
   {
@@ -1229,6 +1616,33 @@
    "key": "5060-ti-16gb",
    "label": "5060 Ti 16GB",
    "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "cpu-12th-gen-intel-r-core-tm-i5-1235u-1-30-ghz",
+   "label": "12th Gen Intel(R) Core(TM) i5-1235U (1.30 GHz)",
+   "hwClass": "CPU_ONLY",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "cpu-amd-ryzen-7-8745hs-8c-16t-zen4-hawk-point-avx-512",
+   "label": "AMD Ryzen 7 8745HS (8C/16T, Zen4/Hawk Point, AVX-512)",
+   "hwClass": "CPU_ONLY",
+   "memGb": 16,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "cpu-amd-ryzen-7-8845hs-8c-16t-zen4-avx-512",
+   "label": "AMD Ryzen 7 8845HS (8C/16T, Zen4, AVX-512)",
+   "hwClass": "CPU_ONLY",
    "memGb": 16,
    "gpuCount": 1,
    "bandwidthGBs": null,
@@ -1267,7 +1681,16 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 6,
    "gpuCount": 1,
-   "bandwidthGBs": 192,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "gtx-1070-8gb-x2",
+   "label": "GTX 1070 8GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1303,7 +1726,7 @@
    "hwClass": "UNIFIED",
    "memGb": 16,
    "gpuCount": 1,
-   "bandwidthGBs": 200,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1321,7 +1744,7 @@
    "hwClass": "UNIFIED",
    "memGb": 48,
    "gpuCount": 1,
-   "bandwidthGBs": 546,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1343,10 +1766,19 @@
    "runCount": 1
   },
   {
-   "key": "multi-gpu-32gb-x2",
-   "label": "Multi-GPU 32GB ×2",
+   "key": "multi-gpu-16gb-x2",
+   "label": "Multi-GPU 16GB ×2",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 64,
+   "memGb": 32,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "multi-gpu-384gb-x2",
+   "label": "Multi-GPU 384GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 768,
    "gpuCount": 2,
    "bandwidthGBs": null,
    "runCount": 1
@@ -1357,6 +1789,15 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 112,
    "gpuCount": 2,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "multi-gpu-576gb-x6",
+   "label": "Multi-GPU 576GB ×6",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 3456,
+   "gpuCount": 6,
    "bandwidthGBs": null,
    "runCount": 1
   },
@@ -1394,15 +1835,6 @@
    "memGb": 96,
    "gpuCount": 1,
    "bandwidthGBs": null,
-   "runCount": 1
-  },
-  {
-   "key": "radeon-rx-5700-xt-8gb",
-   "label": "Radeon RX 5700 XT 8GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 8,
-   "gpuCount": 1,
-   "bandwidthGBs": 224,
    "runCount": 1
   },
   {
@@ -1456,7 +1888,16 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 8,
    "gpuCount": 1,
-   "bandwidthGBs": 608,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "rtx-3080-12gb-x2",
+   "label": "RTX 3080 12GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 24,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1478,39 +1919,12 @@
    "runCount": 1
   },
   {
-   "key": "rtx-3090-24gb-x3",
-   "label": "RTX 3090 24GB ×3",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 72,
-   "gpuCount": 3,
-   "bandwidthGBs": null,
-   "runCount": 1
-  },
-  {
-   "key": "rtx-3090-24gb-x6",
-   "label": "RTX 3090 24GB ×6",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 144,
-   "gpuCount": 6,
-   "bandwidthGBs": null,
-   "runCount": 1
-  },
-  {
-   "key": "rtx-4060-8gb",
-   "label": "RTX 4060 8GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 8,
-   "gpuCount": 1,
-   "bandwidthGBs": null,
-   "runCount": 1
-  },
-  {
    "key": "rtx-4060-ti-16gb",
    "label": "RTX 4060 Ti 16GB",
    "hwClass": "DISCRETE_GPU",
    "memGb": 16,
    "gpuCount": 1,
-   "bandwidthGBs": 288,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1523,21 +1937,21 @@
    "runCount": 1
   },
   {
-   "key": "rtx-4090-48gb",
-   "label": "RTX 4090 48GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 48,
-   "gpuCount": 1,
-   "bandwidthGBs": 1008,
-   "runCount": 1
-  },
-  {
    "key": "rtx-5060-ti-32gb",
    "label": "RTX 5060 Ti 32GB",
    "hwClass": "DISCRETE_GPU",
    "memGb": 32,
    "gpuCount": 1,
-   "bandwidthGBs": 448,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "rtx-5060-ti-8gb-x2",
+   "label": "RTX 5060 Ti 8GB ×2",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 16,
+   "gpuCount": 2,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1555,25 +1969,25 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 72,
    "gpuCount": 1,
-   "bandwidthGBs": 1792,
-   "runCount": 1
-  },
-  {
-   "key": "rtx-pro-6000-blackwell-server-edition-96gb",
-   "label": "RTX PRO 6000 Blackwell Server Edition 96GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 96,
-   "gpuCount": 1,
-   "bandwidthGBs": 1597,
-   "runCount": 1
-  },
-  {
-   "key": "rtx-pro-6000-blackwell-workstation-edition-96gb-x2",
-   "label": "RTX PRO 6000 Blackwell Workstation Edition 96GB ×2",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 192,
-   "gpuCount": 2,
    "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "rtx-pro-6000-blackwell-workstation-edition-96gb-x4",
+   "label": "RTX PRO 6000 Blackwell Workstation Edition 96GB ×4",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 384,
+   "gpuCount": 4,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "rx-5700-4gb",
+   "label": "RX 5700 4GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 4,
+   "gpuCount": 1,
+   "bandwidthGBs": 224,
    "runCount": 1
   },
   {
@@ -1586,19 +2000,28 @@
    "runCount": 1
   },
   {
-   "key": "rx-6750-xt-12gb",
-   "label": "RX 6750 XT 12GB",
+   "key": "rx-6600-8gb",
+   "label": "RX 6600 8GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 12,
+   "memGb": 8,
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 1
   },
   {
-   "key": "rx-7900-xt-20gb",
-   "label": "RX 7900 XT 20GB",
+   "key": "rx-6600-xt-8gb",
+   "label": "RX 6600 XT 8GB",
    "hwClass": "DISCRETE_GPU",
-   "memGb": 20,
+   "memGb": 8,
+   "gpuCount": 1,
+   "bandwidthGBs": null,
+   "runCount": 1
+  },
+  {
+   "key": "rx-6750-xt-12gb",
+   "label": "RX 6750 XT 12GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 12,
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 1
@@ -1645,7 +2068,7 @@
    "hwClass": "DISCRETE_GPU",
    "memGb": 32,
    "gpuCount": 1,
-   "bandwidthGBs": 900,
+   "bandwidthGBs": null,
    "runCount": 1
   },
   {
@@ -1656,15 +2079,6 @@
    "gpuCount": 1,
    "bandwidthGBs": null,
    "runCount": 1
-  },
-  {
-   "key": "l4-24gb",
-   "label": "L4 24GB (modal)",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 24,
-   "gpuCount": 1,
-   "bandwidthGBs": 300,
-   "runCount": 16
   }
  ]
 }

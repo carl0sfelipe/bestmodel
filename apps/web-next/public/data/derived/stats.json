@@ -1,62 +1,82 @@
 {
- "snapshotAt": "2026-09-18T17:08:19.808Z",
+ "snapshotAt": "2026-12-24T12:16:26.098179+00:00",
  "totals": {
-  "runs": 8246,
-  "models": 692,
-  "rigs": 185
+  "runs": 15390,
+  "models": 1110,
+  "rigs": 231
  },
  "topRigs": [
   {
    "key": "cmp-170hx-64gb",
    "label": "CMP 170HX 64GB",
-   "runCount": 1819
+   "runCount": 2535
   },
   {
    "key": "rtx-3090-24gb",
    "label": "RTX 3090 24GB",
-   "runCount": 655
+   "runCount": 1245
   },
   {
-   "key": "rtx-3060-12gb-x2",
-   "label": "RTX 3060 12GB \u00d72",
-   "runCount": 562
+   "key": "arc-pro-b65-32gb",
+   "label": "Arc Pro B65 32GB",
+   "runCount": 999
+  },
+  {
+   "key": "rtx-a6000-48gb",
+   "label": "RTX A6000 48GB",
+   "runCount": 786
   },
   {
    "key": "rtx-3060-12gb",
    "label": "RTX 3060 12GB",
-   "runCount": 552
+   "runCount": 726
+  },
+  {
+   "key": "rtx-3060-12gb-x2",
+   "label": "RTX 3060 12GB ×2",
+   "runCount": 562
   },
   {
    "key": "arc-pro-b70-32gb",
    "label": "Arc Pro B70 32GB",
-   "runCount": 339
+   "runCount": 470
   },
   {
    "key": "rtx-5090-32gb",
    "label": "RTX 5090 32GB",
-   "runCount": 320
-  },
-  {
-   "key": "ryzen-ai-max-395-128gb",
-   "label": "Ryzen AI Max 395 128GB",
-   "runCount": 300
-  },
-  {
-   "key": "radeon-ai-pro-r9700-32gb-x3",
-   "label": "Radeon AI Pro R9700 32GB \u00d73",
-   "runCount": 299
+   "runCount": 451
   }
  ],
  "topModels": [
   {
    "slug": "unsloth-qwen3-8-27b-gguf",
    "displayName": "Qwen3.8-27B-GGUF",
-   "runCount": 553
+   "runCount": 640
+  },
+  {
+   "slug": "qwen-qwen3-8-flash-next",
+   "displayName": "Qwen3.8-Flash-Next",
+   "runCount": 548
+  },
+  {
+   "slug": "thinkingmachines-inkling-2-mini",
+   "displayName": "Inkling-2-Mini",
+   "runCount": 424
   },
   {
    "slug": "unsloth-qwen3-6-35b-a3b-gguf",
    "displayName": "Qwen3.6-35B-A3B-GGUF",
-   "runCount": 302
+   "runCount": 339
+  },
+  {
+   "slug": "qwen-qwen3-8-27b",
+   "displayName": "Qwen3.8-27B",
+   "runCount": 286
+  },
+  {
+   "slug": "qwen-qwen3-6-35b-a3b",
+   "displayName": "Qwen3.6-35B-A3B",
+   "runCount": 260
   },
   {
    "slug": "jackrong-qwen3-8-27b-mtp-gguf",
@@ -64,39 +84,28 @@
    "runCount": 236
   },
   {
-   "slug": "qwen-qwen3-6-35b-a3b",
-   "displayName": "Qwen3.6-35B-A3B",
-   "runCount": 199
-  },
-  {
    "slug": "qwen-qwen3-6-27b",
    "displayName": "Qwen3.6-27B",
-   "runCount": 179
+   "runCount": 222
   },
   {
-   "slug": "unsloth-qwen3-6-27b-mtp-gguf",
-   "displayName": "Qwen3.6-27B-MTP-GGUF",
-   "runCount": 172
+   "slug": "qwen-qwen4-35b-a3b",
+   "displayName": "Qwen4-35B-A3B",
+   "runCount": 222
   },
   {
-   "slug": "lued-qwen3-8-27b-int8-w8a16-mtp",
-   "displayName": "Qwen3.8-27B-INT8-W8A16-MTP",
-   "runCount": 162
-  },
-  {
-   "slug": "miralabs-ornith-1-5-35b-a3b-w4a16-sym",
-   "displayName": "Ornith-1.5-35B-A3B-W4A16-SYM",
-   "runCount": 130
-  },
-  {
-   "slug": "ornith-ai-ornith-1-5-35b-a3b-gguf",
-   "displayName": "Ornith-1.5-35B-A3B-GGUF",
-   "runCount": 127
-  },
-  {
-   "slug": "qwen-qwen3-8-27b",
-   "displayName": "Qwen3.8-27B",
-   "runCount": 122
+   "slug": "deepseek-ai-deepseek-v4-flash-0731",
+   "displayName": "DeepSeek-V4-Flash-0731",
+   "runCount": 193
   }
- ]
+ ],
+ "curation": {
+  "excludedImpossible": 281,
+  "flaggedSuspicious": 36,
+  "computedAt": "2026-12-24T12:20:45.004357+00:00"
+ },
+ "firstParty": {
+  "cells": 7,
+  "runs": 41
+ }
 }

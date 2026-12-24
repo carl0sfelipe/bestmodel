@@ -1,5 +1,5 @@
 {
- "snapshotAt": "2026-12-24T12:16:26.098179+00:00",
+ "snapshotAt": "2026-12-24T23:58:47.633294+00:00",
  "cells": [
   {
    "rigKey": "5060-ti-16gb",
@@ -30038,12 +30038,12 @@
    "rigKey": "rtx-4090-24gb",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b-gguf",
    "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 302.8,
-   "tokSPrefillMedian": 1819.4,
-   "ttftMsMedian": 231.95,
+   "n": 2,
+   "tokSOutMedian": 307.75,
+   "tokSPrefillMedian": 1825.55,
+   "ttftMsMedian": 229.8,
    "peakVramGbMedian": null,
-   "maxContextTested": 131072,
+   "maxContextTested": 425984,
    "engines": [
     "llama.cpp"
    ]

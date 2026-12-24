@@ -1,5 +1,5 @@
 {
- "snapshotAt": "2026-12-24T12:16:26.098179+00:00",
+ "snapshotAt": "2026-12-24T23:58:47.633294+00:00",
  "models": [
   {
    "slug": "unsloth-qwen3-8-27b-gguf",
@@ -4721,6 +4721,26 @@
    "maxContextTested": 1048576
   },
   {
+   "slug": "meta-models-muse-glimmer-1-5-30b-gguf",
+   "hfId": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "displayName": "Muse-Glimmer-1.5-30B-GGUF",
+   "family": null,
+   "paramsB": 30,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 15,
+   "medianTokS": 87.8,
+   "evalScore": 0.9900990099009901,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 20.96,
+     "n": 11
+    }
+   },
+   "maxContextTested": 1048576
+  },
+  {
    "slug": "meta-models-muse-glimmer-30b-gguf",
    "hfId": "meta-models/Muse-Glimmer-30B-GGUF",
    "displayName": "Muse-Glimmer-30B-GGUF",
@@ -4969,26 +4989,6 @@
    "evalScore": null,
    "vramMeasuredGb": {},
    "maxContextTested": 131072
-  },
-  {
-   "slug": "meta-models-muse-glimmer-1-5-30b-gguf",
-   "hfId": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
-   "displayName": "Muse-Glimmer-1.5-30B-GGUF",
-   "family": null,
-   "paramsB": 30,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 14,
-   "medianTokS": 85.95,
-   "evalScore": 0.9900990099009901,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 20.96,
-     "n": 11
-    }
-   },
-   "maxContextTested": 1048576
   },
   {
    "slug": "migtissera-tess-4-27b-nvfp4",

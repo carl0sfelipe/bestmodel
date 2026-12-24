@@ -1,5 +1,5 @@
 {
- "snapshotAt": "2026-12-24T12:16:26.098179+00:00",
+ "snapshotAt": "2026-12-24T23:58:47.633294+00:00",
  "rigs": [
   {
    "key": "cmp-170hx-64gb",
@@ -515,6 +515,15 @@
    "runCount": 38
   },
   {
+   "key": "rtx-4090-24gb",
+   "label": "RTX 4090 24GB",
+   "hwClass": "DISCRETE_GPU",
+   "memGb": 24,
+   "gpuCount": 1,
+   "bandwidthGBs": 1008,
+   "runCount": 34
+  },
+  {
    "key": "instinct-mi210-64gb",
    "label": "Instinct MI210 64GB",
    "hwClass": "DISCRETE_GPU",
@@ -530,15 +539,6 @@
    "memGb": 512,
    "gpuCount": 1,
    "bandwidthGBs": 800,
-   "runCount": 33
-  },
-  {
-   "key": "rtx-4090-24gb",
-   "label": "RTX 4090 24GB",
-   "hwClass": "DISCRETE_GPU",
-   "memGb": 24,
-   "gpuCount": 1,
-   "bandwidthGBs": 1008,
    "runCount": 33
   },
   {

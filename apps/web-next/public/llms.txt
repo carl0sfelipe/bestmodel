@@ -70,7 +70,7 @@ Auto-detection is never persisted.
 
 ## Snapshot totals (apps/web-next/public/data/derived/stats.json, 2026-12-24)
 
-- runs: 15390
+- runs: 15391
 - models: 1110
 - rigs: 231
 

@@ -1,0 +1,17 @@
+{
+  "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/example/not_a_real_post/",
+  "harvested_at": "2026-12-24",
+  "cells": [
+    {
+      "gpu_model_id": "gpu-rtx-3090",
+      "model_release_id": "model-qwen3-8b",
+      "quantization_profile_id": "q-gguf-q4-k-m",
+      "inference_runtime_id": "llama-cpp",
+      "context_tokens": 8192,
+      "metric": "decode_tok_s",
+      "value": 100.0,
+      "unit": "tok/s",
+      "note": "example of the format; the value is made up, do not add this file to the queue"
+    }
+  ]
+}

@@ -229,17 +229,24 @@ def main() -> int:
     parser.add_argument("--top", type=int, default=30)
     parser.add_argument("--out", type=Path, default=Path("/tmp/hf_candidates.json"))
     parser.add_argument("--min-cells", type=int, default=3)
+    parser.add_argument("--missing", type=Path, default=None,
+                        help="scan the slugs of this catalog-missing.jsonl instead of the pool backlog")
     args = parser.parse_args()
 
-    pool = json.loads(POOL_PATH.read_text(encoding="utf-8"))
+    if args.missing:
+        rows = [json.loads(line) for line in args.missing.read_text(encoding="utf-8").splitlines() if line.strip()]
+        slugs, min_cells = [row["slug"] for row in rows], 1
+    else:
+        pool = json.loads(POOL_PATH.read_text(encoding="utf-8"))
+        slugs, min_cells = [cell["modelSlug"] for cell in pool["cells"]], args.min_cells
     counts: dict[str, int] = {}
-    for cell in pool["cells"]:
-        counts[cell["modelSlug"]] = counts.get(cell["modelSlug"], 0) + 1
+    for slug in slugs:
+        counts[slug] = counts.get(slug, 0) + 1
 
     backlog = [
         (slug, n)
         for slug, n in sorted(counts.items(), key=lambda kv: -kv[1])
-        if n >= args.min_cells
+        if n >= min_cells
     ][: args.top]
 
     results = []

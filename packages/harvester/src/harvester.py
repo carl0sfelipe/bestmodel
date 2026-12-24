@@ -22,6 +22,9 @@ from typing import Any
 UUID_NAMESPACE = uuid.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
 
 REQUIRED_CELL_FIELDS = ("gpu_model_id", "model_release_id", "metric", "value", "unit")
+# Carried to staging only when the source states them. The quantization is part
+# of the identity: one post often lists Q4 and Q8 of the same model.
+OPTIONAL_CELL_FIELDS = ("quantization_profile_id", "inference_runtime_id", "context_tokens")
 
 
 class SourceMutated(Exception):
@@ -70,17 +73,30 @@ def _validate_cell(cell: Any, index: int) -> None:
             raise ValueError(f"fixture field 'cells[{index}].{field}' is missing")
 
 
-def _identity(
-    source_url: str, gpu: str, model: str, recipe: str | None, metric: str
-) -> tuple[str, str, str, str | None, str]:
-    return (source_url, gpu, model, recipe, metric)
+def _identity(source_url: str, row: dict[str, Any]) -> tuple[str | None, ...]:
+    return (
+        source_url,
+        row["gpu_model_id"],
+        row["model_release_id"],
+        row.get("recipe_id"),
+        row["metric"],
+        row.get("quantization_profile_id"),
+    )
 
 
 def _derive_cell_id(
-    source_url: str, source_sha256: str, gpu: str, model: str, recipe: str | None, metric: str
+    source_url: str,
+    source_sha256: str,
+    gpu: str,
+    model: str,
+    recipe: str | None,
+    metric: str,
+    quant: str | None = None,
 ) -> str:
     recipe_key = recipe if recipe is not None else ""
     key = f"{source_url}|{source_sha256}|{gpu}|{model}|{recipe_key}|{metric}"
+    if quant is not None:  # ids staged before quant existed keep their value
+        key += f"|{quant}"
     return str(uuid.uuid5(UUID_NAMESPACE, key))
 
 
@@ -101,8 +117,10 @@ def _staged_row(
     model = cell["model_release_id"]
     recipe = cell.get("recipe_id")
     metric = cell["metric"]
+    quant = cell.get("quantization_profile_id")
+    optional = {name: cell[name] for name in OPTIONAL_CELL_FIELDS if cell.get(name) is not None}
     return {
-        "cell_id": _derive_cell_id(source_url, source_sha256, gpu, model, recipe, metric),
+        "cell_id": _derive_cell_id(source_url, source_sha256, gpu, model, recipe, metric, quant),
         "source_url": source_url,
         "source_sha256": source_sha256,
         "gpu_model_id": gpu,
@@ -114,33 +132,21 @@ def _staged_row(
         "source_class": "harvested",
         "status": "unverified",
         "harvested_at": harvested_at,
+        **optional,
     }
 
 
 def harvest(fixture_path: Path, staging_path: Path) -> HarvestResult:
     payload, source_sha256 = _parse_fixture(fixture_path)
     source_url: str = payload["source_url"]
-    staged_by_identity: dict[tuple[str, str, str, str | None, str], dict[str, Any]] = {}
+    staged_by_identity: dict[tuple[str | None, ...], dict[str, Any]] = {}
     for row in _load_staging(staging_path):
-        identity = _identity(
-            row["source_url"],
-            row["gpu_model_id"],
-            row["model_release_id"],
-            row.get("recipe_id"),
-            row["metric"],
-        )
-        staged_by_identity.setdefault(identity, row)
+        staged_by_identity.setdefault(_identity(row["source_url"], row), row)
 
     new_cells: list[dict[str, Any]] = []
     skipped = 0
     for cell in payload["cells"]:
-        identity = _identity(
-            source_url,
-            cell["gpu_model_id"],
-            cell["model_release_id"],
-            cell.get("recipe_id"),
-            cell["metric"],
-        )
+        identity = _identity(source_url, cell)
         existing = staged_by_identity.get(identity)
         if existing is not None:
             if existing["source_sha256"] != source_sha256:

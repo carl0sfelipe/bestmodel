@@ -15,7 +15,7 @@ from src.dependencies.database_session_provider import DatabaseSession, get_data
 from src.schemas.claim_schemas import CLAIM_SORTS, ClaimVoteRequest, CreateRunClaimRequest
 from src.services.auth_common import AuthError
 from src.services.claim_view import handle_for_claim
-from src.services.create_run_claim import create_run_claim
+from src.services.create_run_claim import DuplicateClaim, create_run_claim
 from src.services.query_run_claims import list_run_claims
 from src.services.vote_on_claim import (
     get_claim_with_tally,
@@ -34,6 +34,11 @@ def create(
 ) -> Any:
     try:
         return create_run_claim(session, caller.user, payload.model_dump())
+    except DuplicateClaim as exc:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": exc.detail, "existing_claim_id": exc.existing_claim_id},
+        )
     except AuthError as exc:
         return _error(exc)
 

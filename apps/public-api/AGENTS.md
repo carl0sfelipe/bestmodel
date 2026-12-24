@@ -18,7 +18,7 @@ from env vars (e.g. `DATABASE_URL`, `REDIS_URL`, `TRUSTED_ED25519_PUBLIC_KEY_PAT
 | `routes/card_route.py` | `GET /v1/cards/claims/{id}.svg|.md` share cards (S18) |
 | `routes/badge_route.py` | `GET /v1/badges/runs/{run_id}.svg` embeddable badge, validated runs only (S20) |
 | `routes/social_route.py` | follow/unfollow, `/v1/notifications` (+read), `/v1/feed` — registered before user_route (S17) |
-| `services/rate_limit_policy.py` | reputation-scaled ceilings: claims 2–50/24h, votes 5–250/h (L0→L4); enforced in claim create + vote services |
+| `services/rate_limit_policy.py` | reputation-scaled ceilings: claims 2–50/24h, votes 5–250/h (L0→L4), plus the capture bot's own ceiling (`CAPTURE_BOT_HANDLES`, `CAPTURE_BOT_DAILY_LIMIT`); enforced in claim create + vote services |
 | `services/render_claim_card.py` / `render_run_badge.py` | deterministic SVG/markdown renderers; XML-escape everything user-controlled; golden-file gate for the card template |
 | `services/submit_benchmark_run.py` | intake pipeline: schema → digest → signature (Ed25519, env `TRUSTED_ED25519_PUBLIC_KEY_PATH`) → artifact digests → dedupe → insert → enqueue |
 | `services/query_hardware_match.py` / `query_model_match.py` | match logic over catalog + roofline kernel ; every row `source_class=derived`, text-generation engines only via `match_honesty.py` (S48) |

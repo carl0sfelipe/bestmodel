@@ -13,8 +13,13 @@ from typing import Any, Iterator, Sequence
 
 import psycopg
 from fastapi import Request
+from psycopg.errors import UniqueViolation
 from psycopg.rows import dict_row
 from psycopg.types.json import Json
+
+
+class DuplicateSourceClaim(Exception):
+    """The claim's source_url x model x quant x GPU is already on the wall."""
 
 
 class DatabaseSession(ABC):
@@ -313,8 +318,18 @@ class DatabaseSession(ABC):
         """Return validated-run count + metric medians for the model/quant."""
 
     @abstractmethod
+    def find_run_claim_by_source(
+        self,
+        source_url: str,
+        model_release_id: str,
+        quantization_profile_id: str | None,
+        gpu_model_id: str | None,
+    ) -> dict[str, Any] | None:
+        """Claim already made from this source for the same setup, or None."""
+
+    @abstractmethod
     def insert_run_claim(self, record: dict[str, Any]) -> None:
-        """Insert a run_claim row."""
+        """Insert a run_claim row; DuplicateSourceClaim when the source repeats."""
 
     @abstractmethod
     def find_run_claim_by_id(self, claim_id: str) -> dict[str, Any] | None:
@@ -1057,7 +1072,29 @@ class PostgresSession(DatabaseSession):
             ),
         )
 
+    def find_run_claim_by_source(
+        self,
+        source_url: str,
+        model_release_id: str,
+        quantization_profile_id: str | None,
+        gpu_model_id: str | None,
+    ) -> dict[str, Any] | None:
+        return self._fetchone(
+            "SELECT * FROM run_claim WHERE source_url = %s AND model_release_id = %s "
+            "AND COALESCE(quantization_profile_id, '') = %s AND COALESCE(gpu_model_id, '') = %s",
+            (source_url, model_release_id, quantization_profile_id or "", gpu_model_id or ""),
+        )
+
     def insert_run_claim(self, record: dict[str, Any]) -> None:
+        try:
+            self._insert_run_claim(record)
+        except UniqueViolation as exc:
+            if exc.diag.constraint_name != "run_claim_source_dedup_idx":
+                raise
+            self._connection.rollback()
+            raise DuplicateSourceClaim from exc
+
+    def _insert_run_claim(self, record: dict[str, Any]) -> None:
         record = dict(record)
         record["claimed_metrics"] = Json(record["claimed_metrics"])
         record["prior_snapshot"] = Json(record["prior_snapshot"])

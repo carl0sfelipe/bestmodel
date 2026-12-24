@@ -12,10 +12,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0B0C0E" };
 
-// Chrome per design.md (S43): a mono masthead (brand + one-line tagline, then
-// an index row) instead of the N1a single-row fingerprint, and a statement
-// footer — the honesty ladder as a sentence — instead of a link farm.
-// "The wall" names the capture feed at /claims; the measured pool is "Pool".
+// Chrome: a mono masthead with 5 unified pillars (Search, Workflows, Hardware,
+// Submit, API / Agents) and a statement footer with secondary links.
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const view = await currentView();
   return (
@@ -24,22 +22,15 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <header className="site-nav masthead">
           <div className="mast-top">
             <Link className="brand" href="/">$ bestmodel.run</Link>
-            <p className="mast-tag">an honest compatibility engine for local AI</p>
+            <p className="mast-tag">verifiable SOTA workflows &amp; hardware compatibility engine</p>
             <ViewToggle view={view} />
           </div>
-          <nav className="mast-index" aria-label="Site index">
-            <Link href="/cli">get started</Link>
-            <Link href="/claims">the wall</Link>
-            <Link href="/submit">capture</Link>
-            <Link href="/wall">pool</Link>
+          <nav className="mast-index" aria-label="Primary navigation">
+            <Link href="/">search</Link>
+            <Link href="/wall">workflows</Link>
             <Link href="/hardware">hardware</Link>
-            <Link href="/planejar">plan</Link>
-            <Link href="/cloud-anchors">cloud anchors</Link>
-            <Link href="/track-record">track record</Link>
-            <Link href="/mural">mural</Link>
-            <Link href="/console">console</Link>
-            <Link href="/transparencia">transparency</Link>
-            <Link href="/blog">blog</Link>
+            <Link href="/submit">submit</Link>
+            <Link href="/cli">api / agents</Link>
           </nav>
         </header>
         {children}
@@ -48,8 +39,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             $ bestmodel.run — measured &gt; reported &gt; extrapolated &gt; formula &gt; no data yet.
           </p>
           <p className="statement-note">
-            Every number on this site declares its basis. The pool is a frozen snapshot, not live
-            throughput.
+            Every number on this site declares its basis, hardware, and freshness.{" "}
+            <Link href="/claims">claims</Link> · <Link href="/console">console</Link> ·{" "}
+            <Link href="/track-record">track record</Link> · <Link href="/planejar">rig planner</Link> ·{" "}
+            <Link href="/blog">blog</Link> · <Link href="/transparencia">transparency</Link>
           </p>
         </footer>
       </body>

@@ -37,6 +37,8 @@ command: `make agent-smoke`. There is no one-line installer yet.
 | route | default view | agent twin |
 |---|---|---|
 | / | workbench: intent × rig × quant × context, live verdict | /?as=agent — honesty ladder + pool snapshot |
+| /search | SOTA search by task + GPU (Pareto + time-decay) | /search?task=talking-avatar&gpu=rtx-3090&as=agent — deterministic JSON |
+| /sota/{gpu}/{task} | programmatic SOTA landing page per GPU + task | /sota/{gpu}/{task}?as=agent — deterministic JSON |
 | /cli | getting-started (rendered from docs/agent-quickstart.md) | /cli?as=agent — raw verified guide |
 | /claims | the wall: captured claims, live client | /claims?as=agent — REST pointers |
 | /submit | capture a run | /submit?as=agent — capture flow + catalog ids |

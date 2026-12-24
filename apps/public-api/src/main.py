@@ -34,6 +34,7 @@ from src.routes import (
     oauth_route,
     reported_submission_route,
     report_route,
+    reproduction_route,
     rig_route,
     social_route,
     post_route,
@@ -89,6 +90,7 @@ def create_app() -> FastAPI:
     app.include_router(benchmark_submission_route.router)
     app.include_router(contributor_route.router)
     app.include_router(reported_submission_route.router)
+    app.include_router(reproduction_route.router)
     app.include_router(transparency_route.router)
     app.include_router(auth_route.router)
     app.include_router(oauth_route.router)

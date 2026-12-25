@@ -125,7 +125,7 @@ def verify_passkey_registration(
     session.insert_webauthn_credential(record)
     session.delete_auth_challenge(challenge_record["challenge"])
     session.commit()
-    return 201, {"user_id": user["id"], "credential_id": verification.credential_id.hex()}
+    return 201, {"user_id": str(user["id"]), "credential_id": verification.credential_id.hex()}
 
 
 def _consume_valid_challenge(

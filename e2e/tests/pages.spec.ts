@@ -23,7 +23,14 @@ for (const [screen, viewport] of Object.entries(SCREENS)) {
       const response = await page.goto(path, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      // globals.css clips the sideways overflow, which hides the scrollbar and cuts
+      // the content instead. Lift the clip, or a page that is too wide would pass.
+      const extra = await page.evaluate(() => {
+        for (const element of [document.documentElement, document.body]) {
+          element.style.setProperty("overflow-x", "visible", "important");
+        }
+        return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      });
       expect(extra, "pixels wider than the screen").toBeLessThanOrEqual(0);
       expect(problems).toEqual([]);
     });

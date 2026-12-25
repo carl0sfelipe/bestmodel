@@ -70,7 +70,7 @@ const MUTATIONS = {
     breaks: [/^agent token: /],
   },
   "page-is-wider-than-the-screen": {
-    file: `${WEB}/app/globals.css`, append: "\nmain{min-width:1400px}\n",
+    file: `${WEB}/app/globals.css`, append: "\nfooter{min-width:1400px}\n",
     breaks: [/^page /],
   },
   "page-logs-an-error": {

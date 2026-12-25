@@ -1,4 +1,4 @@
-const PARAMETERS = /\b(auth_token|access_token|code|state|client_secret|token)(=|"?:\s*"?)[^&\s"'<>]+/g;
+const PARAMETERS = /\b(auth_token|access_token|code|state|client_secret|token)(=|"\s*:\s*")[^&\s"'<>]+/g;
 const BEARER = /\bBearer\s+[^\s"']+/g;
 
 export const redact = (text) =>

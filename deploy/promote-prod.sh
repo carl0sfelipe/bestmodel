@@ -67,4 +67,8 @@ if [ "$fail" = 1 ]; then
   echo "SMOKE FALHOU. Rollback: docker tag bestmodel-prod-api:rollback-$STAMP bestmodel-prod-api:latest; ${PROD[*]} up -d --no-build api worker"
   exit 1
 fi
+# Checagem somente leitura no GitHub (login, git_sha, páginas). Não desfaz o deploy.
+gh workflow run production-check.yml -R carl0sfelipe/bestmodel -f expected_sha="$STAG_SHA" \
+  || python3 "$ROOT/infra/scripts/site_watch.py" --after-deploy --expect-sha "$STAG_SHA" \
+  || echo "ATENÇÃO: a checagem pós-deploy não passou ou não rodou; veja acima." >&2
 echo "PROMOÇÃO OK (git_sha=$STAG_SHA). Rollback: docker tag bestmodel-prod-api:rollback-$STAMP bestmodel-prod-api:latest; docker tag bestmodel-prod-worker:rollback-$STAMP bestmodel-prod-worker:latest"

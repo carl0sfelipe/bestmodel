@@ -1,0 +1,12 @@
+{
+  "name": "bestmodel-launch-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "test:production": "node run.mjs --config playwright.production.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

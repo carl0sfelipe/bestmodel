@@ -81,7 +81,7 @@ const MUTATIONS = {
   },
   "page-answers-500": {
     file: `${WEB}/app/blog/page.tsx`,
-    from: "  const posts = listPosts();\n", to: '  const posts = listPosts();\n  if (posts) throw new Error("injected");\n',
+    from: "  const posts = listPosts();\n", to: '  const posts = listPosts();\n  if (posts.length >= 0) throw new Error("injected");\n',
     breaks: [/^page \/blog /],
   },
 };

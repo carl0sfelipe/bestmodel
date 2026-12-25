@@ -205,6 +205,17 @@ export async function loginPasskey(handle: string): Promise<AuthResult> {
   return { ok: true, handle: normalized };
 }
 
+/** Providers with keys on the server. A button that answers 503 is not offered. */
+export async function oauthProviders(): Promise<string[]> {
+  try {
+    const response = await fetch(`${API_BASE}/v1/auth/oauth`);
+    const body = response.ok ? await response.json() : null;
+    return Array.isArray(body?.providers) ? body.providers : [];
+  } catch {
+    return [];
+  }
+}
+
 /**
  * OAuth begins at the API, which redirects to the provider and sends the
  * browser back with the token in the URL fragment. The fragment never reaches

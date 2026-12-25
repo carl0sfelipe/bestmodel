@@ -96,9 +96,10 @@ reader's view (human vs agent) is resolved in `apps/web-next/middleware.ts`.
      `reported`, never in the pool. See `data/harvest/README.md`.
 - **What watches it**: the "Site watch" issue (`infra/scripts/site_watch.py`),
   the "Pool refresh" and "Release radar" issues, and `dependency-audit.yml`.
-- **Known gap**: the weekly refresh writes only to `apps/web-next`. `/v1/pick`
-  and the CLIs still read `apps/web/data/derived`, so they answer from the
-  September pool until the owner decides where the shared snapshot lives.
+- **One snapshot**: the site, `/v1/pick` and the CLIs read
+  `apps/web-next/public/data/derived`. Never add a second copy. The weekly
+  refresh changes the site on merge; the API carries the files in its image,
+  so run `deploy/promote-prod.sh` after a refresh is merged.
 - Phase 0: **COMPLETE** (S00–S12 committed; `make gate` green: infra → seed →
   pytest + cargo → CLI signed report → API 202 → worker validated →
   leaderboard; VRAM P50 error ~6%).

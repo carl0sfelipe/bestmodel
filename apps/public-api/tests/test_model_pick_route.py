@@ -102,10 +102,45 @@ def test_non_positive_vram_is_422(client, snapshot):
 
 def test_published_snapshot_answers_every_intent(client):
     # Real snapshot shipped in the API image: every v1 intent answers 200.
-    for intent in ("chat", "image.generate", "vision", "audio"):
+    for intent in ("chat", "code", "image.generate", "vision", "audio", "video.generate"):
         response = _pick(client, intent=intent)
         assert response.status_code == 200
-        assert all(p["confidence"] != "measured" for p in response.json()["picks"])
+        picks = response.json()["picks"]
+        assert picks, f"the 3090 has cells for {intent}, the answer must not be empty"
+        assert {p["confidence"] for p in picks} == {"reported"}
+
+
+def test_the_api_answers_from_the_snapshot_the_site_shows():
+    """Two copies once drifted apart for three months without a red check."""
+    from src.services import model_pick
+
+    site = model_pick._REPO_ROOT / "apps/web-next/public/data/derived"
+    assert model_pick._SNAPSHOT_DIR == site
+    assert not (model_pick._REPO_ROOT / "apps/web/data/derived").exists()
+    dockerfile = (model_pick._REPO_ROOT / "infra/docker/api.Dockerfile").read_text()
+    assert "COPY apps/web-next/public/data/derived/ apps/web-next/public/data/derived/" in dockerfile
+
+
+def test_published_scores_say_how_many_evaluations(client):
+    picks = _pick(client, limit=20).json()["picks"]
+    scored = [p for p in picks if p["quality"]["eval_score"] is not None]
+    assert scored and all(p["quality"]["n_evals"] for p in scored)
+
+
+def test_a_chat_model_that_reads_images_answers_vision(client, snapshot, tmp_path):
+    models = json.loads((tmp_path / "models.json").read_text())
+    next(m for m in models["models"] if m["slug"] == "tiny-fast")["vision"] = True
+    (tmp_path / "models.json").write_text(json.dumps(models))
+    assert [p["model_id"] for p in _pick(client, intent="vision").json()["picks"]] == ["tiny-fast"]
+
+
+def test_an_unknown_peak_only_answers_with_the_whole_rig(client, snapshot, tmp_path):
+    (tmp_path / "hardware.json").write_text(json.dumps({"rigs": [{"key": "rtx-3090-24gb", "memGb": 24}]}))
+    cells = {"snapshotAt": "2026-09-18T00:00:00Z", "cells": [_cell("no-peak", 300.0, None)]}
+    (tmp_path / "pool.json").write_text(json.dumps(cells))
+    whole = _pick(client).json()["picks"]
+    assert [(p["model_id"], p["vram_peak_gib"]) for p in whole] == [("no-peak", None)]
+    assert _pick(client, vram_gib=23).json()["picks"] == []
 
 
 def test_concurrency_8_only_where_measured_and_fitting(client, snapshot):
@@ -125,3 +160,19 @@ def test_concurrency_8_never_promotes_confidence(client, snapshot):
     for pick in _pick(client).json()["picks"]:
         c8 = pick["perf_concurrency_8"]["confidence"]
         assert CONFIDENCES and (c8 == "no data yet" or c8 == pick["confidence"])
+
+
+def test_one_lucky_evaluation_does_not_beat_several(client, snapshot, tmp_path):
+    cells = [_cell("lucky", 600.0, 2.0), _cell("proven", 80.0, 20.0), _cell("unscored", 700.0, 2.0)]
+    models = [_model("lucky", score=0.99), _model("proven", score=0.87), _model("unscored")]
+    models[0]["evalScore"]["count"], models[1]["evalScore"]["count"] = 1, 3
+    (tmp_path / "pool.json").write_text(json.dumps({"snapshotAt": "2026-09-18T00:00:00Z", "cells": cells}))
+    (tmp_path / "models.json").write_text(json.dumps({"models": models}))
+    assert [p["model_id"] for p in _pick(client).json()["picks"]] == ["proven", "lucky", "unscored"]
+
+
+def test_an_ocr_model_is_not_a_chat_answer(client, snapshot, tmp_path):
+    models = json.loads((tmp_path / "models.json").read_text())
+    next(m for m in models["models"] if m["slug"] == "slow-big")["ocrOnly"] = True
+    (tmp_path / "models.json").write_text(json.dumps(models))
+    assert "slow-big" not in [p["model_id"] for p in _pick(client).json()["picks"]]

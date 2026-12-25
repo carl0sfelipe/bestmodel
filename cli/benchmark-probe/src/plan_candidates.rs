@@ -26,9 +26,9 @@ const DEFAULT_QUANT: &str = "q-gguf-q4-k-m";
 /// Default data locations (repo-root CWD, the documented agent position).
 /// Every input degrades gracefully: missing pool → extrapolated/formula only;
 /// missing catalog → pool-only candidates.
-pub const DEFAULT_POOL_PATH: &str = "apps/web/data/derived/pool.json";
-pub const DEFAULT_MODELS_PATH: &str = "apps/web/data/derived/models.json";
-pub const DEFAULT_HARDWARE_PATH: &str = "apps/web/data/derived/hardware.json";
+pub const DEFAULT_POOL_PATH: &str = "apps/web-next/public/data/derived/pool.json";
+pub const DEFAULT_MODELS_PATH: &str = "apps/web-next/public/data/derived/models.json";
+pub const DEFAULT_HARDWARE_PATH: &str = "apps/web-next/public/data/derived/hardware.json";
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]

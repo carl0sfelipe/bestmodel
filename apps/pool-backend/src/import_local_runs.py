@@ -6,7 +6,7 @@ the SQLite file is empty (fresh clone).
 
 Usage:
   uv run python -m src.import_local_runs              # SQLite if present
-  uv run python -m src.import_local_runs --publish    # also patch apps/web/data/derived
+  uv run python -m src.import_local_runs --publish    # also patch the site snapshot
 """
 
 from __future__ import annotations
@@ -23,7 +23,6 @@ from src.sync_pool import model_row_from_run_model, slugify, upsert_models, upse
 
 HERE = Path(__file__).resolve().parent.parent
 LOCAL_DIR = HERE / "local-runs"
-WEB_DERIVED = HERE.parent.parent / "apps" / "web" / "data" / "derived"
 WEB_NEXT_DERIVED = HERE.parent.parent / "apps" / "web-next" / "public" / "data" / "derived"
 
 
@@ -215,7 +214,6 @@ def main() -> None:
     elif not args.publish:
         print(f"no {DB_PATH}; pass --publish to overlay derived JSONs")
     if args.publish:
-        overlay_derived(bundles, WEB_DERIVED)
         next_pool = WEB_NEXT_DERIVED / "pool.json"
         if next_pool.is_file():
             sample = json.loads(next_pool.read_text())

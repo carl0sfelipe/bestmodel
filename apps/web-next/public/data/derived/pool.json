@@ -1,5 +1,5 @@
 {
- "snapshotAt": "2026-12-24T12:16:26.098179+00:00",
+ "snapshotAt": "2026-12-25T19:25:51.947179+00:00",
  "cells": [
   {
    "rigKey": "5060-ti-16gb",
@@ -205,20 +205,6 @@
    "tokSOutMedian": 40.69,
    "tokSPrefillMedian": 1237.98,
    "ttftMsMedian": 458.95,
-   "peakVramGbMedian": null,
-   "maxContextTested": 4096,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "arc-pro-b60-24gb",
-   "modelSlug": "ornith-ai-ornith-1-0-35b-gguf",
-   "bits": 4,
-   "n": 2,
-   "tokSOutMedian": 62.71,
-   "tokSPrefillMedian": 983.54,
-   "ttftMsMedian": 531.5,
    "peakVramGbMedian": null,
    "maxContextTested": 4096,
    "engines": [
@@ -3201,20 +3187,6 @@
   },
   {
    "rigKey": "arc-pro-b70-32gb",
-   "modelSlug": "frozenlock-qwen3-8-27b-int4-autoround",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 60.2,
-   "tokSPrefillMedian": 1964.7,
-   "ttftMsMedian": 739.05,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "arc-pro-b70-32gb",
    "modelSlug": "ggml-org-qwen3-8-27b-gguf",
    "bits": 4,
    "n": 1,
@@ -3680,12 +3652,12 @@
    "rigKey": "arc-pro-b70-32gb",
    "modelSlug": "qwen-qwen3-6-27b",
    "bits": 4,
-   "n": 14,
-   "tokSOutMedian": 43.45,
-   "tokSPrefillMedian": 670,
-   "ttftMsMedian": 1155.99,
+   "n": 9,
+   "tokSOutMedian": 30,
+   "tokSPrefillMedian": 617,
+   "ttftMsMedian": 1159.57,
    "peakVramGbMedian": 17.5,
-   "maxContextTested": 131072,
+   "maxContextTested": 16384,
    "engines": [
     "llama.cpp",
     "vllm"
@@ -3737,24 +3709,10 @@
   {
    "rigKey": "arc-pro-b70-32gb",
    "modelSlug": "qwen-qwen3-8-27b",
-   "bits": 3,
-   "n": 1,
-   "tokSOutMedian": 95.1,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": null,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "arc-pro-b70-32gb",
-   "modelSlug": "qwen-qwen3-8-27b",
    "bits": 4,
-   "n": 11,
-   "tokSOutMedian": 44.4,
-   "tokSPrefillMedian": 806.7,
+   "n": 9,
+   "tokSOutMedian": 44,
+   "tokSPrefillMedian": 797.7,
    "ttftMsMedian": 159.82,
    "peakVramGbMedian": null,
    "maxContextTested": 131072,
@@ -3865,12 +3823,12 @@
    "rigKey": "arc-pro-b70-32gb",
    "modelSlug": "sergiiob-qwen3-8-27b-gptq-int4-sym-g128-mtp-bf16",
    "bits": 4,
-   "n": 14,
-   "tokSOutMedian": 66.72,
-   "tokSPrefillMedian": 1581.35,
-   "ttftMsMedian": 360.5,
+   "n": 9,
+   "tokSOutMedian": 52.61,
+   "tokSPrefillMedian": 1468.8,
+   "ttftMsMedian": 383.2,
    "peakVramGbMedian": null,
-   "maxContextTested": 131072,
+   "maxContextTested": 16384,
    "engines": [
     "vllm"
    ]
@@ -3885,6 +3843,20 @@
    "ttftMsMedian": 56.46,
    "peakVramGbMedian": null,
    "maxContextTested": 4096,
+   "engines": [
+    "custom"
+   ]
+  },
+  {
+   "rigKey": "arc-pro-b70-32gb",
+   "modelSlug": "sergiiob-qwen4-35b-a3b-xebit4-9",
+   "bits": 4,
+   "n": 19,
+   "tokSOutMedian": 179.4,
+   "tokSPrefillMedian": 8253.5,
+   "ttftMsMedian": 17004.25,
+   "peakVramGbMedian": null,
+   "maxContextTested": 601000,
    "engines": [
     "custom"
    ]
@@ -4130,20 +4102,6 @@
   },
   {
    "rigKey": "arc-pro-b70-32gb",
-   "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
-   "bits": 3,
-   "n": 11,
-   "tokSOutMedian": 31.66,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": 2627.51,
-   "peakVramGbMedian": null,
-   "maxContextTested": 4096,
-   "engines": [
-    "custom"
-   ]
-  },
-  {
-   "rigKey": "arc-pro-b70-32gb",
    "modelSlug": "unsloth-qwen3-coder-30b-a3b-instruct-gguf",
    "bits": 4,
    "n": 1,
@@ -4188,10 +4146,10 @@
    "rigKey": "arc-pro-b70-32gb",
    "modelSlug": "webhie-qwen3-6-27b-int4-autoround",
    "bits": 4,
-   "n": 4,
-   "tokSOutMedian": 66.4,
+   "n": 3,
+   "tokSOutMedian": 65.28,
    "tokSPrefillMedian": null,
-   "ttftMsMedian": 541.36,
+   "ttftMsMedian": 603.58,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
    "engines": [
@@ -5104,7 +5062,7 @@
    "tokSOutMedian": 14.07,
    "tokSPrefillMedian": null,
    "ttftMsMedian": null,
-   "peakVramGbMedian": 26.4,
+   "peakVramGbMedian": null,
    "maxContextTested": 64,
    "engines": [
     "llama.cpp"
@@ -5757,20 +5715,6 @@
   },
   {
    "rigKey": "cmp-170hx-64gb",
-   "modelSlug": "ibm-granite-granite-4-2-30b-gguf",
-   "bits": 16,
-   "n": 5,
-   "tokSOutMedian": 56.15,
-   "tokSPrefillMedian": 6242.6,
-   "ttftMsMedian": 2625,
-   "peakVramGbMedian": null,
-   "maxContextTested": 65800,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "cmp-170hx-64gb",
    "modelSlug": "ibm-granite-granite-4-2-30b-nvfp4",
    "bits": 4,
    "n": 2,
@@ -6419,10 +6363,10 @@
    "rigKey": "cmp-170hx-64gb",
    "modelSlug": "ornith-ai-ornith-1-5-9b",
    "bits": 16,
-   "n": 70,
-   "tokSOutMedian": 72.76,
-   "tokSPrefillMedian": 7882.2,
-   "ttftMsMedian": 2249,
+   "n": 62,
+   "tokSOutMedian": 71.83,
+   "tokSPrefillMedian": 7266.55,
+   "ttftMsMedian": 3169,
    "peakVramGbMedian": null,
    "maxContextTested": 131336,
    "engines": [
@@ -12736,20 +12680,6 @@
    ]
   },
   {
-   "rigKey": "m4-pro-24gb",
-   "modelSlug": "unsloth-qwen3-8-27b-gguf",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 47.2,
-   "tokSPrefillMedian": 308,
-   "ttftMsMedian": 373.35,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
    "rigKey": "m4-pro-48gb",
    "modelSlug": "bartowski-nvidia-nemotron-3-5-lightning-30b-a3b-gguf",
    "bits": 5,
@@ -13044,34 +12974,6 @@
    "maxContextTested": 8192,
    "engines": [
     "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "m5-max-128gb",
-   "modelSlug": "lmstudio-community-qwen3-coder-next-mlx-4bit",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 85.16,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": 104.5,
-   "peakVramGbMedian": null,
-   "maxContextTested": 4096,
-   "engines": [
-    "lmstudio"
-   ]
-  },
-  {
-   "rigKey": "m5-max-128gb",
-   "modelSlug": "mcsplain-qwen3-8-27b-oq8-mtp",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 39.6,
-   "tokSPrefillMedian": 806.2,
-   "ttftMsMedian": 1270,
-   "peakVramGbMedian": 28.8,
-   "maxContextTested": 4096,
-   "engines": [
-    "mlx"
    ]
   },
   {
@@ -13379,34 +13281,6 @@
    "tokSOutMedian": 23.85,
    "tokSPrefillMedian": 328.5,
    "ttftMsMedian": 351.37,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "m5-max-128gb",
-   "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
-   "bits": 3,
-   "n": 1,
-   "tokSOutMedian": 41.5,
-   "tokSPrefillMedian": 387,
-   "ttftMsMedian": 289.42,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "m5-max-128gb",
-   "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 39.4,
-   "tokSPrefillMedian": 375.2,
-   "ttftMsMedian": 303.83,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
    "engines": [
@@ -14101,34 +13975,6 @@
   },
   {
    "rigKey": "m5-pro-24gb",
-   "modelSlug": "lmstudio-community-nvidia-nemotron-3-nano-4b-gguf",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 53.81,
-   "tokSPrefillMedian": 1184.13,
-   "ttftMsMedian": 432.38,
-   "peakVramGbMedian": null,
-   "maxContextTested": 4224,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "m5-pro-24gb",
-   "modelSlug": "unsloth-gemma-4-12b-it-qat-gguf",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 67.2,
-   "tokSPrefillMedian": 148.3,
-   "ttftMsMedian": 249.52,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "m5-pro-24gb",
    "modelSlug": "unsloth-gemma-4-26b-a4b-it-gguf",
    "bits": 4,
    "n": 1,
@@ -14151,20 +13997,6 @@
    "ttftMsMedian": 146.52,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "m5-pro-24gb",
-   "modelSlug": "unsloth-gemma-4-31b-it-qat-gguf",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 27.8,
-   "tokSPrefillMedian": 53.5,
-   "ttftMsMedian": 691.03,
-   "peakVramGbMedian": null,
-   "maxContextTested": 8192,
    "engines": [
     "llama.cpp"
    ]
@@ -15789,7 +15621,7 @@
    "tokSOutMedian": 65.36,
    "tokSPrefillMedian": 243.01,
    "ttftMsMedian": 199.7,
-   "peakVramGbMedian": 4.07,
+   "peakVramGbMedian": 4.13,
    "maxContextTested": 16384,
    "engines": [
     "llama.cpp"
@@ -15895,39 +15727,11 @@
   },
   {
    "rigKey": "radeon-ai-pro-r9700-32gb",
-   "modelSlug": "google-gemma-4-e2b-it",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 169.69,
-   "tokSPrefillMedian": 9649.1,
-   "ttftMsMedian": null,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "radeon-ai-pro-r9700-32gb",
    "modelSlug": "google-gemma-4-e4b-it",
    "bits": 4,
    "n": 1,
    "tokSOutMedian": 137.03,
    "tokSPrefillMedian": 4441.78,
-   "ttftMsMedian": null,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "radeon-ai-pro-r9700-32gb",
-   "modelSlug": "google-gemma-4-e4b-it",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 95.95,
-   "tokSPrefillMedian": 5076.22,
    "ttftMsMedian": null,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
@@ -15971,7 +15775,7 @@
    "tokSOutMedian": 51.61,
    "tokSPrefillMedian": 172.97,
    "ttftMsMedian": 227.99,
-   "peakVramGbMedian": 4.13,
+   "peakVramGbMedian": 4.19,
    "maxContextTested": 16384,
    "engines": [
     "llama.cpp"
@@ -16588,34 +16392,6 @@
   },
   {
    "rigKey": "radeon-ai-pro-r9700-32gb",
-   "modelSlug": "unsloth-glm-5-3-flash-gguf",
-   "bits": 1,
-   "n": 1,
-   "tokSOutMedian": 17.37,
-   "tokSPrefillMedian": 39.59,
-   "ttftMsMedian": 732.14,
-   "peakVramGbMedian": 92.18,
-   "maxContextTested": 32768,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "radeon-ai-pro-r9700-32gb",
-   "modelSlug": "unsloth-glm-5-3-flash-gguf",
-   "bits": 2,
-   "n": 1,
-   "tokSOutMedian": 16.61,
-   "tokSPrefillMedian": 36.57,
-   "ttftMsMedian": 785.73,
-   "peakVramGbMedian": 101.92,
-   "maxContextTested": 32768,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "radeon-ai-pro-r9700-32gb",
    "modelSlug": "unsloth-inkling-2-mini-gguf",
    "bits": 4,
    "n": 9,
@@ -16759,11 +16535,11 @@
    "rigKey": "radeon-ai-pro-r9700-32gb",
    "modelSlug": "unsloth-qwen3-8-27b-gguf",
    "bits": 4,
-   "n": 15,
-   "tokSOutMedian": 41.03,
+   "n": 11,
+   "tokSOutMedian": 34.91,
    "tokSPrefillMedian": 797,
    "ttftMsMedian": 587,
-   "peakVramGbMedian": 23.87,
+   "peakVramGbMedian": 19.4,
    "maxContextTested": 262144,
    "engines": [
     "llama.cpp",
@@ -16774,12 +16550,12 @@
    "rigKey": "radeon-ai-pro-r9700-32gb",
    "modelSlug": "unsloth-qwen3-8-27b-gguf",
    "bits": 6,
-   "n": 4,
-   "tokSOutMedian": 21.57,
-   "tokSPrefillMedian": 798.63,
-   "ttftMsMedian": 641.1,
-   "peakVramGbMedian": 25.6,
-   "maxContextTested": 32768,
+   "n": 3,
+   "tokSOutMedian": 21.18,
+   "tokSPrefillMedian": 796.26,
+   "ttftMsMedian": 643,
+   "peakVramGbMedian": null,
+   "maxContextTested": 2048,
    "engines": [
     "llama.cpp"
    ]
@@ -16788,15 +16564,14 @@
    "rigKey": "radeon-ai-pro-r9700-32gb",
    "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
    "bits": 4,
-   "n": 2,
-   "tokSOutMedian": 44.8,
-   "tokSPrefillMedian": 327.52,
-   "ttftMsMedian": 3856.27,
-   "peakVramGbMedian": 32.29,
+   "n": 1,
+   "tokSOutMedian": 63.97,
+   "tokSPrefillMedian": 117.65,
+   "ttftMsMedian": 2965.32,
+   "peakVramGbMedian": 31.68,
    "maxContextTested": 262144,
    "engines": [
-    "custom",
-    "llama.cpp"
+    "custom"
    ]
   },
   {
@@ -18329,6 +18104,20 @@
    "maxContextTested": 4096,
    "engines": [
     "llama.cpp"
+   ]
+  },
+  {
+   "rigKey": "radeon-rx-5700-xt-8gb",
+   "modelSlug": "qwen-qwen3-5-9b",
+   "bits": 4,
+   "n": 1,
+   "tokSOutMedian": 61.6,
+   "tokSPrefillMedian": 209.91,
+   "ttftMsMedian": 147.7,
+   "peakVramGbMedian": 7.42,
+   "maxContextTested": 4096,
+   "engines": [
+    "hipfire"
    ]
   },
   {
@@ -21101,7 +20890,7 @@
    "tokSOutMedian": 15.42,
    "tokSPrefillMedian": 769.69,
    "ttftMsMedian": null,
-   "peakVramGbMedian": 2.5,
+   "peakVramGbMedian": 5.5,
    "maxContextTested": 16384,
    "engines": [
     "llama.cpp"
@@ -21479,7 +21268,7 @@
    "tokSOutMedian": 15.42,
    "tokSPrefillMedian": 753.86,
    "ttftMsMedian": null,
-   "peakVramGbMedian": 2.5,
+   "peakVramGbMedian": 5.5,
    "maxContextTested": 16384,
    "engines": [
     "llama.cpp"
@@ -21661,7 +21450,7 @@
    "tokSOutMedian": 15.76,
    "tokSPrefillMedian": 764.17,
    "ttftMsMedian": null,
-   "peakVramGbMedian": 0.1,
+   "peakVramGbMedian": null,
    "maxContextTested": 16384,
    "engines": [
     "llama.cpp"
@@ -22137,7 +21926,7 @@
    "tokSOutMedian": 15.8,
    "tokSPrefillMedian": 796.6,
    "ttftMsMedian": null,
-   "peakVramGbMedian": 2.25,
+   "peakVramGbMedian": null,
    "maxContextTested": 8192,
    "engines": [
     "llama.cpp"
@@ -23857,7 +23646,7 @@
    "tokSOutMedian": 20.9,
    "tokSPrefillMedian": 37.3,
    "ttftMsMedian": 7657.74,
-   "peakVramGbMedian": 12.01,
+   "peakVramGbMedian": null,
    "maxContextTested": 131072,
    "engines": [
     "llama.cpp"
@@ -23871,7 +23660,7 @@
    "tokSOutMedian": 17.4,
    "tokSPrefillMedian": 27.5,
    "ttftMsMedian": 8649.14,
-   "peakVramGbMedian": 13.46,
+   "peakVramGbMedian": null,
    "maxContextTested": 131072,
    "engines": [
     "llama.cpp"
@@ -23885,7 +23674,7 @@
    "tokSOutMedian": 16.7,
    "tokSPrefillMedian": 14.55,
    "ttftMsMedian": 11029.29,
-   "peakVramGbMedian": 14.38,
+   "peakVramGbMedian": null,
    "maxContextTested": 131072,
    "engines": [
     "llama.cpp"
@@ -23899,7 +23688,7 @@
    "tokSOutMedian": 15.6,
    "tokSPrefillMedian": 17.7,
    "ttftMsMedian": 16127.33,
-   "peakVramGbMedian": 14.89,
+   "peakVramGbMedian": null,
    "maxContextTested": 131072,
    "engines": [
     "llama.cpp"
@@ -24977,13 +24766,14 @@
    "rigKey": "rtx-3090-24gb",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b",
    "bits": 4,
-   "n": 2,
-   "tokSOutMedian": 199.9,
-   "tokSPrefillMedian": 1591.65,
-   "ttftMsMedian": 246.23,
-   "peakVramGbMedian": 21.97,
-   "maxContextTested": 262144,
+   "n": 4,
+   "tokSOutMedian": 254.95,
+   "tokSPrefillMedian": 2728.65,
+   "ttftMsMedian": 158.18,
+   "peakVramGbMedian": 22.57,
+   "maxContextTested": 1048576,
    "engines": [
+    "custom",
     "vllm"
    ]
   },
@@ -25748,10 +25538,10 @@
    "rigKey": "rtx-3090-24gb",
    "modelSlug": "qwen-qwen4-35b-a3b",
    "bits": 4,
-   "n": 13,
-   "tokSOutMedian": 422.9,
-   "tokSPrefillMedian": 3849.1,
-   "ttftMsMedian": 72.52,
+   "n": 14,
+   "tokSOutMedian": 428.1,
+   "tokSPrefillMedian": 3700.15,
+   "ttftMsMedian": 71.59,
    "peakVramGbMedian": 22.86,
    "maxContextTested": 1048576,
    "engines": [
@@ -27446,13 +27236,14 @@
    "rigKey": "rtx-3090-24gb-x2",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b",
    "bits": 4,
-   "n": 4,
-   "tokSOutMedian": 313.7,
-   "tokSPrefillMedian": 2522.25,
-   "ttftMsMedian": 153.87,
-   "peakVramGbMedian": 22.13,
+   "n": 8,
+   "tokSOutMedian": 371.8,
+   "tokSPrefillMedian": 2631.5,
+   "ttftMsMedian": 137.87,
+   "peakVramGbMedian": 22.64,
    "maxContextTested": 1048576,
    "engines": [
+    "custom",
     "vllm"
    ]
   },
@@ -27460,11 +27251,11 @@
    "rigKey": "rtx-3090-24gb-x2",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b",
    "bits": 8,
-   "n": 3,
+   "n": 5,
    "tokSOutMedian": 259.7,
    "tokSPrefillMedian": 2452.9,
    "ttftMsMedian": 170.41,
-   "peakVramGbMedian": 22.45,
+   "peakVramGbMedian": 22.49,
    "maxContextTested": 524288,
    "engines": [
     "vllm"
@@ -27881,13 +27672,14 @@
    "rigKey": "rtx-3090-24gb-x2",
    "modelSlug": "qwen-qwen4-35b-a3b",
    "bits": 4,
-   "n": 8,
-   "tokSOutMedian": 382.45,
-   "tokSPrefillMedian": 2776.8,
-   "ttftMsMedian": 105.62,
-   "peakVramGbMedian": 43.25,
-   "maxContextTested": 524288,
+   "n": 10,
+   "tokSOutMedian": 402.95,
+   "tokSPrefillMedian": 3037.1,
+   "ttftMsMedian": 99.58,
+   "peakVramGbMedian": 43.24,
+   "maxContextTested": 1048576,
    "engines": [
+    "custom",
     "vllm"
    ]
   },
@@ -28708,11 +28500,11 @@
    "rigKey": "rtx-3090-24gb-x4",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b",
    "bits": 4,
-   "n": 2,
-   "tokSOutMedian": 320.25,
-   "tokSPrefillMedian": 3967.4,
-   "ttftMsMedian": 97.87,
-   "peakVramGbMedian": 22.62,
+   "n": 4,
+   "tokSOutMedian": 364,
+   "tokSPrefillMedian": 4280.7,
+   "ttftMsMedian": 89.46,
+   "peakVramGbMedian": 22.79,
    "maxContextTested": 1048576,
    "engines": [
     "vllm"
@@ -28722,11 +28514,11 @@
    "rigKey": "rtx-3090-24gb-x4",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b",
    "bits": 8,
-   "n": 4,
-   "tokSOutMedian": 253.3,
-   "tokSPrefillMedian": 3512.3,
-   "ttftMsMedian": 108.16,
-   "peakVramGbMedian": 22.14,
+   "n": 6,
+   "tokSOutMedian": 288.4,
+   "tokSPrefillMedian": 3640.85,
+   "ttftMsMedian": 103.68,
+   "peakVramGbMedian": 22.56,
    "maxContextTested": 1048576,
    "engines": [
     "vllm"
@@ -28764,10 +28556,10 @@
    "rigKey": "rtx-3090-24gb-x4",
    "modelSlug": "nokeepai-inkling-2-mini-prime",
    "bits": 4,
-   "n": 13,
-   "tokSOutMedian": 318.3,
-   "tokSPrefillMedian": 2064.9,
-   "ttftMsMedian": 115.74,
+   "n": 15,
+   "tokSOutMedian": 329.1,
+   "tokSPrefillMedian": 2390.8,
+   "ttftMsMedian": 105.23,
    "peakVramGbMedian": 22.4,
    "maxContextTested": 1048576,
    "engines": [
@@ -28834,13 +28626,14 @@
    "rigKey": "rtx-3090-24gb-x4",
    "modelSlug": "qwen-qwen4-35b-a3b",
    "bits": 4,
-   "n": 8,
-   "tokSOutMedian": 366.2,
-   "tokSPrefillMedian": 2316.8,
-   "ttftMsMedian": 120.67,
-   "peakVramGbMedian": 86.96,
+   "n": 12,
+   "tokSOutMedian": 419.15,
+   "tokSPrefillMedian": 2412.75,
+   "ttftMsMedian": 107.65,
+   "peakVramGbMedian": 86.64,
    "maxContextTested": 1048576,
    "engines": [
+    "custom",
     "vllm"
    ]
   },
@@ -28862,11 +28655,11 @@
    "rigKey": "rtx-3090-24gb-x4",
    "modelSlug": "qwen-qwen4-35b-a3b",
    "bits": 8,
-   "n": 16,
-   "tokSOutMedian": 324.25,
+   "n": 18,
+   "tokSOutMedian": 335.2,
    "tokSPrefillMedian": 2606.85,
-   "ttftMsMedian": 111.01,
-   "peakVramGbMedian": 86.67,
+   "ttftMsMedian": 109.96,
+   "peakVramGbMedian": 86.6,
    "maxContextTested": 1048576,
    "engines": [
     "vllm"
@@ -28918,10 +28711,10 @@
    "rigKey": "rtx-3090-24gb-x4",
    "modelSlug": "thinkingmachines-inkling-2-mini",
    "bits": 4,
-   "n": 31,
-   "tokSOutMedian": 270.4,
-   "tokSPrefillMedian": 2036.9,
-   "ttftMsMedian": 138.11,
+   "n": 33,
+   "tokSOutMedian": 277.9,
+   "tokSPrefillMedian": 2279.6,
+   "ttftMsMedian": 128.18,
    "peakVramGbMedian": 20.23,
    "maxContextTested": 1048576,
    "engines": [
@@ -28978,7 +28771,7 @@
    "tokSOutMedian": 12.45,
    "tokSPrefillMedian": 115.2,
    "ttftMsMedian": 2336.1,
-   "peakVramGbMedian": 22.46,
+   "peakVramGbMedian": null,
    "maxContextTested": 262144,
    "engines": [
     "llama.cpp"
@@ -30038,12 +29831,12 @@
    "rigKey": "rtx-4090-24gb",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b-gguf",
    "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 302.8,
-   "tokSPrefillMedian": 1819.4,
-   "ttftMsMedian": 231.95,
+   "n": 2,
+   "tokSOutMedian": 307.75,
+   "tokSPrefillMedian": 1825.55,
+   "ttftMsMedian": 229.8,
    "peakVramGbMedian": null,
-   "maxContextTested": 131072,
+   "maxContextTested": 425984,
    "engines": [
     "llama.cpp"
    ]
@@ -30414,20 +30207,6 @@
   },
   {
    "rigKey": "rtx-5060-ti-16gb",
-   "modelSlug": "meta-models-muse-glimmer-1-5-30b",
-   "bits": 4,
-   "n": 2,
-   "tokSOutMedian": 32.3,
-   "tokSPrefillMedian": 1356.6,
-   "ttftMsMedian": 285.54,
-   "peakVramGbMedian": 14.87,
-   "maxContextTested": 131072,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-5060-ti-16gb",
    "modelSlug": "meta-models-muse-glimmer-1-5-30b-gguf",
    "bits": 4,
    "n": 2,
@@ -30478,20 +30257,6 @@
    "ttftMsMedian": 47.5,
    "peakVramGbMedian": null,
    "maxContextTested": 4096,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-5060-ti-16gb",
-   "modelSlug": "qwen-qwen3-6-27b",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 46.01,
-   "tokSPrefillMedian": 72.77,
-   "ttftMsMedian": 453.48,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
    "engines": [
     "llama.cpp"
    ]
@@ -30616,7 +30381,7 @@
    "tokSOutMedian": 26.4,
    "tokSPrefillMedian": 37.9,
    "ttftMsMedian": 7098.02,
-   "peakVramGbMedian": 28.5,
+   "peakVramGbMedian": null,
    "maxContextTested": 1048576,
    "engines": [
     "custom"
@@ -30784,7 +30549,7 @@
    "tokSOutMedian": 12.7,
    "tokSPrefillMedian": 41.95,
    "ttftMsMedian": 6179.08,
-   "peakVramGbMedian": 30.66,
+   "peakVramGbMedian": null,
    "maxContextTested": 32768,
    "engines": [
     "custom"
@@ -31116,20 +30881,6 @@
   },
   {
    "rigKey": "rtx-5070-12gb",
-   "modelSlug": "ggml-org-gemma-4-e2b-it-gguf",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 106.88,
-   "tokSPrefillMedian": 7441.4,
-   "ttftMsMedian": 62.69,
-   "peakVramGbMedian": 4.71,
-   "maxContextTested": 16384,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-5070-12gb",
    "modelSlug": "google-gemma-4-e4b-it-qat-q4-0-gguf",
    "bits": 4,
    "n": 1,
@@ -31270,20 +31021,6 @@
   },
   {
    "rigKey": "rtx-5070-12gb",
-   "modelSlug": "krafton-raon-1-nano-gguf",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 179.96,
-   "tokSPrefillMedian": 4963.67,
-   "ttftMsMedian": 45.03,
-   "peakVramGbMedian": 2.26,
-   "maxContextTested": 16384,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-5070-12gb",
    "modelSlug": "liquidai-lfm2-5-230m-gguf",
    "bits": 16,
    "n": 1,
@@ -31392,20 +31129,6 @@
    "maxContextTested": 16384,
    "engines": [
     "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-5070-12gb",
-   "modelSlug": "openbmb-minicpm5-2b",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 118.2,
-   "tokSPrefillMedian": 11100.9,
-   "ttftMsMedian": 22.7,
-   "peakVramGbMedian": null,
-   "maxContextTested": 32768,
-   "engines": [
-    "vllm"
    ]
   },
   {
@@ -31732,20 +31455,6 @@
   },
   {
    "rigKey": "rtx-5070-ti-16gb",
-   "modelSlug": "hauhaucs-gpt-oss-20b-uncensored-hauhaucs-balanced",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 201.1,
-   "tokSPrefillMedian": 6161.3,
-   "ttftMsMedian": 102.5,
-   "peakVramGbMedian": 14.5,
-   "maxContextTested": 114688,
-   "engines": [
-    "ollama"
-   ]
-  },
-  {
-   "rigKey": "rtx-5070-ti-16gb",
    "modelSlug": "liquidai-lfm2-5-8b-a1b",
    "bits": 4,
    "n": 1,
@@ -31846,10 +31555,10 @@
    "rigKey": "rtx-5070-ti-16gb",
    "modelSlug": "whitemoonsoil-omegalab-omega-1b-5b-lookup-head-w8a8",
    "bits": 8,
-   "n": 2,
-   "tokSOutMedian": 927.9,
-   "tokSPrefillMedian": 3781.05,
-   "ttftMsMedian": 101.29,
+   "n": 1,
+   "tokSOutMedian": 899.9,
+   "tokSPrefillMedian": 3791.4,
+   "ttftMsMedian": 101.02,
    "peakVramGbMedian": null,
    "maxContextTested": 524288,
    "engines": [
@@ -32070,20 +31779,6 @@
   },
   {
    "rigKey": "rtx-5080-16gb",
-   "modelSlug": "huihui-ai-huihui-qwen3-8-flash-next-abliterated",
-   "bits": 4,
-   "n": 6,
-   "tokSOutMedian": 39.3,
-   "tokSPrefillMedian": 789.9,
-   "ttftMsMedian": 24645,
-   "peakVramGbMedian": null,
-   "maxContextTested": 140032,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-5080-16gb",
    "modelSlug": "meta-llama-llama-2-7b-hf",
    "bits": 2,
    "n": 1,
@@ -32184,10 +31879,10 @@
    "rigKey": "rtx-5080-16gb",
    "modelSlug": "qwen-qwen3-8-flash-next",
    "bits": 3,
-   "n": 4,
-   "tokSOutMedian": 96,
-   "tokSPrefillMedian": 51342.6,
-   "ttftMsMedian": 220.95,
+   "n": 1,
+   "tokSOutMedian": 98.8,
+   "tokSPrefillMedian": 449.3,
+   "ttftMsMedian": 560.88,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
    "engines": [
@@ -32198,10 +31893,10 @@
    "rigKey": "rtx-5080-16gb",
    "modelSlug": "unsloth-qwen3-8-27b-gguf",
    "bits": 4,
-   "n": 6,
-   "tokSOutMedian": 51.8,
-   "tokSPrefillMedian": 1582.35,
-   "ttftMsMedian": 12877.17,
+   "n": 5,
+   "tokSOutMedian": 50.4,
+   "tokSPrefillMedian": 1558.4,
+   "ttftMsMedian": 21101.93,
    "peakVramGbMedian": null,
    "maxContextTested": 140032,
    "engines": [
@@ -35170,20 +34865,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "google-diffusiongemma-26b-a4b-it",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 528.7,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": null,
-   "peakVramGbMedian": null,
-   "maxContextTested": 8192,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "google-gemma-3-1b-it",
    "bits": 4,
    "n": 1,
@@ -35198,20 +34879,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "google-gemma-4-12b-it",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 86.88,
-   "tokSPrefillMedian": 13780.02,
-   "ttftMsMedian": 44.32,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "google-gemma-4-26b-a4b-it",
    "bits": 8,
    "n": 1,
@@ -35220,20 +34887,6 @@
    "ttftMsMedian": 27.69,
    "peakVramGbMedian": null,
    "maxContextTested": 8192,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "google-gemma-4-31b-it",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 39.99,
-   "tokSPrefillMedian": 5052.01,
-   "ttftMsMedian": 55.23,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
    "engines": [
     "vllm"
    ]
@@ -35452,20 +35105,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "orcarouter-qwen3-8-27b-uncensored-fp8",
-   "bits": 8,
-   "n": 3,
-   "tokSOutMedian": 113.7,
-   "tokSPrefillMedian": 5365.8,
-   "ttftMsMedian": 107.53,
-   "peakVramGbMedian": null,
-   "maxContextTested": 524288,
-   "engines": [
-    "sglang"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "poolside-laguna-s-2-1-nvfp4",
    "bits": 4,
    "n": 2,
@@ -35592,42 +35231,14 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "qwen-qwen3-6-27b",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 56.38,
-   "tokSPrefillMedian": 4072.12,
-   "ttftMsMedian": 98.75,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "qwen-qwen3-6-27b-fp8",
    "bits": 8,
-   "n": 3,
-   "tokSOutMedian": 92.63,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": 222,
-   "peakVramGbMedian": 96,
-   "maxContextTested": 131072,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "qwen-qwen3-6-27b-fp8",
-   "bits": 16,
    "n": 1,
-   "tokSOutMedian": 96.2,
+   "tokSOutMedian": 101.45,
    "tokSPrefillMedian": null,
-   "ttftMsMedian": 72.12,
+   "ttftMsMedian": null,
    "peakVramGbMedian": null,
-   "maxContextTested": 262144,
+   "maxContextTested": 131072,
    "engines": [
     "vllm"
    ]
@@ -35659,20 +35270,6 @@
    "engines": [
     "llama.cpp",
     "ollama"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "qwen-qwen3-8-27b",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 84.5,
-   "tokSPrefillMedian": 311.2,
-   "ttftMsMedian": 379.17,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
    ]
   },
   {
@@ -35741,20 +35338,6 @@
    "ttftMsMedian": 40.47,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
-   "engines": [
-    "sglang"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "radixark-qwen3-8-27b-nvfp4-bf16-lmhead",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 296,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": 46.66,
-   "peakVramGbMedian": null,
-   "maxContextTested": 262144,
    "engines": [
     "sglang"
    ]
@@ -35873,34 +35456,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "unsloth-qwen3-6-27b-mtp-gguf",
-   "bits": 16,
-   "n": 1,
-   "tokSOutMedian": 40.34,
-   "tokSPrefillMedian": 1987.15,
-   "ttftMsMedian": 282.31,
-   "peakVramGbMedian": null,
-   "maxContextTested": 131072,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
-   "modelSlug": "unsloth-qwen3-6-27b-nvfp4",
-   "bits": 4,
-   "n": 2,
-   "tokSOutMedian": 138.55,
-   "tokSPrefillMedian": null,
-   "ttftMsMedian": 50.9,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "unsloth-qwen3-8-27b-gguf",
    "bits": 2,
    "n": 3,
@@ -35973,10 +35528,10 @@
    "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "unsloth-qwen3-8-27b-gguf",
    "bits": 8,
-   "n": 3,
-   "tokSOutMedian": 50.24,
-   "tokSPrefillMedian": 2311.45,
-   "ttftMsMedian": 42652.06,
+   "n": 2,
+   "tokSOutMedian": 48.6,
+   "tokSPrefillMedian": null,
+   "ttftMsMedian": null,
    "peakVramGbMedian": null,
    "maxContextTested": 131072,
    "engines": [
@@ -35987,10 +35542,10 @@
    "rigKey": "rtx-pro-6000-blackwell-96gb",
    "modelSlug": "unsloth-qwen3-8-27b-gguf",
    "bits": 16,
-   "n": 3,
-   "tokSOutMedian": 60.98,
-   "tokSPrefillMedian": 2417.58,
-   "ttftMsMedian": 40786.32,
+   "n": 1,
+   "tokSOutMedian": 29.31,
+   "tokSPrefillMedian": null,
+   "ttftMsMedian": null,
    "peakVramGbMedian": null,
    "maxContextTested": 131072,
    "engines": [
@@ -36632,10 +36187,10 @@
    "rigKey": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb",
    "modelSlug": "nanbeige-nanbeige4-3-33b-fp8",
    "bits": 8,
-   "n": 12,
-   "tokSOutMedian": 50.24,
-   "tokSPrefillMedian": 5125.7,
-   "ttftMsMedian": 75.95,
+   "n": 9,
+   "tokSOutMedian": 43.49,
+   "tokSPrefillMedian": 5316,
+   "ttftMsMedian": 75.5,
    "peakVramGbMedian": null,
    "maxContextTested": 32768,
    "engines": [
@@ -36683,20 +36238,6 @@
    "maxContextTested": 32768,
    "engines": [
     "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-max-q-workstation-edition-96gb",
-   "modelSlug": "nvidia-qwen3-8-flash-next-nvfp4",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 133.1,
-   "tokSPrefillMedian": 1680,
-   "ttftMsMedian": 69.05,
-   "peakVramGbMedian": null,
-   "maxContextTested": 262144,
-   "engines": [
-    "freetoken"
    ]
   },
   {
@@ -37039,20 +36580,6 @@
    ]
   },
   {
-   "rigKey": "rtx-pro-6000-blackwell-server-edition-96gb",
-   "modelSlug": "whitemoonsoil-omegalab-omega-1b-5b-lookup-head-w8a8",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 1994.6,
-   "tokSPrefillMedian": 5834.8,
-   "ttftMsMedian": 65.47,
-   "peakVramGbMedian": null,
-   "maxContextTested": 524288,
-   "engines": [
-    "custom"
-   ]
-  },
-  {
    "rigKey": "rtx-pro-6000-blackwell-server-edition-96gb-x2",
    "modelSlug": "nvidia-glm-5-3-flash-fp4-local",
    "bits": 4,
@@ -37293,20 +36820,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "modelSlug": "deepseek-ai-deepseek-v4-1-flash-1017",
-   "bits": 1,
-   "n": 1,
-   "tokSOutMedian": 65.4,
-   "tokSPrefillMedian": 431.2,
-   "ttftMsMedian": 695.74,
-   "peakVramGbMedian": null,
-   "maxContextTested": 1048576,
-   "engines": [
-    "loculus-core"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
    "modelSlug": "google-gemma-4-12b-it",
    "bits": 4,
    "n": 3,
@@ -37392,27 +36905,13 @@
   {
    "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
    "modelSlug": "google-gemma-4-31b-it",
-   "bits": 8,
-   "n": 1,
-   "tokSOutMedian": 58.6,
-   "tokSPrefillMedian": 4125,
-   "ttftMsMedian": 68,
-   "peakVramGbMedian": null,
-   "maxContextTested": 131072,
-   "engines": [
-    "vllm"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "modelSlug": "google-gemma-4-31b-it",
    "bits": 16,
-   "n": 10,
-   "tokSOutMedian": 47.42,
-   "tokSPrefillMedian": 2546.9,
-   "ttftMsMedian": 357.3,
+   "n": 6,
+   "tokSOutMedian": 24.34,
+   "tokSPrefillMedian": 2513.58,
+   "ttftMsMedian": 7371.53,
    "peakVramGbMedian": 86.11,
-   "maxContextTested": 131072,
+   "maxContextTested": 65536,
    "engines": [
     "vllm"
    ]
@@ -37842,10 +37341,10 @@
    "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
    "modelSlug": "nvidia-qwen3-8-flash-next-nvfp4",
    "bits": 4,
-   "n": 4,
+   "n": 3,
    "tokSOutMedian": 205.9,
-   "tokSPrefillMedian": 5477,
-   "ttftMsMedian": 63.87,
+   "tokSPrefillMedian": 5911.8,
+   "ttftMsMedian": 58.53,
    "peakVramGbMedian": null,
    "maxContextTested": 32768,
    "engines": [
@@ -38335,20 +37834,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "modelSlug": "unsloth-glm-5-3-flash-gguf",
-   "bits": 1,
-   "n": 1,
-   "tokSOutMedian": 85.3,
-   "tokSPrefillMedian": 1155.6,
-   "ttftMsMedian": 246.63,
-   "peakVramGbMedian": null,
-   "maxContextTested": 1048576,
-   "engines": [
-    "loculus-core"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
    "modelSlug": "unsloth-inkling-2-mini-gguf",
    "bits": 2,
    "n": 1,
@@ -38475,20 +37960,6 @@
   },
   {
    "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
-   "bits": 2,
-   "n": 1,
-   "tokSOutMedian": 104.5,
-   "tokSPrefillMedian": 2265.1,
-   "ttftMsMedian": 153.19,
-   "peakVramGbMedian": null,
-   "maxContextTested": 262144,
-   "engines": [
-    "loculus-core"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
    "modelSlug": "unsloth-qwen4-35b-a3b-gguf",
    "bits": 1,
    "n": 2,
@@ -38568,34 +38039,6 @@
    "ttftMsMedian": 63.49,
    "peakVramGbMedian": null,
    "maxContextTested": 32768,
-   "engines": [
-    "loculus-core"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "modelSlug": "zai-org-glm-5-3-flash",
-   "bits": 1,
-   "n": 1,
-   "tokSOutMedian": 88.1,
-   "tokSPrefillMedian": 1152.2,
-   "ttftMsMedian": 246.48,
-   "peakVramGbMedian": null,
-   "maxContextTested": 1048576,
-   "engines": [
-    "loculus-core"
-   ]
-  },
-  {
-   "rigKey": "rtx-pro-6000-blackwell-workstation-edition-96gb",
-   "modelSlug": "zai-org-glm-5-3-flash",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 12,
-   "tokSPrefillMedian": 71.6,
-   "ttftMsMedian": 4010.69,
-   "peakVramGbMedian": null,
-   "maxContextTested": 1048576,
    "engines": [
     "loculus-core"
    ]
@@ -39904,6 +39347,20 @@
   },
   {
    "rigKey": "rx-5700-4gb",
+   "modelSlug": "ornith-ai-ornith-1-0-35b-gguf",
+   "bits": 4,
+   "n": 1,
+   "tokSOutMedian": 27.4,
+   "tokSPrefillMedian": 261.7,
+   "ttftMsMedian": 122.3,
+   "peakVramGbMedian": null,
+   "maxContextTested": 2048,
+   "engines": [
+    "llama.cpp"
+   ]
+  },
+  {
+   "rigKey": "rx-5700-4gb",
    "modelSlug": "ornith-ai-ornith-1-0-9b-gguf",
    "bits": 4,
    "n": 1,
@@ -39938,6 +39395,20 @@
    "tokSOutMedian": 221.6,
    "tokSPrefillMedian": 2164.4,
    "ttftMsMedian": 15.71,
+   "peakVramGbMedian": null,
+   "maxContextTested": 2048,
+   "engines": [
+    "llama.cpp"
+   ]
+  },
+  {
+   "rigKey": "rx-5700-8gb",
+   "modelSlug": "ornith-ai-ornith-1-0-35b-gguf",
+   "bits": 4,
+   "n": 1,
+   "tokSOutMedian": 27.4,
+   "tokSPrefillMedian": 251.2,
+   "ttftMsMedian": 127.4,
    "peakVramGbMedian": null,
    "maxContextTested": 2048,
    "engines": [
@@ -40197,20 +39668,6 @@
    ]
   },
   {
-   "rigKey": "rx-6700-xt-12gb",
-   "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
-   "bits": 4,
-   "n": 1,
-   "tokSOutMedian": 49,
-   "tokSPrefillMedian": 1240,
-   "ttftMsMedian": 245,
-   "peakVramGbMedian": 12,
-   "maxContextTested": 2048,
-   "engines": [
-    "llama.cpp"
-   ]
-  },
-  {
    "rigKey": "rx-6750-xt-12gb",
    "modelSlug": "liquidai-lfm2-5-1-2b-instruct",
    "bits": 4,
@@ -40432,6 +39889,20 @@
    "maxContextTested": 2048,
    "engines": [
     "llama.cpp"
+   ]
+  },
+  {
+   "rigKey": "rx-7800-xt-16gb",
+   "modelSlug": "ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+   "bits": 3,
+   "n": 1,
+   "tokSOutMedian": 179.5,
+   "tokSPrefillMedian": 1175.6,
+   "ttftMsMedian": 214.36,
+   "peakVramGbMedian": null,
+   "maxContextTested": 98304,
+   "engines": [
+    "custom"
    ]
   },
   {
@@ -42536,20 +42007,6 @@
   },
   {
    "rigKey": "rx-9070-xt-16gb",
-   "modelSlug": "unsloth-qwen3-8-flash-next-gguf",
-   "bits": 2,
-   "n": 1,
-   "tokSOutMedian": 29.8,
-   "tokSPrefillMedian": 83.6,
-   "ttftMsMedian": 4128.33,
-   "peakVramGbMedian": null,
-   "maxContextTested": 2048,
-   "engines": [
-    "custom"
-   ]
-  },
-  {
-   "rigKey": "rx-9070-xt-16gb",
    "modelSlug": "unsloth-qwen3-coder-30b-a3b-instruct-gguf",
    "bits": 4,
    "n": 1,
@@ -43496,7 +42953,7 @@
    "tokSOutMedian": 63.66,
    "tokSPrefillMedian": 849.34,
    "ttftMsMedian": 412.26,
-   "peakVramGbMedian": 20.86,
+   "peakVramGbMedian": null,
    "maxContextTested": 262144,
    "engines": [
     "custom"

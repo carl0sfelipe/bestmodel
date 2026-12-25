@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SERVER_API_BASE } from "../../lib/server-api";
+import type { Claim } from "../../lib/social";
 import { currentView } from "../../lib/view-server";
 import AgentView from "../_components/agent-view";
 import ClaimsClient from "./claims-client";
@@ -9,7 +11,22 @@ export const metadata = {
     "Every benchmark number captured from the wild, shown with the source it came from, the community's verdict, and what the measured pool says.",
 };
 
+/** Null when the API did not answer: the browser then asks by itself. */
+async function firstPage(): Promise<Claim[] | null> {
+  try {
+    const response = await fetch(`${SERVER_API_BASE}/v1/claims?scope=global&sort=recent&limit=25&offset=0`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(4000),
+    });
+    const rows = response.ok ? await response.json() : null;
+    return Array.isArray(rows) ? rows : null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function ClaimsPage() {
+  const claims = await firstPage();
   if ((await currentView()) === "agent") {
     return (
       <AgentView>
@@ -21,8 +38,10 @@ export default async function ClaimsPage() {
           "Ed25519-signed run. Honesty ladder: measured > reported > extrapolated",
           "> formula > no data yet.",
           "",
-          "This page is a live client over the REST API; the numbers are never",
-          "rendered server-side here. Agent surface, same data:",
+          claims === null ? "The API did not answer just now; the newest claims are missing here." : `Newest ${claims.length} claims:`,
+          ...(claims ?? []).map((claim) => `  /claim/${claim.id} | ${claim.model_release_id} | ${claim.status} | ${claim.source_url ?? "no source link"}`),
+          "",
+          "Same data over the REST API:",
           "  GET /v1/claims?scope=global&sort=recent|controversial|strongest[&status=]",
           "  GET /v1/claims/{id}            claim with prior snapshot and tally",
           "  GET /v1/feed?scope=following   personalized typed feed (auth)",
@@ -46,7 +65,7 @@ export default async function ClaimsPage() {
         </p>
       </section>
 
-      <ClaimsClient />
+      <ClaimsClient initialClaims={claims} />
     </main>
   );
 }

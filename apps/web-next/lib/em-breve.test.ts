@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { FEATURES_EM_BREVE, featureEmBreve } from "./em-breve.ts";
 
-const KNOWN = ["comparar-duas-gpus", "melhor-modelo-por-tarefa", "rodar-na-nuvem"] as const;
+const KNOWN = ["comparar-duas-gpus", "rodar-na-nuvem"] as const;
 
 describe("featureEmBreve", () => {
-  it("knows the three initial slugs", () => {
+  it("knows the slugs that are still missing", () => {
     for (const slug of KNOWN) {
       const entry = featureEmBreve(slug);
       assert.ok(entry, `expected an entry for ${slug}`);
@@ -13,7 +13,11 @@ describe("featureEmBreve", () => {
       assert.ok(entry.titulo.length > 0);
       assert.ok(entry.oQueFaz.length > 0);
     }
-    assert.equal(FEATURES_EM_BREVE.length, 3);
+    assert.equal(FEATURES_EM_BREVE.length, KNOWN.length);
+  });
+
+  it("drops a feature once it ships (/search)", () => {
+    assert.equal(featureEmBreve("melhor-modelo-por-tarefa"), null);
   });
 
   it("returns null for an unknown slug", () => {

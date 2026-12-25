@@ -35,6 +35,11 @@ def _json_error(status_code: int, detail: str) -> JSONResponse:
     return JSONResponse(status_code=status_code, content={"detail": detail})
 
 
+@router.get("/oauth")
+def list_oauth_providers() -> dict[str, list[str]]:
+    return {"providers": oauth_login.configured_providers()}
+
+
 @router.get("/oauth/{provider}/begin", response_model=None)
 def begin_oauth(
     provider: str,

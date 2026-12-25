@@ -105,7 +105,7 @@ function isSingleStream(run) {
 
 const raw = JSON.parse(await readFile("data/raw/speed-tests.json", "utf8"));
 const rawModels = JSON.parse(await readFile("data/raw/models.json", "utf8"));
-const seed = JSON.parse(await readFile("data/seed/bandwidth.json", "utf8"));
+const seed = JSON.parse(await readFile("../pool-backend/seed/bandwidth.json", "utf8"));
 
 const runs = raw.speedTests.filter((r) => r.status === "APPROVED" && r.tokSOut > 0);
 const singleStream = runs.filter(isSingleStream);

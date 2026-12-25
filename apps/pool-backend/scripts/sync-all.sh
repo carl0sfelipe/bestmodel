@@ -8,7 +8,7 @@ start=$(date +%s)
 uv run python -m src.sync_pool
 uv run python -m src.import_local_runs --sqlite-only
 uv run python -m src.plausibility
-uv run python -m src.derive_export --publish
+uv run python -m src.derive_export
 
 end=$(date +%s)
 

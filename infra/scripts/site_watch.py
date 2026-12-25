@@ -38,7 +38,7 @@ SIGN_IN = {
 }
 # What goes into the API image (infra/docker/api.Dockerfile), minus its tests and docs.
 API_SOURCES = (
-    "packages/", "apps/public-api/", "apps/intake-worker/", "apps/web/data/derived/", "infra/migrations/",
+    "packages/", "apps/public-api/", "apps/intake-worker/", "apps/web-next/public/data/derived/", "infra/migrations/",
     "infra/seed/", "infra/scripts/migrate.py", "infra/docker/api.Dockerfile", "pyproject.toml", "uv.lock",
 )
 STATE = re.compile(r"<!-- site-watch (\{.*\}) -->")

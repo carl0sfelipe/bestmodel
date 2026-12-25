@@ -13,7 +13,7 @@ use clap::{Parser, Subcommand};
     propagate_version = true,
     arg_required_else_help = true,
     about = "Suggest the best model for a GPU from measured runs (deterministic, no LLM).",
-    after_help = "--runs accepts either a leaderboard run-entry export (JSON array) or the in-repo derived pool snapshot apps/web/data/derived/pool.json ({snapshotAt, cells} — entries load as source_class=harvested).
+    after_help = "--runs accepts either a leaderboard run-entry export (JSON array) or the in-repo derived pool snapshot apps/web-next/public/data/derived/pool.json ({snapshotAt, cells} — entries load as source_class=harvested).
 'rigs' lists the GPU ids the corpus actually knows (this is how you map detected hardware, e.g. 'NVIDIA GeForce RTX 3090' -> rtx-3090-24gb).
 
 TASK METRICS:

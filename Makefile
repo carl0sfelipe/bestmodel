@@ -41,8 +41,8 @@ backup-db:
 agent-smoke:
 	cargo build --release -p canirunit -p benchmark-probe
 	./target/release/benchmark-probe --runtime mock --model qwen3:8b
-	./target/release/canirunit rigs --runs apps/web/data/derived/pool.json --filter rtx-3090
-	./target/release/canirunit suggest --gpu rtx-3090-24gb --task decode_tok_s --runs apps/web/data/derived/pool.json > /dev/null
+	./target/release/canirunit rigs --runs apps/web-next/public/data/derived/pool.json --filter rtx-3090
+	./target/release/canirunit suggest --gpu rtx-3090-24gb --task decode_tok_s --runs apps/web-next/public/data/derived/pool.json > /dev/null
 	@echo "suggest: ranking OK"
 	./target/release/benchmark-probe lab --stub --trials 5 > /dev/null
 	@echo "lab: TPE loop OK (SIM)"

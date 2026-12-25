@@ -15,6 +15,7 @@ import re
 import sqlite3
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 import httpx
 
@@ -30,20 +31,13 @@ REQUEST_TIMEOUT_S = 30.0
 MIN_REMOTE_TOTAL = 4500
 MAX_NULL_BITS_FRACTION = 0.30
 
-BANDWIDTH_SEED_GBS = {
-    "RTX 3090": 936.2,
-    "RTX 3060": 360,
-    "Ryzen AI Max 395": 256,
-    "GB10 Grace Blackwell": 273,
-    "RTX 3060 Ti": 448,
-    "RTX 5090": 1792,
-    "RX 7900 XTX": 960,
-    "RTX 4070": 504,
-    "M3 Ultra": 800,
-    "RTX 4090": 1008,
-    "Radeon Pro 555X": 94.1,
-    "RX 570": 224.0,
-}
+# Public specs, one card each (GB/s). The only copy: a second, shorter table here
+# once left half of the rigs without a bandwidth, and so without an estimate.
+BANDWIDTH_SEED_GBS: dict[str, float] = json.loads(
+    (Path(__file__).resolve().parents[1] / "seed" / "bandwidth.json").read_text(encoding="utf-8")
+)
+# "RTX 4070 Ti" is not a "RTX 4070": the name must not go on with one of these.
+_OTHER_CARD = re.compile(r"\s*(?:ti|super|xtx?|gre|max(?!-q)|pro|ultra|laptop|mobile|d)\b", re.I)
 
 
 def slugify(s: str) -> str:
@@ -183,8 +177,12 @@ def seed_bandwidth(identity: dict, hw_class: str) -> float | None:
     """Bandwidth from the web §6 seed; substring, longest-name, gpu_count==1."""
     if hw_class == "CPU_ONLY" or identity["gpu_count"] > 1:
         return None
-    match_name = identity["match_name"].lower()
-    matches = [name for name in BANDWIDTH_SEED_GBS if name.lower() in match_name]
+    match_name = identity["match_name"]
+    matches = []
+    for name in BANDWIDTH_SEED_GBS:
+        found = re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", match_name, re.I)
+        if found and not _OTHER_CARD.match(match_name[found.end():]):
+            matches.append(name)
     if not matches:
         return None
     matches.sort(key=len, reverse=True)

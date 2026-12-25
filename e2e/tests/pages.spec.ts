@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { redact } from "../redact.mjs";
 
-const PAGES = ["/", "/hardware", "/wall", "/claims", "/console", "/blog", "/planejar"];
+const PAGES = ["/", "/search", "/hardware", "/wall", "/claims", "/console", "/blog", "/planejar"];
 const SCREENS = { desktop: { width: 1280, height: 900 }, phone: { width: 390, height: 844 } };
 
 for (const [screen, viewport] of Object.entries(SCREENS)) {

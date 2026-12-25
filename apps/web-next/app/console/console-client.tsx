@@ -9,6 +9,7 @@ import {
   consumeOAuthFragment,
   fetchSession,
   loginPasskey,
+  oauthProviders,
   passkeySupported,
   registerPasskey,
   type SessionInfo,
@@ -190,6 +191,10 @@ export default function ConsoleClient() {
 
 function SignIn({ onSignedIn }: { onSignedIn: (session: SessionInfo) => void }) {
   const [handle, setHandle] = useState("");
+  const [providers, setProviders] = useState<string[]>([]);
+  useEffect(() => {
+    void oauthProviders().then(setProviders);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [problem, setProblem] = useState(false);
@@ -270,14 +275,18 @@ function SignIn({ onSignedIn }: { onSignedIn: (session: SessionInfo) => void }) 
           </button>
         </div>
 
-        <p className="hint">or sign in with a provider:</p>
+        {providers.length > 0 && <p className="hint">or sign in with a provider:</p>}
         <div className="desk-actions">
-          <button className="btn" type="button" onClick={() => beginOAuth("github")}>
-            GitHub
-          </button>
-          <button className="btn" type="button" onClick={() => beginOAuth("huggingface")}>
-            Hugging Face
-          </button>
+          {providers.includes("github") && (
+            <button className="btn" type="button" onClick={() => beginOAuth("github")}>
+              GitHub
+            </button>
+          )}
+          {providers.includes("huggingface") && (
+            <button className="btn" type="button" onClick={() => beginOAuth("huggingface")}>
+              Hugging Face
+            </button>
+          )}
         </div>
 
         {message && (

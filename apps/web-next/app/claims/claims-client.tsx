@@ -14,14 +14,15 @@ import {
 
 const PAGE_SIZE = 25;
 
-export default function ClaimsClient() {
+export default function ClaimsClient({ initialClaims }: { initialClaims: Claim[] | null }) {
   const [status, setStatus] = useState<ClaimStatus | "">("");
   const [sort, setSort] = useState<ClaimSort>("recent");
-  const [rows, setRows] = useState<Claim[]>([]);
+  const [rows, setRows] = useState<Claim[]>(initialClaims ?? []);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(initialClaims === null);
   const [paging, setPaging] = useState(false);
-  const [exhausted, setExhausted] = useState(false);
+  const [exhausted, setExhausted] = useState(initialClaims !== null && initialClaims.length < PAGE_SIZE);
+  const [filtered, setFiltered] = useState(initialClaims === null);
 
   // Guards against a slow first page landing after the filters already moved on.
   const runId = useRef(0);
@@ -49,11 +50,13 @@ export default function ClaimsClient() {
     [],
   );
 
+  // The server already sent the first page; ask again only after a filter moves.
   useEffect(() => {
+    if (!filtered) return;
     setLoading(true);
     setExhausted(false);
     void fetchPage(0, status, sort);
-  }, [status, sort, fetchPage]);
+  }, [filtered, status, sort, fetchPage]);
 
   const measured = rows.filter((row) => row.status === "settled_verified").length;
   const sourced = rows.filter((row) => row.source_url).length;
@@ -74,7 +77,7 @@ export default function ClaimsClient() {
                 type="button"
                 className="opt"
                 aria-pressed={status === option.value}
-                onClick={() => setStatus(option.value)}
+                onClick={() => { setFiltered(true); setStatus(option.value); }}
               >
                 {option.label}
               </button>
@@ -90,7 +93,7 @@ export default function ClaimsClient() {
             id="claims-sort"
             className="select"
             value={sort}
-            onChange={(event) => setSort(event.target.value as ClaimSort)}
+            onChange={(event) => { setFiltered(true); setSort(event.target.value as ClaimSort); }}
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>

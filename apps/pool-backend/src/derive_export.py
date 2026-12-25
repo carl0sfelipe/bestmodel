@@ -6,28 +6,28 @@ backend §6). Aggregation is SQL GROUP BY + Python post-processing; medians,
 sorting, key order and JS-style number formatting keep the output
 deterministic byte-for-byte across runs without a new sync.
 
-Executable via `uv run python -m src.derive_export [--publish]`. --publish
-also copies the four files to ../apps/web/data/derived/ and drops a
-marker file so `check.py derived` can assert publish byte-identity.
+Executable via `uv run python -m src.derive_export`. It only writes out/derived:
+`src.publish_web_next` checks the size and is the one way into the site.
 """
 
 import json
 import os
-import shutil
+import re
 import sqlite3
-import sys
 from math import floor
 from typing import Any
 
-from src.config import MIN_PEAK_VRAM_GB
+from src.config import MIN_PEAK_SHARE_OF_WEIGHTS, MIN_PEAK_VRAM_GB
 from src.db import connect, migrate
 
 OUT_DIR = "out/derived"
-WEB_DERIVED_DIR = "../apps/web/data/derived"
-PUBLISH_MARKER = ".published"
 
 CLEAN_EXISTS = """EXISTS (SELECT 1 FROM plausibility_flag p
                            WHERE p.run_id = r.id AND p.verdict != 'impossible')"""
+
+PEAK_VRAM = f"""CASE WHEN m.is_moe = 0 AND m.params_b IS NOT NULL AND r.bits IS NOT NULL
+             AND r.peak_vram_gb < {MIN_PEAK_SHARE_OF_WEIGHTS} * m.params_b * r.bits / 8.0
+             THEN NULL ELSE r.peak_vram_gb END AS peak_vram_gb"""
 
 RIGS_SQL = f"""
     SELECT g.key, g.label, g.hw_class, g.mem_gb, g.gpu_count, g.bandwidth_gbs,
@@ -40,7 +40,7 @@ RIGS_SQL = f"""
 
 MODELS_SQL = f"""
     SELECT m.slug, m.hf_id, m.display_name, m.family, m.params_b,
-           m.active_params_b, m.is_moe, m.category, m.eval_score,
+           m.active_params_b, m.is_moe, m.category, m.eval_score, m.raw_json,
            COUNT(r.id) AS run_count
     FROM lm_model m
     JOIN lm_run r ON r.model_slug = m.slug
@@ -55,16 +55,16 @@ TOKS_SQL = f"""
 """
 
 SS_SQL = f"""
-    SELECT r.model_slug, r.bits, r.peak_vram_gb, r.context_length
-    FROM lm_run r
+    SELECT r.model_slug, r.bits, {PEAK_VRAM}, r.context_length
+    FROM lm_run r JOIN lm_model m ON m.slug = r.model_slug
     WHERE {CLEAN_EXISTS}
       AND COALESCE(r.batch_size, 1) <= 1 AND COALESCE(r.concurrency, 1) <= 1
 """
 
 CELLS_SQL = f"""
     SELECT r.rig_key, r.model_slug, r.bits, r.tok_s_out, r.tok_s_prefill,
-           r.ttft_ms, r.peak_vram_gb, r.context_length, r.engine
-    FROM lm_run r
+           r.ttft_ms, {PEAK_VRAM}, r.context_length, r.engine
+    FROM lm_run r JOIN lm_model m ON m.slug = r.model_slug
     WHERE {CLEAN_EXISTS}
       AND r.bits IS NOT NULL
       AND COALESCE(r.batch_size, 1) <= 1 AND COALESCE(r.concurrency, 1) <= 1
@@ -78,6 +78,33 @@ SUSPICIOUS_SQL = """SELECT COUNT(*) FROM lm_run r
                     WHERE p.verdict = 'suspicious'"""
 COMPUTED_AT_SQL = "SELECT MAX(computed_at) FROM plausibility_flag"
 SNAPSHOT_SQL = "SELECT value FROM sync_meta WHERE key = 'last_sync_at'"
+
+
+def eval_score(score: float | None, raw_json: str | None) -> dict | None:
+    """The pool's score with how many evaluations are behind it, as readers expect."""
+    if score is None:
+        return None
+    raw = json.loads(raw_json or "{}").get("evalScore")
+    raw = raw if isinstance(raw, dict) else {}
+    return {"score": score, "count": raw.get("count"), "quant": raw.get("quant"), "mixedQuants": bool(raw.get("mixedQuants"))}
+
+
+READS_IMAGES = frozenset({"image-text-to-text", "any-to-any", "visual-question-answering", "image-to-text", "video-text-to-text"})
+
+
+def abilities(category: str, hf_id: str | None, raw_json: str | None) -> dict[str, bool]:
+    """What the single category of a model cannot say (issue #27).
+
+    ``vision``: the pipeline tag the pool copies from Hugging Face says that it
+    reads images. ``ocrOnly``: it transcribes pages, so it is not a chat answer.
+    Absent means no; nothing is guessed from a name that says "vision".
+    """
+    out = {}
+    if category in ("chat", "code") and json.loads(raw_json or "{}").get("pipelineTag") in READS_IMAGES:
+        out["vision"] = True
+    if re.search(r"(?<![a-z])(?:olm)?ocr(?![a-z])", hf_id or "", re.I):
+        out["ocrOnly"] = True
+    return out
 
 
 def round2(value: float) -> float:
@@ -175,9 +202,11 @@ def build_models(conn: sqlite3.Connection) -> list[dict]:
                 "category": row["category"],
                 "runCount": row["run_count"],
                 "medianTokS": median(tok_s.get(slug, [])),
-                "evalScore": row["eval_score"],
+                "evalScore": eval_score(row["eval_score"], row["raw_json"]),
                 "vramMeasuredGb": vram_measured,
                 "maxContextTested": max(contexts) if contexts else None,
+                "sourceClass": "community_reported",
+                **abilities(row["category"], row["hf_id"], row["raw_json"]),
             }
         )
     models.sort(key=lambda model: (-model["runCount"], model["slug"]))
@@ -278,31 +307,18 @@ def write_outputs(payloads: dict[str, dict]) -> None:
             json.dump(_js_intify(payload), handle, indent=1)
 
 
-def publish(payloads: dict[str, dict]) -> None:
-    """Copy the four JSONs to the web pack and mark them as published."""
-    os.makedirs(WEB_DERIVED_DIR, exist_ok=True)
-    for name in payloads:
-        shutil.copyfile(f"{OUT_DIR}/{name}.json", f"{WEB_DERIVED_DIR}/{name}.json")
-    with open(f"{OUT_DIR}/{PUBLISH_MARKER}", "w", encoding="utf-8") as handle:
-        handle.write("1\n")
-
-
 def main() -> None:
-    publish_enabled = "--publish" in sys.argv[1:]
     conn = connect()
     migrate(conn)
     try:
         payloads = export_payloads(conn)
         write_outputs(payloads)
-        if publish_enabled:
-            publish(payloads)
     finally:
         conn.close()
     cells = len(payloads["pool"]["cells"])
     print(
         f"derived: {len(payloads['hardware']['rigs'])} rigs, "
-        f"{len(payloads['models']['models'])} models, {cells} cells "
-        f"(published={publish_enabled})"
+        f"{len(payloads['models']['models'])} models, {cells} cells"
     )
 
 

@@ -14,8 +14,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 
 // Chrome per design.md (S43): a mono masthead (brand + one-line tagline, then
 // an index row) instead of the N1a single-row fingerprint, and a statement
-// footer — the honesty ladder as a sentence — instead of a link farm.
-// "The wall" names the capture feed at /claims; the measured pool is "Pool".
+// footer. The index row holds the six things a visitor comes to do; the other
+// pages are one quiet line in the footer, so they stay reachable.
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const view = await currentView();
   return (
@@ -28,18 +28,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <ViewToggle view={view} />
           </div>
           <nav className="mast-index" aria-label="Site index">
-            <Link href="/cli">get started</Link>
-            <Link href="/claims">the wall</Link>
-            <Link href="/submit">capture</Link>
+            <Link href="/search">find a model</Link>
             <Link href="/wall">pool</Link>
             <Link href="/hardware">hardware</Link>
-            <Link href="/planejar">plan</Link>
-            <Link href="/cloud-anchors">cloud anchors</Link>
-            <Link href="/track-record">track record</Link>
-            <Link href="/mural">mural</Link>
-            <Link href="/console">console</Link>
-            <Link href="/transparencia">transparency</Link>
-            <Link href="/blog">blog</Link>
+            <Link href="/submit">submit a run</Link>
+            <Link href="/cli">api and cli</Link>
+            <Link href="/console">sign in</Link>
           </nav>
         </header>
         {children}
@@ -51,6 +45,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             Every number on this site declares its basis. The pool is a frozen snapshot, not live
             throughput.
           </p>
+          <nav className="statement-note" aria-label="More pages">
+            <Link href="/claims">claims from the web</Link> · <Link href="/planejar">rented rigs</Link> ·{" "}
+            <Link href="/cloud-anchors">cloud anchors</Link> · <Link href="/track-record">track record</Link> ·{" "}
+            <Link href="/mural">mural</Link> · <Link href="/blog">blog</Link> ·{" "}
+            <Link href="/transparencia">transparency</Link>
+          </nav>
         </footer>
       </body>
     </html>

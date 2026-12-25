@@ -16,8 +16,10 @@ from src.config import (
     SUSPICIOUS_FRACTION,
 )
 from src.db import connect, migrate
+from src.sync_pool import card_of
 
 REASON_RATIO = "ratio_vs_ceiling"
+REASON_UNPROVEN_CEILING = "ratio_vs_unproven_ceiling"
 REASON_ABSOLUTE = "absolute_ceiling"
 REASON_SPEC_DECODING = "spec_decoding"
 REASON_MTP_ENABLED = "mtp_enabled"
@@ -25,10 +27,18 @@ REASON_BATCH_GT_1 = "batch_gt_1"
 REASON_CONCURRENCY_GT_1 = "concurrency_gt_1"
 REASON_MISSING_INPUTS = "missing_inputs"
 
+# Only these cards may delete a run from the pool. The bandwidth of the others
+# came back later, and on them most runs above the ceiling are a MoE listed as
+# dense or speculative decoding nobody declared: flagged, counted, and kept.
+EXCLUDING_CARDS = frozenset({
+    "RTX 3090", "RTX 3060", "Ryzen AI Max 395", "GB10 Grace Blackwell", "RTX 3060 Ti", "RTX 5090",
+    "RX 7900 XTX", "RTX 4070", "M3 Ultra", "RTX 4090", "Radeon Pro 555X", "RX 570",
+})
+
 RUN_JOIN_SQL = """
     SELECT r.id AS run_id, r.tok_s_out, r.bits, r.batch_size,
            r.spec_decoding, r.mtp_enabled, r.concurrency,
-           m.params_b, m.active_params_b, m.is_moe, g.bandwidth_gbs
+           m.params_b, m.active_params_b, m.is_moe, g.bandwidth_gbs, g.label
     FROM lm_run r
     JOIN lm_model m ON m.slug = r.model_slug
     JOIN lm_rig g ON g.key = r.rig_key
@@ -91,12 +101,10 @@ def compute_flag(row: sqlite3.Row) -> dict:
     params = effective_params_b(row)
     ceiling = row["bandwidth_gbs"] / (params * row["bits"] / 8)
     ratio = row["tok_s_out"] / ceiling
-    return {
-        "ceiling_tok_s": round(ceiling, 4),
-        "ratio": round(ratio, 4),
-        "verdict": verdict_for(ratio),
-        "reason": REASON_RATIO,
-    }
+    verdict, reason = verdict_for(ratio), REASON_RATIO
+    if verdict == "impossible" and card_of(row["label"]) not in EXCLUDING_CARDS:
+        verdict, reason = "suspicious", REASON_UNPROVEN_CEILING
+    return {"ceiling_tok_s": round(ceiling, 4), "ratio": round(ratio, 4), "verdict": verdict, "reason": reason}
 
 
 def recompute_flags(conn: sqlite3.Connection) -> int:

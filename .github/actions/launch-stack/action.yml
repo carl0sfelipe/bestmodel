@@ -1,0 +1,26 @@
+name: launch-stack
+description: Postgres, Redis, the built site and Playwright, ready for the tests in e2e/
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Database, queue and catalog
+      shell: bash
+      run: |
+        echo "DATABASE_URL=postgresql://bestmodel:bestmodel@localhost:5434/bestmodel" >> "$GITHUB_ENV"
+        docker compose -f infra/docker/docker-compose.yml up -d --build --wait postgres redis
+        uv run python infra/scripts/migrate.py
+        uv run python infra/seed/load_seed.py
+    - name: Build the site against the local API
+      shell: bash
+      working-directory: apps/web-next
+      env:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+      run: npm ci && npm run build
+    - name: Playwright
+      shell: bash
+      working-directory: e2e
+      run: npm ci && npx playwright install --with-deps chromium

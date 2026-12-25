@@ -52,7 +52,7 @@ Do not weaken existing predictor tests.
 - A9: `canirunit suggest` ranks the lab corpus but never proposes catalog SOTA
   (Qwen3.6-35B-A3B etc.); `plan` is the missing command (backlog Track A).
 - The roofline predictors live in `packages/roofline-kernel`; the pool snapshot
-  is `apps/web/data/derived/pool.json`; catalog/GPU specs are in-repo
+  is `apps/web-next/public/data/derived/pool.json`; catalog/GPU specs are in-repo
   (`cli/canirunit/gpu_transfer_specs.json`, seed catalog).
 - A6 (MoE residency) is OPEN — MoE predictions may under-predict; they are
   labelled by basis, never shown as measured.

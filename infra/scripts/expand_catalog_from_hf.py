@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-POOL_PATH = REPO_ROOT / "apps" / "web" / "data" / "derived" / "pool.json"
+POOL_PATH = REPO_ROOT / "apps" / "web-next" / "public" / "data" / "derived" / "pool.json"
 HF_API = "https://huggingface.co/api/models"
 HF_RESOLVE = "https://huggingface.co"
 

@@ -1,4 +1,4 @@
-//! Pool snapshot loading: the in-repo `apps/web/data/derived/pool.json`
+//! Pool snapshot loading: the in-repo `apps/web-next/public/data/derived/pool.json`
 //! shape must convert honestly into run entries (source_class=harvested,
 //! cells without a decode median dropped) and rank through `suggest`.
 

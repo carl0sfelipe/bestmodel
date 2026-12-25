@@ -32,9 +32,9 @@ Antes de medir, veja o que a comunidade já mediu no seu hardware
 
 ```bash
 cargo build -p canirunit --release
-./target/release/canirunit rigs --runs apps/web/data/derived/pool.json --filter rtx-3090   # acha o id do seu rig
+./target/release/canirunit rigs --runs apps/web-next/public/data/derived/pool.json --filter rtx-3090   # acha o id do seu rig
 ./target/release/canirunit suggest --gpu rtx-3090-24gb --task decode_tok_s \
-    --runs apps/web/data/derived/pool.json --gpus cli/canirunit/gpu_transfer_specs.json
+    --runs apps/web-next/public/data/derived/pool.json --gpus cli/canirunit/gpu_transfer_specs.json
 ```
 
 Células do pool entram como `harvested` (medianas da comunidade, confiança

@@ -10,8 +10,8 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 630,
-   "medianTokS": 40.7,
+   "runCount": 640,
+   "medianTokS": 41.07,
    "evalScore": {
     "score": 0.8773048727899957,
     "count": 7,
@@ -32,16 +32,16 @@
      "n": 3
     },
     "4": {
-     "gb": 19.4,
-     "n": 33
+     "gb": 19.92,
+     "n": 37
     },
     "5": {
      "gb": 21.46,
      "n": 8
     },
     "6": {
-     "gb": 30.3,
-     "n": 5
+     "gb": 29.3,
+     "n": 6
     },
     "8": {
      "gb": 42,
@@ -64,7 +64,7 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 545,
+   "runCount": 548,
    "medianTokS": 56.6,
    "evalScore": {
     "score": 0.8571891191709844,
@@ -189,8 +189,8 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 282,
-   "medianTokS": 69.8,
+   "runCount": 286,
+   "medianTokS": 70.85,
    "evalScore": {
     "score": 0.7634242376195761,
     "count": 4,
@@ -343,8 +343,8 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 215,
-   "medianTokS": 45.53,
+   "runCount": 222,
+   "medianTokS": 46.06,
    "evalScore": null,
    "vramMeasuredGb": {
     "3": {
@@ -433,8 +433,8 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 168,
-   "medianTokS": 277.54,
+   "runCount": 169,
+   "medianTokS": 271.5,
    "evalScore": null,
    "vramMeasuredGb": {
     "3": {
@@ -623,6 +623,45 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "unsloth-qwen3-8-flash-next-gguf",
+   "hfId": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "displayName": "Qwen3.8-Flash-Next-GGUF",
+   "family": "Qwen",
+   "paramsB": 180,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 122,
+   "medianTokS": 82.25,
+   "evalScore": {
+    "score": 0.9753706199460916,
+    "count": 4,
+    "quant": "Q4_K_XL",
+    "mixedQuants": false
+   },
+   "vramMeasuredGb": {
+    "1": {
+     "gb": 42.12,
+     "n": 5
+    },
+    "3": {
+     "gb": 53.92,
+     "n": 30
+    },
+    "4": {
+     "gb": 30.7,
+     "n": 39
+    },
+    "8": {
+     "gb": 61.8,
+     "n": 6
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "qwen-qwen3-5-122b-a10b",
    "hfId": "Qwen/Qwen3.5-122B-A10B",
    "displayName": "Qwen3.5-122B-A10B",
@@ -688,6 +727,52 @@
    "vision": true
   },
   {
+   "slug": "ornith-ai-ornith-1-5-9b",
+   "hfId": "ornith-ai/Ornith-1.5-9B",
+   "displayName": "Ornith-1.5-9B",
+   "family": "Qwen",
+   "paramsB": 10,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 112,
+   "medianTokS": 75.56,
+   "evalScore": {
+    "score": 0.816711590296496,
+    "count": 1,
+    "quant": "BF16",
+    "mixedQuants": false
+   },
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 5.37,
+     "n": 1
+    },
+    "16": {
+     "gb": 21,
+     "n": 5
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "ibm-granite-granite-4-2-30b-gguf",
+   "hfId": "ibm-granite/granite-4.2-30b-GGUF",
+   "displayName": "granite-4.2-30b-GGUF",
+   "family": "Llama",
+   "paramsB": 29,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 110,
+   "medianTokS": 29.63,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 67589,
+   "sourceClass": "community_reported"
+  },
+  {
    "slug": "unsloth-qwen3-6-27b-gguf",
    "hfId": "unsloth/Qwen3.6-27B-GGUF",
    "displayName": "Qwen3.6-27B-GGUF",
@@ -739,91 +824,6 @@
    "vision": true
   },
   {
-   "slug": "ibm-granite-granite-4-2-30b-gguf",
-   "hfId": "ibm-granite/granite-4.2-30b-GGUF",
-   "displayName": "granite-4.2-30b-GGUF",
-   "family": "Llama",
-   "paramsB": 29,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 105,
-   "medianTokS": 29.37,
-   "evalScore": null,
-   "vramMeasuredGb": {},
-   "maxContextTested": 67589,
-   "sourceClass": "community_reported"
-  },
-  {
-   "slug": "unsloth-qwen3-8-flash-next-gguf",
-   "hfId": "unsloth/Qwen3.8-Flash-Next-GGUF",
-   "displayName": "Qwen3.8-Flash-Next-GGUF",
-   "family": "Qwen",
-   "paramsB": 180,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 105,
-   "medianTokS": 88.1,
-   "evalScore": {
-    "score": 0.9753706199460916,
-    "count": 4,
-    "quant": "Q4_K_XL",
-    "mixedQuants": false
-   },
-   "vramMeasuredGb": {
-    "1": {
-     "gb": 42.12,
-     "n": 5
-    },
-    "3": {
-     "gb": 53.92,
-     "n": 30
-    },
-    "4": {
-     "gb": 30.7,
-     "n": 38
-    },
-    "8": {
-     "gb": 61.8,
-     "n": 6
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
-   "slug": "ornith-ai-ornith-1-5-9b",
-   "hfId": "ornith-ai/Ornith-1.5-9B",
-   "displayName": "Ornith-1.5-9B",
-   "family": "Qwen",
-   "paramsB": 10,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 104,
-   "medianTokS": 75.09,
-   "evalScore": {
-    "score": 0.816711590296496,
-    "count": 1,
-    "quant": "BF16",
-    "mixedQuants": false
-   },
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 5.37,
-     "n": 1
-    },
-    "16": {
-     "gb": 21,
-     "n": 5
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported"
-  },
-  {
    "slug": "ggml-org-nvidia-nemotron-3-5-lightning-30b-a3b-gguf",
    "hfId": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
    "displayName": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
@@ -843,6 +843,40 @@
    },
    "maxContextTested": 67592,
    "sourceClass": "community_reported"
+  },
+  {
+   "slug": "google-gemma-4-31b-it",
+   "hfId": "google/gemma-4-31B-it",
+   "displayName": "gemma-4-31B-it",
+   "family": "Gemma",
+   "paramsB": 33,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 103,
+   "medianTokS": 66.1,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 25.86,
+     "n": 5
+    },
+    "6": {
+     "gb": 26.6,
+     "n": 3
+    },
+    "8": {
+     "gb": 45.74,
+     "n": 3
+    },
+    "16": {
+     "gb": 86.11,
+     "n": 4
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
   },
   {
    "slug": "unsloth-gemma-4-26b-a4b-it-gguf",
@@ -872,40 +906,6 @@
    "vision": true
   },
   {
-   "slug": "google-gemma-4-31b-it",
-   "hfId": "google/gemma-4-31B-it",
-   "displayName": "gemma-4-31B-it",
-   "family": "Gemma",
-   "paramsB": 33,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 97,
-   "medianTokS": 66.1,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 25.86,
-     "n": 5
-    },
-    "6": {
-     "gb": 26.6,
-     "n": 3
-    },
-    "8": {
-     "gb": 45.74,
-     "n": 3
-    },
-    "16": {
-     "gb": 86.11,
-     "n": 4
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
    "slug": "zai-org-glm-5-3-flash",
    "hfId": "zai-org/GLM-5.3-Flash",
    "displayName": "GLM-5.3-Flash",
@@ -914,7 +914,7 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 95,
+   "runCount": 97,
    "medianTokS": 27.3,
    "evalScore": {
     "score": 0.7343189250924747,
@@ -1017,7 +1017,7 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 91,
+   "runCount": 92,
    "medianTokS": 43.2,
    "evalScore": null,
    "vramMeasuredGb": {
@@ -1060,8 +1060,8 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 83,
-   "medianTokS": 78.9,
+   "runCount": 84,
+   "medianTokS": 78.95,
    "evalScore": null,
    "vramMeasuredGb": {
     "4": {
@@ -1377,8 +1377,8 @@
    "activeParamsB": null,
    "isMoE": false,
    "category": "chat",
-   "runCount": 61,
-   "medianTokS": 72.06,
+   "runCount": 62,
+   "medianTokS": 72.08,
    "evalScore": {
     "score": 0.9057471264367817,
     "count": 3,
@@ -1489,6 +1489,28 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "qwen-qwen3-6-27b-fp8",
+   "hfId": "Qwen/Qwen3.6-27B-FP8",
+   "displayName": "Qwen3.6-27B-FP8",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 56,
+   "medianTokS": 95.85,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "8": {
+     "gb": 60.5,
+     "n": 12
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "qwen-qwen3-8b",
    "hfId": "Qwen/Qwen3-8B",
    "displayName": "Qwen3-8B",
@@ -1560,6 +1582,49 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "meta-models-muse-glimmer-1-5-30b",
+   "hfId": "meta-models/Muse-Glimmer-1.5-30B",
+   "displayName": "Muse-Glimmer-1.5-30B",
+   "family": null,
+   "paramsB": 30,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 54,
+   "medianTokS": 224.6,
+   "evalScore": {
+    "score": 0.895612716631368,
+    "count": 3,
+    "quant": "NVFP4",
+    "mixedQuants": false
+   },
+   "vramMeasuredGb": {
+    "3": {
+     "gb": 21.5,
+     "n": 2
+    },
+    "4": {
+     "gb": 22.8,
+     "n": 28
+    },
+    "6": {
+     "gb": 14.69,
+     "n": 2
+    },
+    "8": {
+     "gb": 22.45,
+     "n": 10
+    },
+    "16": {
+     "gb": 22.54,
+     "n": 4
+    }
+   },
+   "maxContextTested": 1048576,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "ornith-ai-ornith-1-5-9b-gguf",
    "hfId": "ornith-ai/Ornith-1.5-9B-GGUF",
    "displayName": "Ornith-1.5-9B-GGUF",
@@ -1604,71 +1669,6 @@
    },
    "maxContextTested": 1048576,
    "sourceClass": "community_reported"
-  },
-  {
-   "slug": "qwen-qwen3-6-27b-fp8",
-   "hfId": "Qwen/Qwen3.6-27B-FP8",
-   "displayName": "Qwen3.6-27B-FP8",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 53,
-   "medianTokS": 96.1,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "8": {
-     "gb": 60.5,
-     "n": 11
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
-   "slug": "meta-models-muse-glimmer-1-5-30b",
-   "hfId": "meta-models/Muse-Glimmer-1.5-30B",
-   "displayName": "Muse-Glimmer-1.5-30B",
-   "family": null,
-   "paramsB": 30,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 52,
-   "medianTokS": 229.1,
-   "evalScore": {
-    "score": 0.895612716631368,
-    "count": 3,
-    "quant": "NVFP4",
-    "mixedQuants": false
-   },
-   "vramMeasuredGb": {
-    "3": {
-     "gb": 21.5,
-     "n": 2
-    },
-    "4": {
-     "gb": 22.95,
-     "n": 26
-    },
-    "6": {
-     "gb": 14.69,
-     "n": 2
-    },
-    "8": {
-     "gb": 22.45,
-     "n": 10
-    },
-    "16": {
-     "gb": 22.54,
-     "n": 4
-    }
-   },
-   "maxContextTested": 1048576,
-   "sourceClass": "community_reported",
-   "vision": true
   },
   {
    "slug": "ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -2544,6 +2544,28 @@
    "vision": true
   },
   {
+   "slug": "google-gemma-4-e2b-it",
+   "hfId": "google/gemma-4-E2B-it",
+   "displayName": "gemma-4-E2B-it",
+   "family": "Gemma",
+   "paramsB": 5,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 33,
+   "medianTokS": 107.07,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 4.89,
+     "n": 8
+    }
+   },
+   "maxContextTested": 32768,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "liquidai-lfm3-1-7b-gguf",
    "hfId": "LiquidAI/LFM3-1.7B-GGUF",
    "displayName": "LFM3-1.7B-GGUF",
@@ -2654,28 +2676,6 @@
    "sourceClass": "community_reported"
   },
   {
-   "slug": "google-gemma-4-e2b-it",
-   "hfId": "google/gemma-4-E2B-it",
-   "displayName": "gemma-4-E2B-it",
-   "family": "Gemma",
-   "paramsB": 5,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 32,
-   "medianTokS": 107.04,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 4.89,
-     "n": 8
-    }
-   },
-   "maxContextTested": 32768,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
    "slug": "ibnzterrell-meta-llama-3-3-70b-instruct-awq-int4",
    "hfId": "ibnzterrell/Meta-Llama-3.3-70B-Instruct-AWQ-INT4",
    "displayName": "Meta-Llama-3.3-70B-Instruct-AWQ-INT4",
@@ -2711,6 +2711,33 @@
    },
    "maxContextTested": 4608,
    "sourceClass": "community_reported"
+  },
+  {
+   "slug": "nvidia-qwen3-8-flash-next-nvfp4",
+   "hfId": "nvidia/Qwen3.8-Flash-Next-NVFP4",
+   "displayName": "Qwen3.8-Flash-Next-NVFP4",
+   "family": "Qwen",
+   "paramsB": 180,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 32,
+   "medianTokS": 130.26,
+   "evalScore": {
+    "score": 0.9008648926590016,
+    "count": 6,
+    "quant": "NVFP4",
+    "mixedQuants": false
+   },
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 105,
+     "n": 4
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
   },
   {
    "slug": "orcarouter-flint-abliterated-gguf",
@@ -2945,33 +2972,6 @@
    },
    "maxContextTested": 148000,
    "sourceClass": "community_reported"
-  },
-  {
-   "slug": "nvidia-qwen3-8-flash-next-nvfp4",
-   "hfId": "nvidia/Qwen3.8-Flash-Next-NVFP4",
-   "displayName": "Qwen3.8-Flash-Next-NVFP4",
-   "family": "Qwen",
-   "paramsB": 180,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 30,
-   "medianTokS": 127.82,
-   "evalScore": {
-    "score": 0.9008648926590016,
-    "count": 6,
-    "quant": "NVFP4",
-    "mixedQuants": false
-   },
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 105,
-     "n": 4
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
   },
   {
    "slug": "sergiiob-qwen4-35b-a3b-xebit4-9",
@@ -3795,6 +3795,33 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "unsloth-gemma-4-12b-it-qat-gguf",
+   "hfId": "unsloth/gemma-4-12B-it-qat-GGUF",
+   "displayName": "gemma-4-12B-it-qat-GGUF",
+   "family": "Gemma",
+   "paramsB": 12,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 24,
+   "medianTokS": 86.7,
+   "evalScore": {
+    "score": 0.8796908327022205,
+    "count": 3,
+    "quant": "Q4_K_XL",
+    "mixedQuants": false
+   },
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 11.8,
+     "n": 14
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-bf16",
    "hfId": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
    "displayName": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
@@ -3847,33 +3874,6 @@
    },
    "maxContextTested": 131072,
    "sourceClass": "community_reported"
-  },
-  {
-   "slug": "unsloth-gemma-4-12b-it-qat-gguf",
-   "hfId": "unsloth/gemma-4-12B-it-qat-GGUF",
-   "displayName": "gemma-4-12B-it-qat-GGUF",
-   "family": "Gemma",
-   "paramsB": 12,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 23,
-   "medianTokS": 87.8,
-   "evalScore": {
-    "score": 0.8796908327022205,
-    "count": 3,
-    "quant": "Q4_K_XL",
-    "mixedQuants": false
-   },
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 11.8,
-     "n": 14
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
   },
   {
    "slug": "bartowski-deepseek-r1-distill-qwen-14b-gguf",
@@ -4077,6 +4077,22 @@
    "maxContextTested": 262144,
    "sourceClass": "community_reported",
    "vision": true
+  },
+  {
+   "slug": "sergiiob-qwen3-8-27b-gptq-int4-sym-g128-mtp-bf16",
+   "hfId": "SergiioB/Qwen3.8-27B-GPTQ-Int4-sym-G128-MTP-BF16",
+   "displayName": "Qwen3.8-27B-GPTQ-Int4-sym-G128-MTP-BF16",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 21,
+   "medianTokS": 73.43,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 131072,
+   "sourceClass": "community_reported"
   },
   {
    "slug": "unsloth-qwen3-14b-gguf",
@@ -4415,6 +4431,35 @@
    "vision": true
   },
   {
+   "slug": "unsloth-glm-5-3-flash-gguf",
+   "hfId": "unsloth/GLM-5.3-Flash-GGUF",
+   "displayName": "GLM-5.3-Flash-GGUF",
+   "family": null,
+   "paramsB": 321,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 19,
+   "medianTokS": 16.61,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "1": {
+     "gb": 92.18,
+     "n": 1
+    },
+    "2": {
+     "gb": 101.92,
+     "n": 1
+    },
+    "4": {
+     "gb": 166.75,
+     "n": 2
+    }
+   },
+   "maxContextTested": 1048576,
+   "sourceClass": "community_reported"
+  },
+  {
    "slug": "unsloth-qwen-agentworld-35b-a3b-gguf",
    "hfId": "unsloth/Qwen-AgentWorld-35B-A3B-GGUF",
    "displayName": "Qwen-AgentWorld-35B-A3B-GGUF",
@@ -4516,6 +4561,22 @@
     }
    },
    "maxContextTested": 131072,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "nanbeige-nanbeige4-3-33b-fp8",
+   "hfId": "Nanbeige/Nanbeige4.3-33B-FP8",
+   "displayName": "Nanbeige4.3-33B-FP8",
+   "family": "Llama",
+   "paramsB": 33,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 18,
+   "medianTokS": 48.3,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 32768,
    "sourceClass": "community_reported"
   },
   {
@@ -5143,43 +5204,6 @@
    "vision": true
   },
   {
-   "slug": "sergiiob-qwen3-8-27b-gptq-int4-sym-g128-mtp-bf16",
-   "hfId": "SergiioB/Qwen3.8-27B-GPTQ-Int4-sym-G128-MTP-BF16",
-   "displayName": "Qwen3.8-27B-GPTQ-Int4-sym-G128-MTP-BF16",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 16,
-   "medianTokS": 73.43,
-   "evalScore": null,
-   "vramMeasuredGb": {},
-   "maxContextTested": 16384,
-   "sourceClass": "community_reported"
-  },
-  {
-   "slug": "unsloth-glm-5-3-flash-gguf",
-   "hfId": "unsloth/GLM-5.3-Flash-GGUF",
-   "displayName": "GLM-5.3-Flash-GGUF",
-   "family": null,
-   "paramsB": 321,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 16,
-   "medianTokS": 15.7,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 166.75,
-     "n": 2
-    }
-   },
-   "maxContextTested": 1048576,
-   "sourceClass": "community_reported"
-  },
-  {
    "slug": "bartowski-mistral-7b-instruct-v0-3-gguf",
    "hfId": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
    "displayName": "Mistral-7B-Instruct-v0.3-GGUF",
@@ -5308,22 +5332,6 @@
    "vision": true
   },
   {
-   "slug": "nanbeige-nanbeige4-3-33b-fp8",
-   "hfId": "Nanbeige/Nanbeige4.3-33B-FP8",
-   "displayName": "Nanbeige4.3-33B-FP8",
-   "family": "Llama",
-   "paramsB": 33,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 15,
-   "medianTokS": 43.56,
-   "evalScore": null,
-   "vramMeasuredGb": {},
-   "maxContextTested": 32768,
-   "sourceClass": "community_reported"
-  },
-  {
    "slug": "nvidia-gemma-4-26b-a4b-nvfp4",
    "hfId": "nvidia/Gemma-4-26B-A4B-NVFP4",
    "displayName": "Gemma-4-26B-A4B-NVFP4",
@@ -5339,6 +5347,27 @@
     "4": {
      "gb": 87.5,
      "n": 1
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "ornith-ai-ornith-1-0-35b-gguf",
+   "hfId": "ornith-ai/Ornith-1.0-35B-GGUF",
+   "displayName": "Ornith-1.0-35B-GGUF",
+   "family": null,
+   "paramsB": 35,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 15,
+   "medianTokS": 75.49,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 21.1,
+     "n": 7
     }
    },
    "maxContextTested": 262144,
@@ -5870,27 +5899,6 @@
    "evalScore": null,
    "vramMeasuredGb": {},
    "maxContextTested": 16384,
-   "sourceClass": "community_reported"
-  },
-  {
-   "slug": "ornith-ai-ornith-1-0-35b-gguf",
-   "hfId": "ornith-ai/Ornith-1.0-35B-GGUF",
-   "displayName": "Ornith-1.0-35B-GGUF",
-   "family": null,
-   "paramsB": 35,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 13,
-   "medianTokS": 82.28,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 21.1,
-     "n": 7
-    }
-   },
-   "maxContextTested": 262144,
    "sourceClass": "community_reported"
   },
   {
@@ -7107,6 +7115,23 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "webhie-qwen3-6-27b-int4-autoround",
+   "hfId": "webhie/Qwen3.6-27B-int4-AutoRound",
+   "displayName": "Qwen3.6-27B-int4-AutoRound",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 10,
+   "medianTokS": 80.56,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 2048,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "z-lab-qwen3-6-27b-dflash",
    "hfId": "z-lab/Qwen3.6-27B-DFlash",
    "displayName": "Qwen3.6-27B-DFlash",
@@ -7319,6 +7344,28 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "radixark-qwen3-8-27b-nvfp4-bf16-lmhead",
+   "hfId": "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+   "displayName": "Qwen3.8-27B-NVFP4-BF16-LMHead",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 9,
+   "medianTokS": 195.6,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 57.3,
+     "n": 5
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "redhatai-nvidia-nemotron-3-5-lightning-30b-a3b-fp8",
    "hfId": "RedHatAI/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-FP8",
    "displayName": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-FP8",
@@ -7392,23 +7439,6 @@
    "category": "chat",
    "runCount": 9,
    "medianTokS": 29,
-   "evalScore": null,
-   "vramMeasuredGb": {},
-   "maxContextTested": 2048,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
-   "slug": "webhie-qwen3-6-27b-int4-autoround",
-   "hfId": "webhie/Qwen3.6-27B-int4-AutoRound",
-   "displayName": "Qwen3.6-27B-int4-AutoRound",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 9,
-   "medianTokS": 82.89,
    "evalScore": null,
    "vramMeasuredGb": {},
    "maxContextTested": 2048,
@@ -8319,28 +8349,6 @@
    "sourceClass": "community_reported"
   },
   {
-   "slug": "radixark-qwen3-8-27b-nvfp4-bf16-lmhead",
-   "hfId": "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
-   "displayName": "Qwen3.8-27B-NVFP4-BF16-LMHead",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 8,
-   "medianTokS": 189.6,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 57.3,
-     "n": 5
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
    "slug": "redhatai-gemma-3-12b-it-fp8-dynamic",
    "hfId": "RedHatAI/gemma-3-12b-it-FP8-dynamic",
    "displayName": "gemma-3-12b-it-FP8-dynamic",
@@ -8865,6 +8873,28 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "unsloth-gemma-4-31b-it-qat-gguf",
+   "hfId": "unsloth/gemma-4-31B-it-qat-GGUF",
+   "displayName": "gemma-4-31B-it-qat-GGUF",
+   "family": "Gemma",
+   "paramsB": 33,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 7,
+   "medianTokS": 23.7,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 30.2,
+     "n": 1
+    }
+   },
+   "maxContextTested": 200000,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "unsloth-qwen3-5-0-8b-gguf",
    "hfId": "unsloth/Qwen3.5-0.8B-GGUF",
    "displayName": "Qwen3.5-0.8B-GGUF",
@@ -9223,6 +9253,23 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "huihui-ai-huihui-qwen3-8-flash-next-abliterated",
+   "hfId": "huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated",
+   "displayName": "Huihui-Qwen3.8-Flash-Next-abliterated",
+   "family": "Qwen",
+   "paramsB": 180,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 6,
+   "medianTokS": 39.3,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 140032,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "internscience-sage-a1-5-fp8",
    "hfId": "InternScience/Sage-A1.5-FP8",
    "displayName": "Sage-A1.5-FP8",
@@ -9429,6 +9476,33 @@
    "vramMeasuredGb": {},
    "maxContextTested": 131072,
    "sourceClass": "community_reported"
+  },
+  {
+   "slug": "orcarouter-qwen3-8-27b-uncensored-fp8",
+   "hfId": "orcarouter/Qwen3.8-27B-Uncensored-FP8",
+   "displayName": "Qwen3.8-27B-Uncensored-FP8",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 6,
+   "medianTokS": 121.05,
+   "evalScore": {
+    "score": 0.9195778068372875,
+    "count": 2,
+    "quant": "FP8",
+    "mixedQuants": false
+   },
+   "vramMeasuredGb": {
+    "8": {
+     "gb": 76.9,
+     "n": 3
+    }
+   },
+   "maxContextTested": 524288,
+   "sourceClass": "community_reported",
+   "vision": true
   },
   {
    "slug": "perplexity-ai-hydra-1-flash",
@@ -9709,28 +9783,6 @@
    },
    "maxContextTested": 262144,
    "sourceClass": "community_reported"
-  },
-  {
-   "slug": "unsloth-gemma-4-31b-it-qat-gguf",
-   "hfId": "unsloth/gemma-4-31B-it-qat-GGUF",
-   "displayName": "gemma-4-31B-it-qat-GGUF",
-   "family": "Gemma",
-   "paramsB": 33,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 6,
-   "medianTokS": 22.5,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 30.2,
-     "n": 1
-    }
-   },
-   "maxContextTested": 200000,
-   "sourceClass": "community_reported",
-   "vision": true
   },
   {
    "slug": "unsloth-llama-3-1-8b-instruct-gguf",
@@ -10630,6 +10682,28 @@
    },
    "maxContextTested": 8192,
    "sourceClass": "community_reported"
+  },
+  {
+   "slug": "unsloth-qwen3-6-27b-nvfp4",
+   "hfId": "unsloth/Qwen3.6-27B-NVFP4",
+   "displayName": "Qwen3.6-27B-NVFP4",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 5,
+   "medianTokS": 120.9,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 60.51,
+     "n": 2
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
   },
   {
    "slug": "unsloth-qwen3-vl-8b-instruct-gguf",
@@ -11789,6 +11863,22 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "openbmb-minicpm5-2b",
+   "hfId": "openbmb/MiniCPM5-2B",
+   "displayName": "MiniCPM5-2B",
+   "family": "Llama",
+   "paramsB": 3,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 4,
+   "medianTokS": 66.79,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 32768,
+   "sourceClass": "community_reported"
+  },
+  {
    "slug": "orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
    "hfId": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
    "displayName": "OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -12509,6 +12599,28 @@
    "vision": true
   },
   {
+   "slug": "frozenlock-qwen3-8-27b-int4-autoround",
+   "hfId": "Frozenlock/Qwen3.8-27B-int4-AutoRound",
+   "displayName": "Qwen3.8-27B-int4-AutoRound",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 3,
+   "medianTokS": 89.8,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 43.47,
+     "n": 1
+    }
+   },
+   "maxContextTested": 262144,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "google-functiongemma-270m-it",
    "hfId": "google/functiongemma-270m-it",
    "displayName": "functiongemma-270m-it",
@@ -13029,22 +13141,6 @@
    "sourceClass": "community_reported"
   },
   {
-   "slug": "openbmb-minicpm5-2b",
-   "hfId": "openbmb/MiniCPM5-2B",
-   "displayName": "MiniCPM5-2B",
-   "family": "Llama",
-   "paramsB": 3,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 3,
-   "medianTokS": 66.7,
-   "evalScore": null,
-   "vramMeasuredGb": {},
-   "maxContextTested": 2048,
-   "sourceClass": "community_reported"
-  },
-  {
    "slug": "openvino-qwen3-6-35b-a3b-int4-ov",
    "hfId": "OpenVINO/Qwen3.6-35B-A3B-int4-ov",
    "displayName": "Qwen3.6-35B-A3B-int4-ov",
@@ -13059,33 +13155,6 @@
    "vramMeasuredGb": {
     "4": {
      "gb": 12,
-     "n": 3
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
-   "slug": "orcarouter-qwen3-8-27b-uncensored-fp8",
-   "hfId": "orcarouter/Qwen3.8-27B-Uncensored-FP8",
-   "displayName": "Qwen3.8-27B-Uncensored-FP8",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 3,
-   "medianTokS": 154.2,
-   "evalScore": {
-    "score": 0.9195778068372875,
-    "count": 2,
-    "quant": "FP8",
-    "mixedQuants": false
-   },
-   "vramMeasuredGb": {
-    "8": {
-     "gb": 76.9,
      "n": 3
     }
    },
@@ -13587,28 +13656,6 @@
    "vision": true
   },
   {
-   "slug": "unsloth-qwen3-6-27b-nvfp4",
-   "hfId": "unsloth/Qwen3.6-27B-NVFP4",
-   "displayName": "Qwen3.6-27B-NVFP4",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 3,
-   "medianTokS": 26.4,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 60.51,
-     "n": 2
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
-  },
-  {
    "slug": "unsloth-qwen3-8b-gguf",
    "hfId": "unsloth/Qwen3-8B-GGUF",
    "displayName": "Qwen3-8B-GGUF",
@@ -13639,6 +13686,22 @@
    "isMoE": false,
    "sourceClass": "owner_measured",
    "runCount": 3
+  },
+  {
+   "slug": "whitemoonsoil-omegalab-omega-1b-5b-lookup-head-w8a8",
+   "hfId": "WhiteMoonsoil-OmegaLab/omega-1b-5b-lookup-head-w8a8",
+   "displayName": "omega-1b-5b-lookup-head-w8a8",
+   "family": null,
+   "paramsB": 1,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 3,
+   "medianTokS": 955.9,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 524288,
+   "sourceClass": "community_reported"
   },
   {
    "slug": "yuxinlu1-gemma-4-12b-coder-fable5-composer2-5-v1-gguf",
@@ -14387,28 +14450,6 @@
    "vramMeasuredGb": {},
    "maxContextTested": 2048,
    "sourceClass": "community_reported"
-  },
-  {
-   "slug": "frozenlock-qwen3-8-27b-int4-autoround",
-   "hfId": "Frozenlock/Qwen3.8-27B-int4-AutoRound",
-   "displayName": "Qwen3.8-27B-int4-AutoRound",
-   "family": "Qwen",
-   "paramsB": 28,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 2,
-   "medianTokS": 139.29,
-   "evalScore": null,
-   "vramMeasuredGb": {
-    "4": {
-     "gb": 43.47,
-     "n": 1
-    }
-   },
-   "maxContextTested": 262144,
-   "sourceClass": "community_reported",
-   "vision": true
   },
   {
    "slug": "ggml-org-inkling-2-mini-gguf",
@@ -17759,6 +17800,28 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "ggml-org-gemma-4-e2b-it-gguf",
+   "hfId": "ggml-org/gemma-4-E2B-it-GGUF",
+   "displayName": "gemma-4-E2B-it-GGUF",
+   "family": "Gemma",
+   "paramsB": 5,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 106.88,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "16": {
+     "gb": 4.71,
+     "n": 1
+    }
+   },
+   "maxContextTested": 16384,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
    "slug": "ggml-org-granite-docling-258m-gguf",
    "hfId": "ggml-org/granite-docling-258M-GGUF",
    "displayName": "granite-docling-258M-GGUF",
@@ -17895,6 +17958,23 @@
     }
    },
    "maxContextTested": 2048,
+   "sourceClass": "community_reported",
+   "vision": true
+  },
+  {
+   "slug": "google-diffusiongemma-26b-a4b-it",
+   "hfId": "google/diffusiongemma-26B-A4B-it",
+   "displayName": "diffusiongemma-26B-A4B-it",
+   "family": "Gemma",
+   "paramsB": 26,
+   "activeParamsB": 4,
+   "isMoE": true,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 528.7,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 8192,
    "sourceClass": "community_reported",
    "vision": true
   },
@@ -18059,6 +18139,27 @@
     }
    },
    "maxContextTested": 131072,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "hauhaucs-gpt-oss-20b-uncensored-hauhaucs-balanced",
+   "hfId": "HauhauCS/GPT-OSS-20B-Uncensored-HauhauCS-Balanced",
+   "displayName": "GPT-OSS-20B-Uncensored-HauhauCS-Balanced",
+   "family": "Gpt",
+   "paramsB": 20,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 201.1,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "4": {
+     "gb": 14.5,
+     "n": 1
+    }
+   },
+   "maxContextTested": 114688,
    "sourceClass": "community_reported"
   },
   {
@@ -18695,6 +18796,22 @@
    "vision": true
   },
   {
+   "slug": "jakeatx-qwen3-8-27b-atx-iq4-xs-m-gguf",
+   "hfId": "jakeatx/Qwen3.8-27B-ATX-IQ4_XS-M-GGUF",
+   "displayName": "Qwen3.8-27B-ATX-IQ4_XS-M-GGUF",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 107.9,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 112640,
+   "sourceClass": "community_reported"
+  },
+  {
    "slug": "jc-builds-smollm2-135m-instruct-q4-k-m-gguf",
    "hfId": "jc-builds/SmolLM2-135M-Instruct-Q4_K_M-GGUF",
    "displayName": "SmolLM2-135M-Instruct-Q4_K_M-GGUF",
@@ -18923,6 +19040,27 @@
    "evalScore": null,
    "vramMeasuredGb": {},
    "maxContextTested": 2048,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "krafton-raon-1-nano-gguf",
+   "hfId": "KRAFTON/Raon-1-nano-gguf",
+   "displayName": "Raon-1-nano-gguf",
+   "family": "Llama",
+   "paramsB": 4,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 179.96,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "8": {
+     "gb": 2.26,
+     "n": 1
+    }
+   },
+   "maxContextTested": 16384,
    "sourceClass": "community_reported"
   },
   {
@@ -19283,6 +19421,22 @@
    "sourceClass": "community_reported"
   },
   {
+   "slug": "lmstudio-community-nvidia-nemotron-3-nano-4b-gguf",
+   "hfId": "lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+   "displayName": "NVIDIA-Nemotron-3-Nano-4B-GGUF",
+   "family": null,
+   "paramsB": 9,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 53.81,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 4224,
+   "sourceClass": "community_reported"
+  },
+  {
    "slug": "lmstudio-community-phi-4-reasoning-plus-gguf",
    "hfId": "lmstudio-community/Phi-4-reasoning-plus-GGUF",
    "displayName": "Phi-4-reasoning-plus-GGUF",
@@ -19349,6 +19503,22 @@
    "evalScore": null,
    "vramMeasuredGb": {},
    "maxContextTested": 2048,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "lmstudio-community-qwen3-coder-next-mlx-4bit",
+   "hfId": "lmstudio-community/Qwen3-Coder-Next-MLX-4bit",
+   "displayName": "Qwen3-Coder-Next-MLX-4bit",
+   "family": "Qwen",
+   "paramsB": 80,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "code",
+   "runCount": 1,
+   "medianTokS": 85.16,
+   "evalScore": null,
+   "vramMeasuredGb": {},
+   "maxContextTested": 4096,
    "sourceClass": "community_reported"
   },
   {
@@ -19534,6 +19704,27 @@
     }
    },
    "maxContextTested": 512,
+   "sourceClass": "community_reported"
+  },
+  {
+   "slug": "mcsplain-qwen3-8-27b-oq8-mtp",
+   "hfId": "mcsplain/Qwen3.8-27B-oQ8-mtp",
+   "displayName": "Qwen3.8-27B-oQ8-mtp",
+   "family": "Qwen",
+   "paramsB": 28,
+   "activeParamsB": null,
+   "isMoE": false,
+   "category": "chat",
+   "runCount": 1,
+   "medianTokS": 39.6,
+   "evalScore": null,
+   "vramMeasuredGb": {
+    "8": {
+     "gb": 28.8,
+     "n": 1
+    }
+   },
+   "maxContextTested": 4096,
    "sourceClass": "community_reported"
   },
   {
@@ -22103,22 +22294,6 @@
    "evalScore": null,
    "vramMeasuredGb": {},
    "maxContextTested": 2048,
-   "sourceClass": "community_reported"
-  },
-  {
-   "slug": "whitemoonsoil-omegalab-omega-1b-5b-lookup-head-w8a8",
-   "hfId": "WhiteMoonsoil-OmegaLab/omega-1b-5b-lookup-head-w8a8",
-   "displayName": "omega-1b-5b-lookup-head-w8a8",
-   "family": null,
-   "paramsB": 1,
-   "activeParamsB": null,
-   "isMoE": false,
-   "category": "chat",
-   "runCount": 1,
-   "medianTokS": 899.9,
-   "evalScore": null,
-   "vramMeasuredGb": {},
-   "maxContextTested": 524288,
    "sourceClass": "community_reported"
   },
   {

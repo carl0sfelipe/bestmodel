@@ -70,8 +70,8 @@ Auto-detection is never persisted.
 
 ## Snapshot totals (apps/web-next/public/data/derived/stats.json, 2026-12-25)
 
-- runs: 15337
-- models: 1104
+- runs: 15451
+- models: 1113
 - rigs: 232
 
 Frozen snapshot counts — not live, not throughput.

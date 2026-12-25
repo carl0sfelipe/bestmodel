@@ -5,6 +5,7 @@ import json
 import pytest
 
 from src import derive_export
+from src.plausibility import compute_flag
 from src.sync_pool import seed_bandwidth
 
 
@@ -48,3 +49,10 @@ def test_eval_score_says_how_many_evaluations():
 )
 def test_abilities_come_from_the_tag_and_not_from_the_name(category, hf_id, tag, expected):
     assert derive_export.abilities(category, hf_id, json.dumps({"pipelineTag": tag})) == expected
+
+
+@pytest.mark.parametrize(("label", "verdict"), [("RTX 3090 24GB", "impossible"), ("RTX 5080 16GB", "suspicious")])
+def test_a_ceiling_not_proven_yet_flags_a_run_and_does_not_delete_it(label, verdict):
+    row = {"tok_s_out": 900, "bits": 4, "batch_size": 1, "spec_decoding": 0, "mtp_enabled": 0, "concurrency": 1,
+           "params_b": 28.0, "active_params_b": None, "is_moe": 0, "bandwidth_gbs": 960, "label": label}
+    assert compute_flag(row)["verdict"] == verdict

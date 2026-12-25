@@ -173,20 +173,22 @@ def rig_identity(hw: dict, modals: dict[str, float]) -> dict:
     }
 
 
-def seed_bandwidth(identity: dict, hw_class: str) -> float | None:
-    """Bandwidth from the web §6 seed; substring, longest-name, gpu_count==1."""
-    if hw_class == "CPU_ONLY" or identity["gpu_count"] > 1:
-        return None
-    match_name = identity["match_name"]
+def card_of(text: str) -> str | None:
+    """The card of the bandwidth table that this name is, longest name first."""
     matches = []
     for name in BANDWIDTH_SEED_GBS:
-        found = re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", match_name, re.I)
-        if found and not _OTHER_CARD.match(match_name[found.end():]):
+        found = re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", text, re.I)
+        if found and not _OTHER_CARD.match(text[found.end():]):
             matches.append(name)
-    if not matches:
+    return max(matches, key=len, default=None)
+
+
+def seed_bandwidth(identity: dict, hw_class: str) -> float | None:
+    """The bandwidth of one card; a set of cards or a CPU has none here."""
+    if hw_class == "CPU_ONLY" or identity["gpu_count"] > 1:
         return None
-    matches.sort(key=len, reverse=True)
-    return BANDWIDTH_SEED_GBS[matches[0]]
+    name = card_of(identity["match_name"])
+    return None if name is None else BANDWIDTH_SEED_GBS[name]
 
 
 def model_category(display_name: str, hf_id: str = "") -> str:

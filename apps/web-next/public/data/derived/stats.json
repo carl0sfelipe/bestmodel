@@ -1,15 +1,15 @@
 {
  "snapshotAt": "2026-12-25T19:25:51.947179+00:00",
  "totals": {
-  "runs": 15337,
-  "models": 1104,
+  "runs": 15451,
+  "models": 1113,
   "rigs": 232
  },
  "topRigs": [
   {
    "key": "cmp-170hx-64gb",
    "label": "CMP 170HX 64GB",
-   "runCount": 2522
+   "runCount": 2535
   },
   {
    "key": "rtx-3090-24gb",
@@ -39,7 +39,7 @@
   {
    "key": "arc-pro-b70-32gb",
    "label": "Arc Pro B70 32GB",
-   "runCount": 474
+   "runCount": 500
   },
   {
    "key": "rtx-5090-32gb",
@@ -51,12 +51,12 @@
   {
    "slug": "unsloth-qwen3-8-27b-gguf",
    "displayName": "Qwen3.8-27B-GGUF",
-   "runCount": 630
+   "runCount": 640
   },
   {
    "slug": "qwen-qwen3-8-flash-next",
    "displayName": "Qwen3.8-Flash-Next",
-   "runCount": 545
+   "runCount": 548
   },
   {
    "slug": "thinkingmachines-inkling-2-mini",
@@ -71,7 +71,7 @@
   {
    "slug": "qwen-qwen3-8-27b",
    "displayName": "Qwen3.8-27B",
-   "runCount": 282
+   "runCount": 286
   },
   {
    "slug": "qwen-qwen3-6-35b-a3b",
@@ -91,7 +91,7 @@
   {
    "slug": "qwen-qwen3-6-27b",
    "displayName": "Qwen3.6-27B",
-   "runCount": 215
+   "runCount": 222
   },
   {
    "slug": "deepseek-ai-deepseek-v4-flash-0731",
@@ -100,9 +100,9 @@
   }
  ],
  "curation": {
-  "excludedImpossible": 391,
-  "flaggedSuspicious": 95,
-  "computedAt": "2026-12-25T19:25:54.417876+00:00"
+  "excludedImpossible": 277,
+  "flaggedSuspicious": 209,
+  "computedAt": "2026-12-25T19:32:08.520998+00:00"
  },
  "firstParty": {
   "cells": 7,

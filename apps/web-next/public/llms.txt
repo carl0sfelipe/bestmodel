@@ -68,11 +68,11 @@ Auto-detection is never persisted.
 4. formula — a published VRAM rule when no measurement exists yet
 5. no data yet — we say so instead of inventing a number
 
-## Snapshot totals (apps/web-next/public/data/derived/stats.json, 2026-12-24)
+## Snapshot totals (apps/web-next/public/data/derived/stats.json, 2026-12-25)
 
-- runs: 15390
-- models: 1110
-- rigs: 231
+- runs: 15451
+- models: 1113
+- rigs: 232
 
 Frozen snapshot counts — not live, not throughput.
 
@@ -83,7 +83,7 @@ Reads are public. Writes need a bearer token: passkey or OAuth at
 
 ### Engine
 
-- GET /v1/pick?intent=chat|image.generate|vision|audio&vram_gib=24&gpu=rtx-3090-24gb
+- GET /v1/pick?intent=chat|code|vision|image.generate|audio|video.generate&vram_gib=24&gpu=rtx-3090-24gb
   — best model per intent that fits the VRAM (contract model-pick-v1). Ranked by
   confidence, then pool eval score, then speed. Pool cells are community
   reports: confidence is "reported", never "measured". An intent without

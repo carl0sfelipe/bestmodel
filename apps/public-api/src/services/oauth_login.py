@@ -83,6 +83,18 @@ def _credentials(provider: str) -> tuple[str, str]:
     return client_id, client_secret
 
 
+def configured_providers() -> list[str]:
+    """Providers whose keys are on this server, so the site offers only those."""
+    ready = []
+    for provider in provider_names():
+        try:
+            _credentials(provider)
+        except AuthError:
+            continue
+        ready.append(provider)
+    return ready
+
+
 def callback_url(provider: str) -> str:
     base = os.environ.get("PUBLIC_API_BASE", DEFAULT_PUBLIC_API_BASE).rstrip("/")
     return f"{base}/v1/auth/oauth/{provider}/callback"

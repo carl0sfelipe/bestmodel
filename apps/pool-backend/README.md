@@ -28,7 +28,7 @@ uv run python -m src.publish_web_next              # --allow-big-change to accep
 First-party llama-bench runs live in `local-runs/*.json` and are
 re-applied after every remote sync by `src.import_local_runs` (so they
 survive a localmaxxing pull). To publish the overlay onto
-`apps/web/data/derived` without a live SQLite:
+`apps/web-next/public/data/derived` without a live SQLite:
 
 ```bash
 uv run python -m src.import_local_runs --publish

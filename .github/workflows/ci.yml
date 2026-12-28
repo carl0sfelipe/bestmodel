@@ -49,6 +49,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"  # npm test uses --experimental-strip-types (Node >= 22.6)
@@ -60,8 +62,29 @@ jobs:
       # beside it, or the site contradicts its own numbers
       - run: node scripts/check-snapshot.mjs
         working-directory: apps/web-next
+      # main is what production serves, so its snapshot is the last one published
+      - name: Runs, models and rigs never go below the published snapshot
+        working-directory: apps/web-next
+        run: |
+          base=origin/main
+          if [ "$GITHUB_REF" = refs/heads/main ]; then base=HEAD^; fi
+          git show "$base:apps/web-next/public/data/derived/stats.json" > "$RUNNER_TEMP/published.json"
+          node scripts/check-floor.mjs "$RUNNER_TEMP/published.json"
       - run: npm run build
         working-directory: apps/web-next
+
+  # Passkey, OAuth, agent token and the seven main pages, in a real browser
+  # against a local stack. launch-tests-proof.yml shows that they can fail.
+  launch-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/launch-stack
+      - run: npm test
+        working-directory: e2e
+        env:
+          E2E_RETRIES: "1"
 
   # no-ai-slop copy gate (S47, L06): every banned pattern in web-next copy
   # fails CI. Rewrite the copy — never suppress the gate.

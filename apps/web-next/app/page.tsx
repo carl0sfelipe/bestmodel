@@ -1,4 +1,5 @@
 import { basisOf, loadDerived, metricOf, topRigs } from "../lib/engine";
+import { byScore } from "../lib/pick";
 import { currentView } from "../lib/view-server";
 import AgentView from "./_components/agent-view";
 import HomeClient, { type AnswerIndex, type RigOption } from "./home-client";
@@ -32,8 +33,7 @@ export default async function HomePage() {
       if (!model) continue;
       const metric = metricOf(cell);
       if (cell.tokSOutMedian == null && metric == null) continue;
-      const key = `${cell.rigKey}|${model.category}|${cell.bits ?? 0}`;
-      (idx[key] ??= []).push({
+      const answer = {
         name: model.displayName ?? model.slug,
         slug: model.slug,
         rigKey: cell.rigKey,
@@ -43,13 +43,19 @@ export default async function HomePage() {
         n: cell.n,
         basis: basisOf(cell),
         maxContext: cell.maxContextTested ?? null,
-      });
+        score: model.evalScore?.score ?? null,
+        evals: model.evalScore?.count ?? 0,
+      } as const;
+      // A chat model that reads images answers "vision" too, as in /v1/pick.
+      for (const intent of [model.category, ...("vision" in model && model.vision ? ["vision"] : [])]) {
+        (idx[`${cell.rigKey}|${intent}|${cell.bits ?? 0}`] ??= []).push(answer);
+      }
     }
     for (const key of Object.keys(idx)) {
       // The home hero is an implicit endorsement, so the honesty ladder puts measured data first.
       idx[key].sort((a, b) => {
         const basisRank = (basis: string) => (basis === "measured" ? 0 : 1);
-        return basisRank(a.basis) - basisRank(b.basis) || (b.metric?.value ?? b.tokS) - (a.metric?.value ?? a.tokS);
+        return basisRank(a.basis) - basisRank(b.basis) || byScore(a, b) || (b.metric?.value ?? b.tokS) - (a.metric?.value ?? a.tokS);
       });
       idx[key] = idx[key].slice(0, ANSWER_LIMIT);
     }

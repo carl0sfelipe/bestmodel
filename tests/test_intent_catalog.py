@@ -25,8 +25,6 @@ ROW_FIELDS = {
     "classify",
 }
 DERIVED = [
-    REPO / "apps/web/data/derived/models.json",
-    REPO / "apps/web/data/derived/pool.json",
     REPO / "apps/web-next/public/data/derived/models.json",
     REPO / "apps/web-next/public/data/derived/pool.json",
 ]

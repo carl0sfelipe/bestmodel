@@ -1,0 +1,64 @@
+# Read-only look at production after a deploy. The site calls it through Vercel's deployment
+# event; the API through deploy/promote-prod.sh, which passes the commit it has just promoted.
+# It creates nothing: no account, claim, post, vote or benchmark.
+name: production-check
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "Commit the API must be running (empty: main's last change to the API)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-check-${{ github.event_name }}-${{ github.event.deployment.environment }}-${{ github.event.deployment_status.state }}
+  cancel-in-progress: false
+
+jobs:
+  api-sign-in-and-data:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – bestmodel-next')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: API build, sign-in providers and snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          code=0
+          python infra/scripts/site_watch.py --after-deploy --expect-sha "$EXPECTED_SHA" > "$RUNNER_TEMP/report.md" || code=$?
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/report.md"
+          exit "$code"
+
+  pages:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – bestmodel-next')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: e2e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run test:production

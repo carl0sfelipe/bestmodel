@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const poolPages = [
     "/",
+    "/search",
     "/wall",
     "/claims",
     "/hardware",

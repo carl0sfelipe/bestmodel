@@ -32,7 +32,7 @@ standalone).
 
 - `src/derive_export.py`: executável; escreve
   `out/derived/{hardware,models,pool,stats}.json` e, com flag `--publish`,
-  copia os 4 para `../apps/web/data/derived/` (única escrita externa
+  copia os 4 para `../apps/web-next/public/data/derived/` (única escrita externa
   permitida — CONTRATO §9).
 - `stats.json` ganha um bloco extra (aditivo, não quebra o site):
   `"curation": {excludedImpossible: N, flaggedSuspicious: N, computedAt: iso}`.
@@ -49,7 +49,7 @@ standalone).
    `cells >= 500`; toda cell referencia rig/model existentes; nenhum
    NaN/Infinity; `stats.curation.excludedImpossible ==` contagem SQL de runs
    impossible com bits NOT NULL; com `--publish`, os 4 arquivos em
-   `../apps/web/data/derived/` são byte-idênticos aos de out/.
+   `../apps/web-next/public/data/derived/` são byte-idênticos aos de out/.
 
 ## O que NÃO fazer
 

@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /apps/web-next
+    directories: [/apps/web-next, /e2e]
     schedule: { interval: weekly, day: tuesday }
     commit-message: { prefix: "fix(deps)" }
     groups:

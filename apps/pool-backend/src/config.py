@@ -29,3 +29,7 @@ ABSOLUTE_MAX_TOK_S = 20_000
 ABSOLUTE_MIN_PARAMS_B = 1.0
 # Below this a "peak VRAM" is a counter that never saw the model (issue #27).
 MIN_PEAK_VRAM_GB = 0.05
+# A dense model whose "peak" is under this share of its own weights was not in
+# the card (InternVL3 38B at 0.1 GB). The speed stays; the memory is unknown.
+# A MoE may keep its experts in RAM on purpose, so it is not judged by this.
+MIN_PEAK_SHARE_OF_WEIGHTS = 0.25

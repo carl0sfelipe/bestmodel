@@ -320,3 +320,10 @@ def test_github_style_callback_has_only_code_and_state(client, database, github_
     )
     assert response.status_code == 303
     assert response.headers["location"].startswith(REDIRECT_URI + "#auth_token=bm_")
+
+
+def test_only_providers_with_both_keys_are_offered(client, monkeypatch):
+    for name in ("GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "HUGGINGFACE_CLIENT_ID"):
+        monkeypatch.setenv(name, "x")
+    monkeypatch.setenv("HUGGINGFACE_CLIENT_SECRET", "")
+    assert client.get("/v1/auth/oauth").json() == {"providers": ["github"]}

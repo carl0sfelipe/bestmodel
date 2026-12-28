@@ -6,7 +6,7 @@ Usage:
     uv run python infra/scripts/import_localmaxxing.py --apply
     uv run python infra/scripts/import_localmaxxing.py --apply --source /tmp/pool.json
 
-Reads the aggregated pool snapshot (apps/web/data/derived/pool.json by
+Reads the aggregated pool snapshot (apps/web-next/public/data/derived/pool.json by
 default — regenerate with `bash apps/pool-backend/scripts/sync-all.sh` for
 fresh data), maps cells onto our catalog and inserts owner-approved,
 unverified claims. Idempotent per external ref.
@@ -29,7 +29,7 @@ for candidate in (str(API_SRC), str(REPO_ROOT / "packages" / "fake-adapters" / "
 import psycopg  # noqa: E402
 from psycopg.rows import dict_row  # noqa: E402
 
-DEFAULT_SOURCE = REPO_ROOT / "apps" / "web" / "data" / "derived" / "pool.json"
+DEFAULT_SOURCE = REPO_ROOT / "apps" / "web-next" / "public" / "data" / "derived" / "pool.json"
 DEFAULT_DATABASE_URL = "postgresql://bestmodel:bestmodel@localhost:5434/bestmodel"
 
 

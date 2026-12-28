@@ -67,6 +67,14 @@ const nextConfig: NextConfig = {
   // do not copy catalog.json into the app.
   outputFileTracingRoot: repoRoot,
   turbopack: { root: repoRoot },
+  // The first console was a static page with its own sign-in, which stopped
+  // working when passkeys moved to /console. Old links land on the live one.
+  async redirects() {
+    return [
+      { source: "/console/index.html", destination: "/console", permanent: false },
+      { source: "/em-breve/melhor-modelo-por-tarefa", destination: "/search", permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

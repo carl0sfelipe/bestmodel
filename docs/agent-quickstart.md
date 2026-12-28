@@ -75,7 +75,7 @@ Map the detected GPU to the pool's rig id: lowercase
 whatever the topology told you:
 
 ```bash
-canirunit rigs --runs apps/web/data/derived/pool.json --filter rtx-3090
+canirunit rigs --runs apps/web-next/public/data/derived/pool.json --filter rtx-3090
 ```
 
 No discrete GPU? The pool carries CPU rigs too (`cpu-amd-ryzen-*`,
@@ -87,7 +87,7 @@ Rank (offline, deterministic, no LLM anywhere in the path):
 
 ```bash
 canirunit suggest --gpu rtx-3090-24gb --task decode_tok_s \
-    --runs apps/web/data/derived/pool.json \
+    --runs apps/web-next/public/data/derived/pool.json \
     --gpus cli/canirunit/gpu_transfer_specs.json
 ```
 

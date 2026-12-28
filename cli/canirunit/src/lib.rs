@@ -42,7 +42,7 @@ fn default_source_class() -> String {
     "measured_signed".to_string()
 }
 
-/// Derived pool snapshot (`apps/web/data/derived/pool.json`): community
+/// Derived pool snapshot (`apps/web-next/public/data/derived/pool.json`): community
 /// medians exported by the web pipeline. Accepted by `suggest --runs` so a
 /// cold checkout can rank models without hitting the API.
 #[derive(Deserialize, Debug)]

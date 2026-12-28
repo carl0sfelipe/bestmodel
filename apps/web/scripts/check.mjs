@@ -60,7 +60,7 @@ async function checkDerived() {
   requireKeys(models[0], ["slug", "hfId", "displayName", "paramsB", "isMoE", "category", "runCount", "medianTokS", "vramMeasuredGb"], "models[0]");
   requireKeys(cells[0], ["rigKey", "modelSlug", "bits", "n", "tokSOutMedian", "engines"], "cells[0]");
 
-  const seed = JSON.parse(await readFile("data/seed/bandwidth.json", "utf8"));
+  const seed = JSON.parse(await readFile("../pool-backend/seed/bandwidth.json", "utf8"));
   const allowed = new Set(Object.values(seed));
   for (const rig of rigs) {
     if (rig.bandwidthGBs !== null && !allowed.has(rig.bandwidthGBs)) fail(`rig ${rig.key}: bandwidth ${rig.bandwidthGBs} not in seed`);

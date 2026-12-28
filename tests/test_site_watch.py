@@ -6,6 +6,7 @@ import importlib.util
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlencode
 
 import pytest
 
@@ -84,6 +85,77 @@ def test_an_outage_is_reported_and_never_crashes_the_watch():
     def offline(url):
         raise OSError("no route")
 
-    levels = {check.name: check.level for check in watch.collect("o/r", NOW, offline)}
+    levels = {check.name: check.level for check in watch.collect("o/r", NOW, offline, offline)}
+    assert levels["Sign-in with GitHub"] == levels["Sign-in with Hugging Face"] == "alert"
     assert levels["API"] == levels["Site"] == "alert"
     assert levels["CI on main"] == "unknown"
+
+
+def _begin(provider: str, **changes) -> str:
+    query = {
+        "client_id": "public-id",
+        "redirect_uri": f"https://api.bestmodel.run/v1/auth/oauth/{provider}/callback",
+        "state": "SECRETSTATE",
+    }
+    if provider == "huggingface":
+        query["scope"] = "openid profile"
+    query.update(changes)
+    return f"{watch.SIGN_IN[provider][1]}?{urlencode({k: v for k, v in query.items() if v})}"
+
+
+@pytest.mark.parametrize("provider", ["github", "huggingface"])
+def test_sign_in_passes_only_when_it_reaches_the_provider(provider):
+    assert watch.sign_in(provider, 307, _begin(provider)).level == "ok"
+    broken = [
+        (200, ""),
+        (404, ""),
+        (307, "https://evil.example/login/oauth/authorize?client_id=a&state=b"),
+        (307, _begin(provider, client_id="")),
+        (307, _begin(provider, state="")),
+        (307, _begin(provider, scope="repo")),
+        (307, _begin(provider, redirect_uri="https://evil.example/callback")),
+    ]
+    for status, location in broken:
+        check = watch.sign_in(provider, status, location)
+        assert check.level == "alert", location
+        assert "SECRETSTATE" not in check.detail
+
+
+def test_a_provider_without_keys_is_red_and_names_them():
+    check = watch.sign_in("huggingface", 503, "")
+    assert check.level == "alert"
+    assert "HUGGINGFACE_CLIENT_ID and HUGGINGFACE_CLIENT_SECRET" in check.detail
+
+
+def test_api_build():
+    sha = "a510828f0426"
+
+    def main_has(*files, status="ahead"):
+        return lambda _: {"status": status, "files": [{"filename": name} for name in files]}
+
+    health = {"status": "ok", "git_sha": sha}
+    assert watch.api_build(health, sha + "0" * 28, main_has()).level == "ok"
+    assert watch.api_build(health, "b" * 40, main_has()).level == "alert"
+    assert watch.api_build({"status": "ok"}, "", main_has()).level == "alert"
+    assert watch.api_build(health, "", main_has("apps/web-next/app/page.tsx", "apps/public-api/tests/test_x.py")).level == "ok"
+    assert watch.api_build(health, "", main_has("apps/public-api/src/main.py")).level == "warn"
+    assert watch.api_build(health, "", main_has(status="diverged")).level == "alert"
+
+
+@pytest.mark.parametrize("key", ["runs", "models", "rigs"])
+def test_totals_below_the_last_published_are_red(key):
+    published = {"totals": {"runs": 100, "models": 20, "rigs": 5}}
+    assert watch.published_floor(published, published).level == "ok"
+    lower = {"totals": {**published["totals"], key: published["totals"][key] - 1}}
+    check = watch.published_floor(lower, published)
+    assert (check.level, key in check.detail) == ("alert", True)
+
+
+def test_after_deploy_exits_red_only_on_an_alert(monkeypatch):
+    monkeypatch.setattr("sys.argv", ["site_watch.py", "--after-deploy"])
+    monkeypatch.setattr(watch, "collect", lambda *a, **k: [watch.Check("API build", "warn", "behind")])
+    watch.main()
+    monkeypatch.setattr(watch, "collect", lambda *a, **k: [watch.Check("API", "alert", "down")])
+    with pytest.raises(SystemExit) as stop:
+        watch.main()
+    assert stop.value.code == 1

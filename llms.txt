@@ -33,9 +33,9 @@ measured (pool median) > reported (1–2 runs) > extrapolated (bandwidth-scaled)
 ```bash
 cargo build --release -p canirunit -p benchmark-probe
 ./target/release/benchmark-probe --runtime mock --model qwen3:8b        # real hardware detection
-./target/release/canirunit rigs --runs apps/web/data/derived/pool.json  # GPU ids the pool knows
+./target/release/canirunit rigs --runs apps/web-next/public/data/derived/pool.json  # GPU ids the pool knows
 ./target/release/canirunit suggest --gpu rtx-3090-24gb --task decode_tok_s \
-  --runs apps/web/data/derived/pool.json --gpus cli/canirunit/gpu_transfer_specs.json
+  --runs apps/web-next/public/data/derived/pool.json --gpus cli/canirunit/gpu_transfer_specs.json
 ./target/release/benchmark-probe lab --stub --trials 60                 # TPE flag search (SIM-marked)
 ```
 
@@ -147,7 +147,7 @@ AGPL-3.0 for apps/** (network-copyleft), MIT for packages/** and cli/**
 
 ## API (host: https://api.bestmodel.run — the www host serves pages only)
 
-- GET /v1/pick?intent=chat|image.generate|vision|audio&vram_gib=24&gpu=rtx-3090-24gb
+- GET /v1/pick?intent=chat|code|vision|image.generate|audio|video.generate&vram_gib=24&gpu=rtx-3090-24gb
   — best model per intent that fits the VRAM (contract model-pick-v1). Ranked by
   confidence, then pool eval score, then speed. Pool cells are community
   reports: confidence is "reported", never "measured". An intent without

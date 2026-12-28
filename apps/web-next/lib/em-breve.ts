@@ -21,17 +21,6 @@ export const FEATURES_EM_BREVE: readonly FeatureEmBreve[] = [
     ],
   },
   {
-    slug: "melhor-modelo-por-tarefa",
-    titulo: "Melhor modelo por tarefa",
-    oQueFaz:
-      "Você pergunta qual é o melhor modelo de código na sua GPU e recebe a célula medida do pool, não uma fórmula. A resposta declara a base: measured, reported, ou ainda sem dados. A pergunta livre por tarefa ainda não está no ar.",
-    comoAjudar: [
-      "Abra uma issue com a tarefa (código, chat, áudio) e a GPU que você tem.",
-      "Envie a sua medição pelo formulário de captura.",
-      "Rode a tarefa com um modelo local via llms.surf.",
-    ],
-  },
-  {
     slug: "rodar-na-nuvem",
     titulo: "Rodar na nuvem",
     oQueFaz:

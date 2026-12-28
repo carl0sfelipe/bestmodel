@@ -3,8 +3,10 @@
 
 Reads only public pages and the GitHub API. Prints the body of the
 "Site watch" issue and, with --previous, the changes worth a comment.
+With --after-deploy it checks production alone and exits 1 on any red.
 
     python infra/scripts/site_watch.py --out body.md --previous old-body.md --changes changes.md
+    python infra/scripts/site_watch.py --after-deploy --expect-sha <commit>
 """
 
 from __future__ import annotations
@@ -13,7 +15,10 @@ import argparse
 import json
 import os
 import re
+import subprocess
+import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -26,6 +31,16 @@ API = "https://api.bestmodel.run"
 SNAPSHOT = "data/derived/stats.json"
 PRODUCTION = "Production – bestmodel-next"
 ICONS = {"ok": "🟢", "warn": "🟡", "alert": "🔴", "unknown": "⚪"}
+CONSOLE = f"{SITE}/console"
+SIGN_IN = {
+    "github": ("Sign-in with GitHub", "https://github.com/login/oauth/authorize", None, "GITHUB"),
+    "huggingface": ("Sign-in with Hugging Face", "https://huggingface.co/oauth/authorize", "openid profile", "HUGGINGFACE"),
+}
+# What goes into the API image (infra/docker/api.Dockerfile), minus its tests and docs.
+API_SOURCES = (
+    "packages/", "apps/public-api/", "apps/intake-worker/", "apps/web-next/public/data/derived/", "infra/migrations/",
+    "infra/seed/", "infra/scripts/migrate.py", "infra/docker/api.Dockerfile", "pyproject.toml", "uv.lock",
+)
 STATE = re.compile(r"<!-- site-watch (\{.*\}) -->")
 
 
@@ -48,6 +63,28 @@ def fetch_json(url: str, attempts: int = 3, pause: float = 10.0) -> Any:
             if attempt + 1 == attempts:
                 raise
             time.sleep(pause)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+        return None
+
+
+def probe(url: str, attempts: int = 3, pause: float = 10.0) -> tuple[int, str]:
+    """(status, Location) of a GET that stops at the first answer."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    request = urllib.request.Request(url, headers={"User-Agent": "bestmodel-site-watch"})
+    for attempt in range(attempts):
+        try:
+            with opener.open(request, timeout=20) as response:
+                return response.status, response.headers.get("Location", "")
+        except urllib.error.HTTPError as answer:
+            return answer.code, answer.headers.get("Location", "")
+        except OSError:
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(pause)
+    raise AssertionError("unreachable")
 
 
 def parse_time(value: str) -> datetime:
@@ -76,6 +113,73 @@ def site_matches_main(stats: dict, committed: dict) -> Check:
         return Check("Site serves main's snapshot", "ok", f"{stats['totals']['runs']} runs")
     detail = f"site has {stats['snapshotAt'][:10]}, main has {committed['snapshotAt'][:10]}"
     return Check("Site serves main's snapshot", "warn", detail)
+
+
+def sign_in(provider: str, status: int, location: str) -> Check:
+    """Does "begin" send the visitor to the right provider page? Never quotes the state."""
+    name, authorize, scope, prefix = SIGN_IN[provider]
+    if status == 503:
+        return Check(name, "alert", f"HTTP 503: not configured, set {prefix}_CLIENT_ID and {prefix}_CLIENT_SECRET on the API server")
+    if status not in {302, 303, 307}:
+        return Check(name, "alert", f"HTTP {status} instead of a redirect")
+    target = urllib.parse.urlsplit(location)
+    query = {key: values[0] for key, values in urllib.parse.parse_qs(target.query).items()}
+    address = f"{target.scheme}://{target.netloc}{target.path}"
+    problems = [
+        text
+        for wrong, text in (
+            (address != authorize, f"goes to {address}"),
+            (not query.get("client_id"), "no client_id"),
+            (query.get("redirect_uri") != f"{API}/v1/auth/oauth/{provider}/callback", "wrong callback address"),
+            (not query.get("state"), "no state"),
+            (query.get("scope") != scope, "wrong scope"),
+        )
+        if wrong
+    ]
+    return Check(name, "alert" if problems else "ok", "; ".join(problems) or f"redirects to {target.netloc}")
+
+
+def api_build(health: dict, expected: str, compare: Callable[[str], dict]) -> Check:
+    """Is the API running the expected commit, or at least all of main's API code?"""
+    name, sha = "API build", str(health.get("git_sha") or "")
+    if not re.fullmatch(r"[0-9a-f]{7,40}", sha):
+        return Check(name, "alert", f"reports no commit: {sha or 'empty'}")
+    if expected:
+        matches = expected.startswith(sha) or sha.startswith(expected)
+        return Check(name, "ok" if matches else "alert", f"runs {sha[:12]}, expected {expected[:12]}")
+    answer = compare(sha)
+    if answer["status"] not in {"identical", "ahead"}:
+        return Check(name, "alert", f"runs {sha[:12]}, which is not in main")
+    pending = [
+        row["filename"]
+        for row in answer.get("files", [])
+        if row["filename"].startswith(API_SOURCES) and "/tests/" not in row["filename"] and not row["filename"].endswith(".md")
+    ]
+    if pending:
+        return Check(name, "warn", f"runs {sha[:12]}; {len(pending)} API files changed in main since")
+    return Check(name, "ok", f"runs {sha[:12]}, no API change in main since")
+
+
+def published_floor(stats: dict, previous: dict) -> Check:
+    drops = [
+        f"{key} fell from {previous['totals'][key]} to {stats['totals'].get(key)}"
+        for key in ("runs", "models", "rigs")
+        if stats["totals"].get(key, 0) < previous["totals"][key]
+    ]
+    totals = stats["totals"]
+    detail = f"{totals.get('runs')} runs, {totals.get('models')} models, {totals.get('rigs')} rigs"
+    return Check("Totals not below the last published", "alert" if drops else "ok", "; ".join(drops) or detail)
+
+
+def previous_snapshot() -> dict:
+    """The committed snapshot before main's. While a deploy is pending the site still serves it."""
+    path = f"apps/web-next/public/{SNAPSHOT}"
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(REPO_ROOT), *args], check=True, capture_output=True, text=True).stdout
+
+    commits = git("log", "-2", "--format=%H", "--", path).split()
+    return json.loads(git("show", f"{commits[-1]}:{path}"))
 
 
 def pool_refresh(runs: list[dict], now: datetime) -> Check:
@@ -152,11 +256,18 @@ def guarded(name: str, build: Callable[[], Check | None], failure: str = "unknow
     """A source that does not answer becomes a line in the report, not a crash."""
     try:
         return build()
-    except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.SubprocessError) as error:
         return Check(name, failure, f"could not read: {type(error).__name__} {error}"[:160])
 
 
-def collect(repo: str, now: datetime, fetch: Callable[[str], Any] = fetch_json) -> list[Check]:
+def collect(
+    repo: str,
+    now: datetime,
+    fetch: Callable[[str], Any] = fetch_json,
+    ask: Callable[[str], tuple[int, str]] = probe,
+    after_deploy: bool = False,
+    expected_sha: str = "",
+) -> list[Check]:
     github = f"https://api.github.com/repos/{repo}"
 
     def runs(workflow: str) -> list[dict]:
@@ -172,7 +283,18 @@ def collect(repo: str, now: datetime, fetch: Callable[[str], Any] = fetch_json) 
         statuses = fetch(f"{github}/deployments/{latest['id']}/statuses?per_page=1")
         return production_deploy(statuses[0]["state"] if statuses else None, latest["sha"])
 
-    checks = [guarded("API", health, "alert")]
+    def begin(provider: str) -> Check:
+        query = urllib.parse.urlencode({"redirect_uri": CONSOLE})
+        return sign_in(provider, *ask(f"{API}/v1/auth/oauth/{provider}/begin?{query}"))
+
+    def build() -> Check:
+        return api_build(fetch(f"{API}/v1/health"), expected_sha, lambda sha: fetch(f"{github}/compare/{sha}...main"))
+
+    checks = [
+        guarded("API", health, "alert"),
+        guarded("API build", build, "alert" if after_deploy else "unknown"),
+        *(guarded(SIGN_IN[provider][0], lambda provider=provider: begin(provider), "alert") for provider in SIGN_IN),
+    ]
     try:
         stats = fetch(f"{SITE}/{SNAPSHOT}")
         checks.append(Check("Site", "ok", "answers"))
@@ -184,8 +306,11 @@ def collect(repo: str, now: datetime, fetch: Callable[[str], Any] = fetch_json) 
         checks += [
             guarded("Snapshot age", lambda: snapshot_age(stats, now)),
             guarded("Site serves main's snapshot", lambda: site_matches_main(stats, committed)),
+            guarded("Totals not below the last published", lambda: published_floor(stats, previous_snapshot()), "alert"),
             guarded("Runs flagged by plausibility", lambda: flagged_share(stats)),
         ]
+    if after_deploy:
+        return [check for check in checks if check and check.name not in {"Snapshot age", "Runs flagged by plausibility"}]
     checks += [
         guarded("Production deploy (Vercel)", deploy),
         guarded("CI on main", lambda: main_ci(runs("ci.yml"), now)),
@@ -224,9 +349,11 @@ def main() -> None:
     parser.add_argument("--out", type=Path)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--changes", type=Path)
+    parser.add_argument("--after-deploy", action="store_true", help="production only; exit 1 on any red")
+    parser.add_argument("--expect-sha", default="", help="commit the API must be running")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
-    checks = collect(args.repo, now)
+    checks = collect(args.repo, now, after_deploy=args.after_deploy, expected_sha=args.expect_sha)
     body = render(checks, now)
     print(body)
     if args.out:
@@ -234,6 +361,8 @@ def main() -> None:
     if args.changes:
         previous = args.previous.read_text(encoding="utf-8") if args.previous and args.previous.exists() else ""
         args.changes.write_text(changes(checks, previous), encoding="utf-8")
+    if args.after_deploy and any(check.level == "alert" for check in checks):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

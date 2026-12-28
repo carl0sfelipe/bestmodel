@@ -66,26 +66,30 @@ function toPublicKey(options: PublicKeyOptions): PublicKeyCredentialCreationOpti
   return pk as unknown as PublicKeyCredentialCreationOptions;
 }
 
-function serializeCreation(credential: PublicKeyCredential): Record<string, unknown> {
+// The API looks the ceremony up by the challenge it issued, so both answers
+// carry it back exactly as it came.
+function serializeCreation(credential: PublicKeyCredential, challenge: string): Record<string, unknown> {
   const response = credential.response as AuthenticatorAttestationResponse;
   return {
     id: credential.id,
     rawId: bytesToB64url(credential.rawId),
     type: credential.type,
     response: {
+      challenge,
       attestationObject: bytesToB64url(response.attestationObject),
       clientDataJSON: bytesToB64url(response.clientDataJSON),
     },
   };
 }
 
-function serializeAssertion(assertion: PublicKeyCredential): Record<string, unknown> {
+function serializeAssertion(assertion: PublicKeyCredential, challenge: string): Record<string, unknown> {
   const response = assertion.response as AuthenticatorAssertionResponse;
   return {
     id: assertion.id,
     rawId: bytesToB64url(assertion.rawId),
     type: assertion.type,
     response: {
+      challenge,
       authenticatorData: bytesToB64url(response.authenticatorData),
       clientDataJSON: bytesToB64url(response.clientDataJSON),
       signature: bytesToB64url(response.signature),
@@ -162,7 +166,7 @@ export async function registerPasskey(handle: string): Promise<AuthResult> {
   if (!credential) return { ok: false, detail: "The browser returned no credential." };
   const verified = await postJson<unknown>("/v1/auth/passkey/register/verify", {
     handle: normalized,
-    credential: serializeCreation(credential),
+    credential: serializeCreation(credential, options.data.options.challenge),
   });
   if (!verified.ok) return { ok: false, detail: verified.detail ?? "The passkey could not be verified." };
   return { ok: true, handle: normalized };
@@ -192,13 +196,24 @@ export async function loginPasskey(handle: string): Promise<AuthResult> {
   if (!assertion) return { ok: false, detail: "The browser returned no credential." };
   const verified = await postJson<{ access_token: string }>("/v1/auth/passkey/login/verify", {
     handle: normalized,
-    credential: serializeAssertion(assertion),
+    credential: serializeAssertion(assertion, options.data.options.challenge),
   });
   if (!verified.ok || !verified.data) {
     return { ok: false, detail: verified.detail ?? "The passkey could not be verified." };
   }
   setToken(verified.data.access_token);
   return { ok: true, handle: normalized };
+}
+
+/** Providers with keys on the server. A button that answers 503 is not offered. */
+export async function oauthProviders(): Promise<string[]> {
+  try {
+    const response = await fetch(`${API_BASE}/v1/auth/oauth`);
+    const body = response.ok ? await response.json() : null;
+    return Array.isArray(body?.providers) ? body.providers : [];
+  } catch {
+    return [];
+  }
 }
 
 /**

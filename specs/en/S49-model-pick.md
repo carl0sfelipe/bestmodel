@@ -56,3 +56,16 @@ and `peakVramGbC8Median` (peak VRAM at 8 slots, since the KV cache grows with sl
 Otherwise `value: null, confidence: "no data yet"`. Its confidence never exceeds the pick's.
 Today no cell has 8-slot data, so every pick answers `no data yet`. Ornith's 32k/8 measurement
 enters only through the signed flow (Q3).
+
+## Amendment 2026-12-25: one snapshot, more intents
+
+- `/v1/pick`, the CLIs and the site read the same files, `apps/web-next/public/data/derived`. The second
+  copy in `apps/web` stopped in September while the site moved on; it is deleted and a test keeps it so.
+- New intents: `code` and `video.generate`. `image.generate`, `audio` and `video.generate` read the
+  first-party cells (`imagesPerSec`, `audioXReal`, `videoFramesPerSec`).
+- `vision` also takes chat models that Hugging Face lists as reading images (`vision: true` in
+  `models.json`, from the `pipelineTag` the pool carries). OCR-only models left `chat`. Speed is the text decode speed.
+- `vram_peak_gib` may be null: only when no run with a known peak answers, and only when `vram_gib`
+  covers the whole memory of the rig the run finished on.
+- Order: a score from fewer than 3 evaluations ranks after the better supported ones.
+- `owner_measured` cells are `reported` too: `measured` stays reserved for signed runs.

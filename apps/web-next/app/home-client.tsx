@@ -14,9 +14,14 @@ export type Answer = {
   n: number;
   basis: "measured" | "reported";
   maxContext: number | null;
+  score: number | null;
+  evals: number;
 };
 export type AnswerIndex = Record<string, Answer[]>;
 export type RigOption = { key: string; label: string; runCount: number };
+
+/** The most tested machine changes every week and is often a rare card; start on a common one. */
+const START_RIG = "rtx-3090-24gb";
 
 const BITS = [4, 5, 6, 8, 16] as const;
 
@@ -90,11 +95,11 @@ export default function HomeClient({
   const honesty = useReveal<HTMLElement>();
 
   const [intent, setIntent] = useState<string>("chat");
-  const [rig, setRig] = useState<string>(rigs[0]?.key ?? "");
+  const [rig, setRig] = useState<string>((rigs.find((item) => item.key === START_RIG) ?? rigs[0])?.key ?? "");
   const [bits, setBits] = useState<number>(4);
   const [context, setContext] = useState<number>(0);
 
-  const category = INTENTS.find((item) => item.id === intent)?.category ?? null;
+  const category = INTENTS.find((item) => item.id === intent)?.id ?? null;
   const multimodal = isMultimodal(intent);
 
   // Which quantizations this rig + intent actually has cells for. Unavailable
@@ -175,13 +180,11 @@ export default function HomeClient({
                   type="button"
                   className="opt"
                   aria-pressed={intent === item.id}
-                   disabled={item.id === "vision"}
-                   title={item.id === "vision" ? "no community data yet" : item.desc}
+                  title={item.desc}
                   onClick={() => setIntent(item.id)}
                 >
                   <span aria-hidden="true">{item.glyph}</span>
                   {item.name}
-                   {item.id === "vision" && <span className="why">no data</span>}
                 </button>
               ))}
             </div>
@@ -256,8 +259,7 @@ export default function HomeClient({
             <>
               <p className="verdict-none">No community data for this modality yet.</p>
               <p className="verdict-meta">
-                The pool is text inference only. Image, audio, video and vision stay listed so the
-                gap is visible rather than hidden.
+                It stays listed so the gap is visible rather than hidden.
               </p>
             </>
           ) : !best ? (

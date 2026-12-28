@@ -8,6 +8,8 @@ at most and never enter the measured pool.
 2. `uv run python infra/scripts/review_harvest.py add data/harvest/fixtures/<file>.json`
 3. `uv run python infra/scripts/review_harvest.py queue`, open the source, then
    `approve <cell_id> --reviewer <you>` or `reject <cell_id> --reviewer <you>`.
+   Or review in the panel at curadoria.bestmodel.run (`apps/curadoria`): it
+   writes the same decision lines, as commits on the open curator PR.
 4. `uv run python infra/scripts/publish_harvested_claims.py --dry-run`, then
    again without the flag and with `CAPTURE_BOT_TOKEN` set.
 

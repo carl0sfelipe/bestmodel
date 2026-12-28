@@ -63,6 +63,23 @@ jobs:
       - run: npm run build
         working-directory: apps/web-next
 
+  # the private curation panel (curadoria.bestmodel.run), its own Vercel project
+  curadoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+        working-directory: apps/curadoria
+      - run: npm test
+        working-directory: apps/curadoria
+      - run: npx tsc --noEmit
+        working-directory: apps/curadoria
+      - run: npm run build
+        working-directory: apps/curadoria
+
   # no-ai-slop copy gate (S47, L06): every banned pattern in web-next copy
   # fails CI. Rewrite the copy — never suppress the gate.
   web-slop-gate:

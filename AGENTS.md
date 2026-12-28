@@ -37,6 +37,7 @@ edit wins. Root → subtree:
 | `packages/AGENTS.md` | Shared Python packages (+ one per package) |
 | `apps/AGENTS.md` | Services: public-api, intake-worker (+ one per app) |
 | `apps/web-next/README.md` | The live site (Next.js on Vercel) and its snapshot |
+| `apps/curadoria/README.md` | Private review panel for the harvest queue (curadoria.bestmodel.run, own Vercel project) |
 | `apps/web/AGENTS.md` | Archived static site. Do not edit; `/v1/pick` and the CLIs still read its `data/derived` |
 | `apps/pool-backend/AGENTS.md` | Pool sync, plausibility curation, local match API |
 | `cli/benchmark-probe/AGENTS.md` | The Rust CLI (measurement agent) |

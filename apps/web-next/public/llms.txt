@@ -68,11 +68,11 @@ Auto-detection is never persisted.
 4. formula — a published VRAM rule when no measurement exists yet
 5. no data yet — we say so instead of inventing a number
 
-## Snapshot totals (apps/web-next/public/data/derived/stats.json, 2026-12-25)
+## Snapshot totals (apps/web-next/public/data/derived/stats.json, 2026-12-28)
 
-- runs: 15451
-- models: 1113
-- rigs: 232
+- runs: 15788
+- models: 1132
+- rigs: 235
 
 Frozen snapshot counts — not live, not throughput.
 

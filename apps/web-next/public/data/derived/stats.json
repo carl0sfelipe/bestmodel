@@ -1,9 +1,9 @@
 {
- "snapshotAt": "2026-12-25T19:25:51.947179+00:00",
+ "snapshotAt": "2026-12-28T13:43:19.346220+00:00",
  "totals": {
-  "runs": 15451,
-  "models": 1113,
-  "rigs": 232
+  "runs": 15788,
+  "models": 1132,
+  "rigs": 235
  },
  "topRigs": [
   {
@@ -14,7 +14,7 @@
   {
    "key": "rtx-3090-24gb",
    "label": "RTX 3090 24GB",
-   "runCount": 1248
+   "runCount": 1310
   },
   {
    "key": "arc-pro-b65-32gb",
@@ -44,24 +44,24 @@
   {
    "key": "rtx-5090-32gb",
    "label": "RTX 5090 32GB",
-   "runCount": 451
+   "runCount": 463
   }
  ],
  "topModels": [
   {
    "slug": "unsloth-qwen3-8-27b-gguf",
    "displayName": "Qwen3.8-27B-GGUF",
-   "runCount": 640
+   "runCount": 647
   },
   {
    "slug": "qwen-qwen3-8-flash-next",
    "displayName": "Qwen3.8-Flash-Next",
-   "runCount": 548
+   "runCount": 553
   },
   {
    "slug": "thinkingmachines-inkling-2-mini",
    "displayName": "Inkling-2-Mini",
-   "runCount": 426
+   "runCount": 453
   },
   {
    "slug": "unsloth-qwen3-6-35b-a3b-gguf",
@@ -71,7 +71,12 @@
   {
    "slug": "qwen-qwen3-8-27b",
    "displayName": "Qwen3.8-27B",
-   "runCount": 286
+   "runCount": 312
+  },
+  {
+   "slug": "qwen-qwen4-35b-a3b",
+   "displayName": "Qwen4-35B-A3B",
+   "runCount": 270
   },
   {
    "slug": "qwen-qwen3-6-35b-a3b",
@@ -82,11 +87,6 @@
    "slug": "jackrong-qwen3-8-27b-mtp-gguf",
    "displayName": "Qwen3.8-27B-MTP-GGUF",
    "runCount": 236
-  },
-  {
-   "slug": "qwen-qwen4-35b-a3b",
-   "displayName": "Qwen4-35B-A3B",
-   "runCount": 231
   },
   {
    "slug": "qwen-qwen3-6-27b",
@@ -100,9 +100,9 @@
   }
  ],
  "curation": {
-  "excludedImpossible": 277,
-  "flaggedSuspicious": 209,
-  "computedAt": "2026-12-25T19:32:08.520998+00:00"
+  "excludedImpossible": 278,
+  "flaggedSuspicious": 211,
+  "computedAt": "2026-12-28T13:43:23.621081+00:00"
  },
  "firstParty": {
   "cells": 7,

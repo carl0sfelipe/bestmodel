@@ -1,0 +1,39 @@
+{
+  "source_url": "https://dev.to/tps_bench_ff02724955399bc/loyal-puli-15-30b-on-an-rtx-4090-519-toks-writing-36579-reading-5f05",
+  "harvested_at": "2026-12-31",
+  "cells": [
+    {
+      "gpu_model_id": "gpu-rtx-4090",
+      "model_release_id": "model-deepseek-r1-distill-qwen-32b",
+      "quantization_profile_id": "q-gguf-q4-k-m",
+      "inference_runtime_id": "llama-cpp",
+      "context_tokens": 512,
+      "metric": "decode_tok_s",
+      "value": 44.6,
+      "unit": "tok/s",
+      "note": "reported: TPS Bench's own post (2026-12-30), 19.9 GB Q4_K_M file on their RTX 4090 24 GB, 512-token prompt / 128-token reply, llama.cpp b12843 CUDA 13.2; row date not stated in the post"
+    },
+    {
+      "gpu_model_id": "gpu-rtx-4090",
+      "model_release_id": "model-gemma-2-27b",
+      "quantization_profile_id": "q-gguf-q4-k-m",
+      "inference_runtime_id": "llama-cpp",
+      "context_tokens": 512,
+      "metric": "decode_tok_s",
+      "value": 51.6,
+      "unit": "tok/s",
+      "note": "reported: TPS Bench's own post (2026-12-30), 16.6 GB Q4_K_M file on their RTX 4090 24 GB, 512-token prompt / 128-token reply, llama.cpp b12843 CUDA 13.2; row date not stated in the post"
+    },
+    {
+      "gpu_model_id": "gpu-rtx-4090",
+      "model_release_id": "model-qwen3-8-27b",
+      "quantization_profile_id": "q-gguf-q4-k-m",
+      "inference_runtime_id": "llama-cpp",
+      "context_tokens": 512,
+      "metric": "decode_tok_s",
+      "value": 48.9,
+      "unit": "tok/s",
+      "note": "reported: TPS Bench's own post (2026-12-30), 17.4 GB Q4_K_M file on their RTX 4090 24 GB, 512-token prompt / 128-token reply, llama.cpp b12843 CUDA 13.2; row date not stated in the post"
+    }
+  ]
+}
